@@ -1,6 +1,6 @@
 # Current Execution State
 
-Last updated: 2026-06-17 (slice-018 complete). Refresh after each slice completes or health changes.
+Last updated: 2026-06-17 (slice-019 complete). Refresh after each slice completes or health changes.
 
 ## Wave 0 progress
 
@@ -48,8 +48,8 @@ Wave 2 is **complete**.
 | slice-016-capture-metadata-contracts | **Done** |
 | slice-017-document-metadata-attachment | **Done** |
 | slice-018-capture-validation-port | **Done** |
-| slice-019-document-completion-readiness | **Next** |
-| slice-020-complete-with-capture-enforcement | Pending |
+| slice-019-document-completion-readiness | **Done** |
+| slice-020-complete-with-capture-enforcement | **Next** |
 | slice-021-capture-context-contract | Pending (optional, last priority) |
 
 Backlog: `ai/backlog/mvp/wave-3-capture/`
@@ -59,8 +59,8 @@ Backlog: `ai/backlog/mvp/wave-3-capture/`
 | Check | Status |
 |-------|--------|
 | .NET 9 solution (`backend/AIX.sln`) | Builds |
-| Full solution tests | **200 passed / 0 failed** — full `dotnet test AIX.sln --verbosity normal` passed after slice-018 |
-| `AIX.Documents.Tests` | **32 prior + 9 capture-validation scenarios**; compiles, full run pending |
+| Full solution tests | **208 passed / 0 failed** — full `dotnet build AIX.sln` + `dotnet test AIX.sln` passed locally after slice-019 |
+| `AIX.Documents.Tests` | **49 passed / 0 failed** (32 prior + 9 capture-validation + 8 capture-readiness scenarios) |
 | `AIX.SharedKernel.Tests` | **12/12** pass |
 | `AIX.Metadata.Tests` | **129/129** pass |
 | `AIX.Metadata.Contracts` | Builds (no SharedKernel dependency) |
@@ -85,7 +85,15 @@ cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.
 
 ## Current slice
 
-**slice-019-document-completion-readiness** — capture completion readiness (valid metadata + primary file) before allowing completion. See `ai/backlog/mvp/wave-3-capture/slice-019-document-completion-readiness.md`.
+**slice-020-complete-with-capture-enforcement** — make `Complete()` enforce the slice-019 readiness policy. See `ai/backlog/mvp/wave-3-capture/slice-020-complete-with-capture-enforcement.md`.
+
+## Slice 019 summary (complete)
+
+- Pure `DocumentCaptureReadiness.Evaluate(Document, ICaptureMetadataValidator)` policy (static class in **`AIX.Documents.Domain`**) returning new `CaptureReadinessResult` (`IsReady` + `IReadOnlyList<Error> Reasons`, with `Ready()` / `NotReady(params Error[])` factories; empty `Reasons` when ready).
+- Readiness rules over in-memory state: captured metadata present (else `MetadataRequired`); else re-validated through the slice-018 port (invalid → `MetadataInvalid`); primary file attached (else `PrimaryFileRequired`). Reasons collected deterministically (metadata reason before primary-file reason); no early return.
+- **Pure evaluation** — no aggregate mutation, no domain events; `Document.Complete` / `AttachFile` / `SetCapturedMetadata` unchanged from the slice-018 baseline (enforcement deferred to slice 020).
+- New `DocumentErrors`: `MetadataRequired` (`Documents.Capture.MetadataRequired`), `MetadataInvalid` (`Documents.Capture.MetadataInvalid`), `PrimaryFileRequired` (`Documents.Capture.PrimaryFileRequired`).
+- **8 readiness scenarios** added to `AIX.Documents.Tests` (ready, metadata missing/invalid, primary missing, only-supporting, no-files, deterministic-order, no-mutation), reusing `CaptureValidationContext` / `MetadataDelegatingCaptureMetadataValidator` plus a local failing-validator stub. No new project references; no `AIX.Documents` → `AIX.Metadata` production reference; `AIX.Documents.Contracts` unchanged.
 
 ## Slice 018 summary (complete)
 

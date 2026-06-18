@@ -33,4 +33,13 @@ internal static class DocumentErrors
 
     public static readonly Error PrimaryFileAlreadyExists =
         new("Documents.Document.PrimaryFileAlreadyExists", "Document already has a primary file.");
+
+    public static readonly Error MetadataRequired =
+        new("Documents.Capture.MetadataRequired", "Captured metadata is required before completion.");
+
+    public static readonly Error MetadataInvalid =
+        new("Documents.Capture.MetadataInvalid", "Captured metadata is not valid for the bound document type version.");
+
+    public static readonly Error PrimaryFileRequired =
+        new("Documents.Capture.PrimaryFileRequired", "A primary file must be attached before completion.");
 }

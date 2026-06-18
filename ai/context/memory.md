@@ -6,13 +6,13 @@ Concise context for coding and review agents. Load this before executing any sli
 
 | Item | Value |
 |------|--------|
-| **Wave** | Wave 3 — Capture MVP (**in progress** — slices 016–018 done; slice 019 next) |
+| **Wave** | Wave 3 — Capture MVP (**in progress** — slices 016–019 done; slice 020 next) |
 | **Slices 001–009** | **Done** (Wave 1 complete; Slice 009 verified 2026-05-22) |
 | **Slices 010–015** | **Done** (Wave 2 complete; Slice 015 verified 2026-05-23) |
 | **Wave 0 Domain Review** | **Done** — `docs/reviews/wave-0-domain-review.md` (2026-05-17) |
 | **Wave 1 Domain Review** | **Done** — `docs/reviews/wave-1-domain-review.md` (2026-05-22) |
 | **Wave 2 Domain Review** | **Done** — `docs/reviews/wave-2-domain-review.md` (2026-05-23) — **PASS** |
-| **Next target** | slice-019 — Document completion readiness (valid metadata + primary file) |
+| **Next target** | slice-020 — Complete with capture enforcement (Complete() enforces readiness) |
 
 ## Official stack
 
@@ -50,6 +50,7 @@ Concise context for coding and review agents. Load this before executing any sli
 - **Slice 016** — `AIX.Documents.Contracts` passive capture contracts (`CapturedMetadataPayload`, `CapturedMetadataGroupInstance`, `CaptureValidationResult`, `CaptureValidationError`); zero project references (no SharedKernel/Metadata/Documents); defensive copies for immutability; forbidden-reference and no-port boundary tests; **8 tests** in `AIX.Documents.Contracts.Tests`
 - **Slice 017** — `Document` captured metadata attachment while **Draft**; Documents-owned `DocumentCapturedMetadata` + `DocumentCapturedMetadataGroupInstance` (mapped from `CapturedMetadataPayload` via defensive `From` factory); `SetCapturedMetadata` replace semantics; Complete rejects with `DocumentErrors.CannotModifyWhenComplete`; `DocumentMetadataCaptured` event; immutable `DocumentTypeId`/`DocumentTypeVersionId`; **no schema validation** (slice 018); **7 new tests** (**32 total** in `AIX.Documents.Tests`)
 - **Slice 018** — `ICaptureMetadataValidator` behavioral port in **`AIX.Documents.Domain`** (not Contracts): `Validate(DocumentTypeId, DocumentTypeVersionId, CapturedMetadataPayload)` → `CaptureValidationResult`; `SetCapturedMetadata(payload, validator, clock)` validates **before** storing and returns `CaptureMetadataSetResult` (`Success` / `ValidationFailure` carrying multiple errors / `DomainFailure`); **Complete guard runs before validation** (Complete never invokes validator); invalid payloads rejected without mutating metadata or emitting events; all keyword/schema rules delegated to Metadata via **test-only** `MetadataDelegatingCaptureMetadataValidator` → `DocumentType.ValidateMetadataAgainstVersion` (no `AIX.Documents` → `AIX.Metadata` production reference; no keyword logic duplicated in Documents); `AlwaysValidCaptureMetadataValidator` stub for slice-017 regression; `AIX.Documents.Tests` now references `AIX.Metadata` (tests only); **9 capture-validation scenarios** added
+- **Slice 019** — pure `DocumentCaptureReadiness.Evaluate(Document, ICaptureMetadataValidator)` policy (static class in **`AIX.Documents.Domain`**) → new `CaptureReadinessResult` (`IsReady` + `IReadOnlyList<Error> Reasons`; `Ready()` / `NotReady(params Error[])`; empty reasons when ready); rules over in-memory state: metadata present (else `MetadataRequired`), re-validated via the slice-018 port (invalid → `MetadataInvalid`), primary file attached (else `PrimaryFileRequired`); deterministic reason order (metadata before primary-file), no early return; **pure** — no mutation, no events, `Complete()`/`AttachFile`/`SetCapturedMetadata` unchanged (enforcement deferred to slice 020); new `DocumentErrors` (`Documents.Capture.MetadataRequired` / `.MetadataInvalid` / `.PrimaryFileRequired`); **8 readiness scenarios** added (reuse `CaptureValidationContext` + `MetadataDelegatingCaptureMetadataValidator` + local failing-validator stub); no new project references, no `AIX.Documents` → `AIX.Metadata` production reference, `AIX.Documents.Contracts` unchanged
 - **Wave 2 Domain Review** — **PASS** (2026-05-23); composition/layout separation healthy; Wave 3 in progress
 - **Do not add** persistence, APIs, EF Core, MediatR, or UI during domain-only slices unless the active slice explicitly requires it
 - PrimeNG 21 and Avalon theme setup are **deferred** to dedicated UI tasks
