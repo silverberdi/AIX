@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\AIX.Documents.Contracts\AIX.Documents.Contracts.csproj" />
     <ProjectReference Include="..\..\src\AIX.Documents\AIX.Documents.csproj" />
+    <ProjectReference Include="..\..\src\AIX.Metadata\AIX.Metadata.csproj" />
   </ItemGroup>
 
 </Project>

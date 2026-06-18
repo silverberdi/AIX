@@ -13,15 +13,15 @@ Then continue with this file.
 
 ## Active slice
 
-**slice-018-capture-validation-port** — Wave 3 — Capture MVP
+**slice-019-document-completion-readiness** — Wave 3 — Capture MVP
 
-- Slice file: `ai/backlog/mvp/wave-3-capture/slice-018-capture-validation-port.md`
+- Slice file: `ai/backlog/mvp/wave-3-capture/slice-019-document-completion-readiness.md`
 - Planning reference: `openspec/changes/wave-3-capture-mvp-planning/design.md`
 - Wave 3 folder: `ai/backlog/mvp/wave-3-capture/`
 
 ## Context
 
-Wave 2 and **Wave 2 Domain Review** are **Done** (review verified 2026-05-23, **PASS**). Slice 016 introduced passive capture contracts in `AIX.Documents.Contracts`. Slice 017 attached captured metadata on the `Document` aggregate (Draft only, no schema validation yet). Core path is 016–020; slice 021 is last-priority and optional.
+Wave 2 and **Wave 2 Domain Review** are **Done** (review verified 2026-05-23, **PASS**). Slice 016 introduced passive capture contracts in `AIX.Documents.Contracts`. Slice 017 attached captured metadata on the `Document` aggregate (Draft only). Slice 018 added the `ICaptureMetadataValidator` port and wired `SetCapturedMetadata` to version-scoped validation (validates before store; Complete guard before validation). Core path is 016–020; slice 021 is last-priority and optional.
 
 ### Wave 3 slice order
 
@@ -29,8 +29,8 @@ Wave 2 and **Wave 2 Domain Review** are **Done** (review verified 2026-05-23, **
 |-------|--------|
 | slice-016-capture-metadata-contracts | **Done** |
 | slice-017-document-metadata-attachment | **Done** |
-| slice-018-capture-validation-port | **Next** |
-| slice-019-document-completion-readiness | Pending |
+| slice-018-capture-validation-port | **Done** |
+| slice-019-document-completion-readiness | **Next** |
 | slice-020-complete-with-capture-enforcement | Pending |
 | slice-021-capture-context-contract | Pending (optional, last priority) |
 

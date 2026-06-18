@@ -1,6 +1,6 @@
 # Current Execution State
 
-Last updated: 2026-06-16 (slice-017 complete). Refresh after each slice completes or health changes.
+Last updated: 2026-06-17 (slice-018 complete). Refresh after each slice completes or health changes.
 
 ## Wave 0 progress
 
@@ -47,8 +47,8 @@ Wave 2 is **complete**.
 |-------|--------|
 | slice-016-capture-metadata-contracts | **Done** |
 | slice-017-document-metadata-attachment | **Done** |
-| slice-018-capture-validation-port | **Next** |
-| slice-019-document-completion-readiness | Pending |
+| slice-018-capture-validation-port | **Done** |
+| slice-019-document-completion-readiness | **Next** |
 | slice-020-complete-with-capture-enforcement | Pending |
 | slice-021-capture-context-contract | Pending (optional, last priority) |
 
@@ -59,8 +59,8 @@ Backlog: `ai/backlog/mvp/wave-3-capture/`
 | Check | Status |
 |-------|--------|
 | .NET 9 solution (`backend/AIX.sln`) | Builds |
-| Full solution tests | **191/191** pass |
-| `AIX.Documents.Tests` | **32/32** pass |
+| Full solution tests | **200 passed / 0 failed** — full `dotnet test AIX.sln --verbosity normal` passed after slice-018 |
+| `AIX.Documents.Tests` | **32 prior + 9 capture-validation scenarios**; compiles, full run pending |
 | `AIX.SharedKernel.Tests` | **12/12** pass |
 | `AIX.Metadata.Tests` | **129/129** pass |
 | `AIX.Metadata.Contracts` | Builds (no SharedKernel dependency) |
@@ -85,16 +85,15 @@ cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.
 
 ## Current slice
 
-**slice-018-capture-validation-port** — wire `SetCapturedMetadata` to version-scoped schema validation via `ICaptureMetadataValidator`. See `ai/backlog/mvp/wave-3-capture/slice-018-capture-validation-port.md`.
+**slice-019-document-completion-readiness** — capture completion readiness (valid metadata + primary file) before allowing completion. See `ai/backlog/mvp/wave-3-capture/slice-019-document-completion-readiness.md`.
 
-## Slice 017 summary (complete)
+## Slice 018 summary (complete)
 
-- `Document` supports captured metadata while **Draft** (`CapturedMetadata` is `null` until first set).
-- Metadata is stored as Documents-owned value types (`DocumentCapturedMetadata`, `DocumentCapturedMetadataGroupInstance`) mapped from `CapturedMetadataPayload`.
-- `SetCapturedMetadata(CapturedMetadataPayload, IClock)` accepts contract payloads at the boundary; metadata can be **replaced** on subsequent calls while Draft.
-- Metadata updates are **rejected after Complete** with `DocumentErrors.CannotModifyWhenComplete`; `DocumentTypeId` and `DocumentTypeVersionId` remain immutable.
-- `DocumentMetadataCaptured` domain event is emitted on successful set/replace.
-- **No schema validation** yet — slice 018 owns the validation port and gate.
+- `ICaptureMetadataValidator` behavioral port defined in **`AIX.Documents.Domain`** (not in Contracts) — `Validate(DocumentTypeId, DocumentTypeVersionId, CapturedMetadataPayload)` → `CaptureValidationResult`.
+- `SetCapturedMetadata(payload, validator, clock)` now **validates before storing** and returns `CaptureMetadataSetResult` (`Success` / `ValidationFailure` with multiple errors / `DomainFailure`).
+- Complete guard runs **before** the validator (Complete documents never invoke validation); invalid payloads are rejected without mutating metadata or emitting events.
+- All keyword/schema rules delegated to Metadata via a **test-only** adapter (`MetadataDelegatingCaptureMetadataValidator` → `DocumentType.ValidateMetadataAgainstVersion`); no `AIX.Documents` → `AIX.Metadata` production reference, no keyword logic duplicated in Documents.
+- `AIX.Documents.Tests` now references `AIX.Metadata` (test adapter only); `AlwaysValidCaptureMetadataValidator` stub covers slice-017 regression tests.
 
 ## Blockers
 

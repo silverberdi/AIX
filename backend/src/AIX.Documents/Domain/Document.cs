@@ -164,14 +164,24 @@ public sealed class Document : Entity<DocumentId>
         return Result.Success();
     }
 
-    public Result SetCapturedMetadata(CapturedMetadataPayload payload, IClock clock)
+    public CaptureMetadataSetResult SetCapturedMetadata(
+        CapturedMetadataPayload payload,
+        ICaptureMetadataValidator validator,
+        IClock clock)
     {
         ArgumentNullException.ThrowIfNull(payload);
+        ArgumentNullException.ThrowIfNull(validator);
         ArgumentNullException.ThrowIfNull(clock);
 
         if (State == DocumentState.Complete)
         {
-            return Result.Failure(DocumentErrors.CannotModifyWhenComplete);
+            return CaptureMetadataSetResult.DomainFailure(DocumentErrors.CannotModifyWhenComplete);
+        }
+
+        var validation = validator.Validate(_documentTypeId, _documentTypeVersionId, payload);
+        if (!validation.IsValid)
+        {
+            return CaptureMetadataSetResult.ValidationFailure(validation);
         }
 
         var capturedMetadata = DocumentCapturedMetadata.From(payload);
@@ -185,6 +195,6 @@ public sealed class Document : Entity<DocumentId>
             capturedMetadata.StandaloneValues,
             capturedMetadata.GroupInstances));
 
-        return Result.Success();
+        return CaptureMetadataSetResult.Success();
     }
 }

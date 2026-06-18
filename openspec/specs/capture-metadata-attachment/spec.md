@@ -8,22 +8,22 @@ The `Document` aggregate holds version-scoped captured metadata while in Draft; 
 
 ### Requirement: Document holds captured metadata in Draft
 
-A Document in Draft state SHALL hold the captured metadata payload associated with its bound `DocumentTypeVersionId`. The payload SHALL be replaceable while the document remains in Draft.
+A Document in Draft state SHALL hold the captured metadata payload associated with its bound `DocumentTypeVersionId` after the payload passes version-scoped validation. The payload SHALL be replaceable while the document remains in Draft.
 
 #### Scenario: Attach metadata to draft document
 
-- **WHEN** a Draft document receives a captured metadata payload via `SetCapturedMetadata`
+- **WHEN** a Draft document receives a captured metadata payload via `SetCapturedMetadata` that passes validation
 - **THEN** the document SHALL expose the current payload through `CapturedMetadata`
 
 #### Scenario: Replace metadata on draft document
 
-- **WHEN** a Draft document already has captured metadata and receives a new captured payload via `SetCapturedMetadata`
+- **WHEN** a Draft document already has captured metadata and receives a new captured payload via `SetCapturedMetadata` that passes validation
 - **THEN** the document SHALL replace the prior payload with the new payload
 
 #### Scenario: Document starts without metadata
 
 - **WHEN** a document is created via `Create`
-- **THEN** `CapturedMetadata` SHALL be null until explicitly set
+- **THEN** `CapturedMetadata` SHALL be null until explicitly set with a valid payload
 
 ### Requirement: Metadata is immutable after Complete
 
@@ -60,15 +60,6 @@ The aggregate SHALL store captured metadata as Documents-owned value types struc
 
 - **WHEN** `SetCapturedMetadata` accepts a `CapturedMetadataPayload`
 - **THEN** the aggregate SHALL persist the data as `DocumentCapturedMetadata` with standalone keyword values and group instances matching the contract structure
-
-### Requirement: No schema validation in attachment slice
-
-Metadata attachment in slice 017 SHALL NOT validate payload contents against the bound document type version schema.
-
-#### Scenario: Unvalidated payload is accepted on Draft
-
-- **WHEN** a Draft document receives a `CapturedMetadataPayload` that has not been validated against Metadata schema
-- **THEN** `SetCapturedMetadata` SHALL succeed and store the payload without invoking a validation port
 
 ### Requirement: Existing document behaviors unchanged
 

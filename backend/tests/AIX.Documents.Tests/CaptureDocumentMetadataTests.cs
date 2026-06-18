@@ -1,7 +1,6 @@
 using AIX.Documents.Contracts;
 using AIX.Documents.Domain;
 using AIX.Documents.Events;
-using AIX.SharedKernel.Primitives;
 using FluentAssertions;
 
 namespace AIX.Documents.Tests;
@@ -13,6 +12,8 @@ public class CaptureDocumentMetadataTests
     private static readonly Guid ValidTaxonomyNodeId = Guid.Parse("33333333-3333-3333-3333-333333333333");
     private static readonly Guid ValidUserId = Guid.Parse("44444444-4444-4444-4444-444444444444");
     private static readonly Guid ValidFileId = Guid.Parse("55555555-5555-5555-5555-555555555555");
+
+    private static readonly ICaptureMetadataValidator Valid = new AlwaysValidCaptureMetadataValidator();
 
     [Fact]
     public void new_document_metadata_is_null_until_set()
@@ -29,7 +30,7 @@ public class CaptureDocumentMetadataTests
         var payload = CreatePayload(
             standaloneValues: new Dictionary<string, string?> { ["vendor_name"] = "Acme Corp" });
 
-        var result = document.SetCapturedMetadata(payload, new FakeClock());
+        var result = document.SetCapturedMetadata(payload, Valid, new FakeClock());
 
         result.IsSuccess.Should().BeTrue();
         document.CapturedMetadata.Should().NotBeNull();
@@ -54,9 +55,9 @@ public class CaptureDocumentMetadataTests
                     new Dictionary<string, string?> { ["description"] = "Widget" })
             ]);
 
-        document.SetCapturedMetadata(firstPayload, new FakeClock()).IsSuccess.Should().BeTrue();
+        document.SetCapturedMetadata(firstPayload, Valid, new FakeClock()).IsSuccess.Should().BeTrue();
 
-        var result = document.SetCapturedMetadata(secondPayload, new FakeClock());
+        var result = document.SetCapturedMetadata(secondPayload, Valid, new FakeClock());
 
         result.IsSuccess.Should().BeTrue();
         document.CapturedMetadata!.StandaloneValues.Should().ContainKey("vendor_name")
@@ -71,7 +72,7 @@ public class CaptureDocumentMetadataTests
         var document = CreateDocument();
         var originalPayload = CreatePayload(
             standaloneValues: new Dictionary<string, string?> { ["vendor_name"] = "Acme Corp" });
-        document.SetCapturedMetadata(originalPayload, new FakeClock()).IsSuccess.Should().BeTrue();
+        document.SetCapturedMetadata(originalPayload, Valid, new FakeClock()).IsSuccess.Should().BeTrue();
 
         var documentTypeId = document.DocumentTypeId;
         var documentTypeVersionId = document.DocumentTypeVersionId;
@@ -80,7 +81,7 @@ public class CaptureDocumentMetadataTests
         var updatePayload = CreatePayload(
             standaloneValues: new Dictionary<string, string?> { ["vendor_name"] = "Changed Corp" });
 
-        var result = document.SetCapturedMetadata(updatePayload, new FakeClock());
+        var result = document.SetCapturedMetadata(updatePayload, Valid, new FakeClock());
 
         result.IsSuccess.Should().BeFalse();
         result.Error.Should().Be(DocumentErrors.CannotModifyWhenComplete);
@@ -98,7 +99,7 @@ public class CaptureDocumentMetadataTests
         var payload = CreatePayload(
             standaloneValues: new Dictionary<string, string?> { ["vendor_name"] = "Acme Corp" });
 
-        document.SetCapturedMetadata(payload, clock).IsSuccess.Should().BeTrue();
+        document.SetCapturedMetadata(payload, Valid, clock).IsSuccess.Should().BeTrue();
 
         document.DomainEvents.Should().Contain(e => e is DocumentMetadataCaptured);
         var captured = document.DomainEvents.OfType<DocumentMetadataCaptured>().Single();
@@ -117,7 +118,7 @@ public class CaptureDocumentMetadataTests
         var payload = CreatePayload(
             standaloneValues: new Dictionary<string, string?> { ["vendor_name"] = "Acme Corp" });
 
-        document.SetCapturedMetadata(payload, new FakeClock()).IsSuccess.Should().BeTrue();
+        document.SetCapturedMetadata(payload, Valid, new FakeClock()).IsSuccess.Should().BeTrue();
 
         document.DocumentTypeId.Should().Be(documentTypeId);
         document.DocumentTypeVersionId.Should().Be(documentTypeVersionId);
@@ -129,7 +130,7 @@ public class CaptureDocumentMetadataTests
         var document = CreateDocument();
         var metadataPayload = CreatePayload(
             standaloneValues: new Dictionary<string, string?> { ["vendor_name"] = "Acme Corp" });
-        document.SetCapturedMetadata(metadataPayload, new FakeClock()).IsSuccess.Should().BeTrue();
+        document.SetCapturedMetadata(metadataPayload, Valid, new FakeClock()).IsSuccess.Should().BeTrue();
         document.Complete(new FakeClock()).IsSuccess.Should().BeTrue();
 
         var result = document.AttachFile(
@@ -163,12 +164,5 @@ public class CaptureDocumentMetadataTests
 
         result.IsSuccess.Should().BeTrue();
         return result.Value!;
-    }
-
-    private static Document CreateCompleteDocument()
-    {
-        var document = CreateDocument();
-        document.Complete(new FakeClock()).IsSuccess.Should().BeTrue();
-        return document;
     }
 }
