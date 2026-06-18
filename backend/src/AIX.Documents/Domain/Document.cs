@@ -82,13 +82,20 @@ public sealed class Document : Entity<DocumentId>
         return Result<Document>.Success(document);
     }
 
-    public Result Complete(IClock clock)
+    public Result Complete(ICaptureMetadataValidator validator, IClock clock)
     {
+        ArgumentNullException.ThrowIfNull(validator);
         ArgumentNullException.ThrowIfNull(clock);
 
         if (State == DocumentState.Complete)
         {
             return Result.Failure(DocumentErrors.AlreadyComplete);
+        }
+
+        var readiness = DocumentCaptureReadiness.Evaluate(this, validator);
+        if (!readiness.IsReady)
+        {
+            return Result.Failure(readiness.Reasons[0]);
         }
 
         State = DocumentState.Complete;

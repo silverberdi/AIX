@@ -12,6 +12,7 @@ public class CaptureDocumentMetadataTests
     private static readonly Guid ValidTaxonomyNodeId = Guid.Parse("33333333-3333-3333-3333-333333333333");
     private static readonly Guid ValidUserId = Guid.Parse("44444444-4444-4444-4444-444444444444");
     private static readonly Guid ValidFileId = Guid.Parse("55555555-5555-5555-5555-555555555555");
+    private static readonly Guid CapturePrimaryFileId = Guid.Parse("77777777-7777-7777-7777-777777777777");
 
     private static readonly ICaptureMetadataValidator Valid = new AlwaysValidCaptureMetadataValidator();
 
@@ -73,10 +74,11 @@ public class CaptureDocumentMetadataTests
         var originalPayload = CreatePayload(
             standaloneValues: new Dictionary<string, string?> { ["vendor_name"] = "Acme Corp" });
         document.SetCapturedMetadata(originalPayload, Valid, new FakeClock()).IsSuccess.Should().BeTrue();
+        AttachPrimaryFile(document, CapturePrimaryFileId);
 
         var documentTypeId = document.DocumentTypeId;
         var documentTypeVersionId = document.DocumentTypeVersionId;
-        document.Complete(new FakeClock()).IsSuccess.Should().BeTrue();
+        document.Complete(Valid, new FakeClock()).IsSuccess.Should().BeTrue();
 
         var updatePayload = CreatePayload(
             standaloneValues: new Dictionary<string, string?> { ["vendor_name"] = "Changed Corp" });
@@ -131,11 +133,12 @@ public class CaptureDocumentMetadataTests
         var metadataPayload = CreatePayload(
             standaloneValues: new Dictionary<string, string?> { ["vendor_name"] = "Acme Corp" });
         document.SetCapturedMetadata(metadataPayload, Valid, new FakeClock()).IsSuccess.Should().BeTrue();
-        document.Complete(new FakeClock()).IsSuccess.Should().BeTrue();
+        AttachPrimaryFile(document, CapturePrimaryFileId);
+        document.Complete(Valid, new FakeClock()).IsSuccess.Should().BeTrue();
 
         var result = document.AttachFile(
             new DocumentFileId(ValidFileId),
-            DocumentFileRole.Primary,
+            DocumentFileRole.Supporting,
             "invoice.pdf",
             "application/pdf",
             1024,
@@ -143,8 +146,17 @@ public class CaptureDocumentMetadataTests
 
         result.IsSuccess.Should().BeFalse();
         result.Error.Should().Be(DocumentErrors.CannotModifyWhenComplete);
-        document.Files.Should().BeEmpty();
+        document.Files.Should().NotContain(file => file.Id == new DocumentFileId(ValidFileId));
     }
+
+    private static void AttachPrimaryFile(Document document, Guid fileId) =>
+        document.AttachFile(
+            new DocumentFileId(fileId),
+            DocumentFileRole.Primary,
+            "invoice.pdf",
+            "application/pdf",
+            1024,
+            new FakeClock()).IsSuccess.Should().BeTrue();
 
     private static CapturedMetadataPayload CreatePayload(
         IReadOnlyDictionary<string, string?>? standaloneValues = null,

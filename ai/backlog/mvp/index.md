@@ -21,7 +21,7 @@
 | slice-017-document-metadata-attachment | Wave 3 | Done | slice-016 |
 | slice-018-capture-validation-port | Wave 3 | Done | slice-016, slice-017, slice-015 |
 | slice-019-document-completion-readiness | Wave 3 | Done | slice-004, slice-017, slice-018 |
-| slice-020-complete-with-capture-enforcement | Wave 3 | Pending | slice-019 |
+| slice-020-complete-with-capture-enforcement | Wave 3 | Done | slice-019 |
 | slice-021-capture-context-contract | Wave 3 | Pending (optional, last priority) | slice-014, slice-016 |
 
 ## Wave folders

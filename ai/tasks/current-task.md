@@ -13,15 +13,17 @@ Then continue with this file.
 
 ## Active slice
 
-**slice-020-complete-with-capture-enforcement** — Wave 3 — Capture MVP
+**slice-021-capture-context-contract** — Wave 3 — Capture MVP (**optional, last priority**)
 
-- Slice file: `ai/backlog/mvp/wave-3-capture/slice-020-complete-with-capture-enforcement.md`
+Slice 021 is optional and last-priority within Wave 3 (required only before future API/UI renderer work). If it is deferred, proceed to the **Wave 3 Domain Review** instead.
+
+- Slice file: `ai/backlog/mvp/wave-3-capture/slice-021-capture-context-contract.md`
 - Planning reference: `openspec/changes/wave-3-capture-mvp-planning/design.md`
 - Wave 3 folder: `ai/backlog/mvp/wave-3-capture/`
 
 ## Context
 
-Wave 2 and **Wave 2 Domain Review** are **Done** (review verified 2026-05-23, **PASS**). Slice 016 introduced passive capture contracts in `AIX.Documents.Contracts`. Slice 017 attached captured metadata on the `Document` aggregate (Draft only). Slice 018 added the `ICaptureMetadataValidator` port and wired `SetCapturedMetadata` to version-scoped validation (validates before store; Complete guard before validation). Slice 019 added the pure `DocumentCaptureReadiness.Evaluate(document, validator)` policy returning `CaptureReadinessResult` (ready, or not-ready with deterministic reasons: `MetadataRequired` / `MetadataInvalid` / `PrimaryFileRequired`), with no state mutation and `Complete()` left unchanged. Slice 020 now makes `Complete()` enforce that readiness policy. Core path is 016–020; slice 021 is last-priority and optional.
+Wave 2 and **Wave 2 Domain Review** are **Done** (review verified 2026-05-23, **PASS**). Slice 016 introduced passive capture contracts in `AIX.Documents.Contracts`. Slice 017 attached captured metadata on the `Document` aggregate (Draft only). Slice 018 added the `ICaptureMetadataValidator` port and wired `SetCapturedMetadata` to version-scoped validation (validates before store; Complete guard before validation). Slice 019 added the pure `DocumentCaptureReadiness.Evaluate(document, validator)` policy returning `CaptureReadinessResult` (ready, or not-ready with deterministic reasons: `MetadataRequired` / `MetadataInvalid` / `PrimaryFileRequired`), with no state mutation and `Complete()` left unchanged. Slice 020 made `Complete(ICaptureMetadataValidator, IClock)` **enforce** that readiness policy (AlreadyComplete guard first; not-ready → deterministic failure with no state change / no event; capture-ready → Complete + `DocumentCompleted`). The core capture path 016–020 is now **Done**; slice 021 is last-priority and optional.
 
 ### Wave 3 slice order
 
@@ -31,8 +33,8 @@ Wave 2 and **Wave 2 Domain Review** are **Done** (review verified 2026-05-23, **
 | slice-017-document-metadata-attachment | **Done** |
 | slice-018-capture-validation-port | **Done** |
 | slice-019-document-completion-readiness | **Done** |
-| slice-020-complete-with-capture-enforcement | **Next** |
-| slice-021-capture-context-contract | Pending (optional, last priority) |
+| slice-020-complete-with-capture-enforcement | **Done** |
+| slice-021-capture-context-contract | **Next** (optional, last priority) |
 
 ## Execution rules
 

@@ -165,7 +165,7 @@ public class AttachDocumentFileTests
 
         result.IsSuccess.Should().BeFalse();
         result.Error.Should().Be(DocumentErrors.CannotModifyWhenComplete);
-        document.Files.Should().BeEmpty();
+        document.Files.Should().NotContain(file => file.Id == new DocumentFileId(ValidFileId));
     }
 
     [Fact]
@@ -210,7 +210,7 @@ public class AttachDocumentFileTests
         AttachPrimaryFile(document, new DocumentFileId(ValidFileId));
 
         document.State.Should().Be(DocumentState.Complete);
-        document.Files.Should().BeEmpty();
+        document.Files.Should().NotContain(file => file.Id == new DocumentFileId(ValidFileId));
     }
 
     private static Result AttachPrimaryFile(
@@ -246,8 +246,9 @@ public class AttachDocumentFileTests
 
     private static Document CreateCompleteDocument()
     {
-        var document = CreateDocument();
-        document.Complete(new FakeClock()).IsSuccess.Should().BeTrue();
+        var context = CaptureValidationContext.WithRequiredVendorAndAmount();
+        var document = context.CreateCaptureReadyDocument();
+        document.Complete(context.Validator, new FakeClock()).IsSuccess.Should().BeTrue();
         return document;
     }
 }

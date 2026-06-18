@@ -1,3 +1,4 @@
+using AIX.Documents.Contracts;
 using AIX.Documents.Domain;
 using AIX.Metadata.Domain;
 using FluentAssertions;
@@ -11,6 +12,8 @@ internal sealed class CaptureValidationContext
     private static readonly Guid DocumentTypeGuid = Guid.Parse("11111111-1111-1111-1111-111111111111");
     private static readonly Guid TaxonomyNodeGuid = Guid.Parse("33333333-3333-3333-3333-333333333333");
     private static readonly Guid UserGuid = Guid.Parse("44444444-4444-4444-4444-444444444444");
+    private static readonly Guid PrimaryFileGuid = Guid.Parse("77777777-7777-7777-7777-777777777777");
+    private static readonly Guid SupportingFileGuid = Guid.Parse("88888888-8888-8888-8888-888888888888");
 
     private readonly Guid _versionGuid;
 
@@ -34,6 +37,43 @@ internal sealed class CaptureValidationContext
         result.IsSuccess.Should().BeTrue();
         return result.Value!;
     }
+
+    public Document CreateCaptureReadyDocument()
+    {
+        var document = CreateDraftDocument();
+        SetValidMetadata(document);
+        AttachPrimaryFile(document);
+        return document;
+    }
+
+    public void SetValidMetadata(Document document)
+    {
+        var payload = new CapturedMetadataPayload(new Dictionary<string, string?>
+        {
+            ["vendor_name"] = "Acme Corp",
+            ["amount"] = "100.50"
+        });
+
+        document.SetCapturedMetadata(payload, Validator, new FakeClock()).IsSuccess.Should().BeTrue();
+    }
+
+    public static void AttachPrimaryFile(Document document) =>
+        document.AttachFile(
+            new DocumentFileId(PrimaryFileGuid),
+            DocumentFileRole.Primary,
+            "invoice.pdf",
+            "application/pdf",
+            1024,
+            new FakeClock()).IsSuccess.Should().BeTrue();
+
+    public static void AttachSupportingFile(Document document) =>
+        document.AttachFile(
+            new DocumentFileId(SupportingFileGuid),
+            DocumentFileRole.Supporting,
+            "receipt.pdf",
+            "application/pdf",
+            512,
+            new FakeClock()).IsSuccess.Should().BeTrue();
 
     public static CaptureValidationContext WithRequiredVendorAndAmount() =>
         FromFields(

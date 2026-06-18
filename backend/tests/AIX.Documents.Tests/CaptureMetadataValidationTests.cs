@@ -146,7 +146,8 @@ public class CaptureMetadataValidationTests
             ["amount"] = "100.50"
         });
         document.SetCapturedMetadata(validPayload, context.Validator, new FakeClock()).IsSuccess.Should().BeTrue();
-        document.Complete(new FakeClock()).IsSuccess.Should().BeTrue();
+        CaptureValidationContext.AttachPrimaryFile(document);
+        document.Complete(context.Validator, new FakeClock()).IsSuccess.Should().BeTrue();
 
         var rejectingValidator = new RejectingCaptureMetadataValidator();
         var update = Payload(new Dictionary<string, string?>
