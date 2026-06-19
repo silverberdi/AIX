@@ -1,6 +1,6 @@
 # Current Execution State
 
-Last updated: 2026-06-18 (slice-020 complete). Refresh after each slice completes or health changes.
+Last updated: 2026-06-18 (Wave 3 Domain Review **PASS**; core 016–020 closed; slice 021 deferred). Refresh after each slice completes or health changes.
 
 ## Wave 0 progress
 
@@ -50,7 +50,10 @@ Wave 2 is **complete**.
 | slice-018-capture-validation-port | **Done** |
 | slice-019-document-completion-readiness | **Done** |
 | slice-020-complete-with-capture-enforcement | **Done** |
-| slice-021-capture-context-contract | **Next** (optional, last priority) |
+| slice-021-capture-context-contract | **Deferred / Optional** (does not block Wave 3 closure) |
+| **Wave 3 Domain Review** | **Done** — `docs/reviews/wave-3-domain-review.md` (2026-06-18) — **PASS** |
+
+**Wave 3 Capture MVP core is complete through slices 016–020.** Slice 021 is deferred/optional and becomes necessary only before API/UI renderer or capture-context read-model work — it does not block Wave 3 closure.
 
 Backlog: `ai/backlog/mvp/wave-3-capture/`
 
@@ -83,9 +86,9 @@ cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.
 | PrimeNG 21 | **Pending** — not installed yet |
 | Avalon theme | **Pending** — not configured yet |
 
-## Current slice
+## Current focus
 
-**slice-021-capture-context-contract** — optional, last-priority Wave 3 slice (required only before future API/UI renderer work). If deferred, proceed to the Wave 3 Domain Review. See `ai/backlog/mvp/wave-3-capture/`.
+**Wave 4 preparation / planning — OpenSpec config cleanup.** Wave 3 Capture MVP core (016–020) is closed and reviewed (**PASS**). Slice 021 remains in backlog as **deferred / optional** (pull forward only before API/UI renderer or capture-context read-model work). Do not start Wave 4 implementation yet. See `ai/tasks/current-task.md`.
 
 ## Slice 020 summary (complete)
 

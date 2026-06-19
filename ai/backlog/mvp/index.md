@@ -22,7 +22,7 @@
 | slice-018-capture-validation-port | Wave 3 | Done | slice-016, slice-017, slice-015 |
 | slice-019-document-completion-readiness | Wave 3 | Done | slice-004, slice-017, slice-018 |
 | slice-020-complete-with-capture-enforcement | Wave 3 | Done | slice-019 |
-| slice-021-capture-context-contract | Wave 3 | Pending (optional, last priority) | slice-014, slice-016 |
+| slice-021-capture-context-contract | Wave 3 | Deferred / Optional (does not block Wave 3 closure) | slice-014, slice-016 |
 
 ## Wave folders
 
@@ -33,4 +33,4 @@
 | Wave 2 — Metadata & Layouts | `ai/backlog/mvp/wave-2-metadata-layouts/` |
 | Wave 3 — Capture MVP | `ai/backlog/mvp/wave-3-capture/` |
 
-**Wave 3 notes:** Core capture path is slices 016–020. Slice 021 is last-priority and optional within Wave 3; required only before future API/UI renderer work.
+**Wave 3 notes:** Core Capture MVP is **complete** through slices 016–020 (Wave 3 Domain Review **PASS**, 2026-06-18 — `docs/reviews/wave-3-domain-review.md`). Slice 021 is **deferred / optional** and does **not** block Wave 3 closure; it becomes necessary only before API/UI renderer or capture-context read-model work. Next focus: Wave 4 preparation (OpenSpec config cleanup).

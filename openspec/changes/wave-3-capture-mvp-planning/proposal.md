@@ -1,3 +1,9 @@
+## Status
+
+**Planning complete; Wave 3 core delivered and reviewed.** All planning tasks are done, and the implementation slices this change scoped were delivered as their own atomic OpenSpec changes (016–020, archived). The **Wave 3 Domain Review** (2026-06-18, `docs/reviews/wave-3-domain-review.md`) returned **PASS**: the Capture MVP core is **complete through slices 016–020**.
+
+**Slice 021 (`capture-context-contract`) is deferred / optional and does NOT block Wave 3 closure.** It is not part of the core capture completion path and becomes necessary only before API/UI renderer slices or capture-context read-model work begin. It remains in the backlog (not implemented, not deleted). The next focus is **Wave 4 preparation (OpenSpec config cleanup)**, not Wave 3 slice work.
+
 ## Why
 
 AIX has completed Waves 0–2: the Document aggregate, DocumentType versioning, and version-scoped metadata schema with capture validation exist in `AIX.Metadata`, but Documents cannot yet hold captured metadata, enforce validation at capture time, or gate completion on metadata correctness. Wave 2 Domain Review (**PASS**, 2026-05-23) confirmed the domain foundation is ready and explicitly requires Wave 3 slices to be defined under `ai/backlog/mvp/` before any implementation begins.

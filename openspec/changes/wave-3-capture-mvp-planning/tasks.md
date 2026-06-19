@@ -29,3 +29,10 @@
 - [x] 5.2 Do **not** run `/opsx:apply` for this planning change — implementation begins with a new OpenSpec change per slice (starting with slice-016)
 
 **Note:** This tasks list governs the planning change itself. Individual slice implementation tasks will be created when each slice becomes its own OpenSpec apply change.
+
+## 6. Outcome (post Wave 3 Domain Review)
+
+- [x] 6.1 Slices 016–020 implemented and archived as atomic OpenSpec changes; Wave 3 Capture MVP core **complete**.
+- [x] 6.2 **Wave 3 Domain Review PASS** (2026-06-18, `docs/reviews/wave-3-domain-review.md`).
+- [x] 6.3 Slice 021 classified **deferred / optional** — does not block Wave 3 closure; required only before API/UI renderer or capture-context read-model work. Not implemented, not deleted.
+- [ ] 6.4 Archive this planning change once explicitly ready (`openspec validate --all` passing) as part of Wave 4 preparation / OpenSpec config cleanup.

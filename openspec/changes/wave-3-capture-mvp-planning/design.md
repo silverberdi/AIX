@@ -146,7 +146,7 @@ Slice 020 changes `Complete()` to call readiness first; new errors e.g. `Documen
 
 ### Capture context contract (slice 021 — last-priority, optional)
 
-For future renderer/API slices, define `DocumentCaptureContext` in `AIX.Documents.Contracts`. This slice is **not required** for the core capture completion path (016–020). It is **required only before** future API or UI renderer work begins. Defer if Wave 3 scope must be reduced.
+For future renderer/API slices, define `DocumentCaptureContext` in `AIX.Documents.Contracts`. This slice is **not required** for the core capture completion path (016–020). It is **required only before** API/UI renderer slices or capture-context read-model work begin. **Deferred per the Wave 3 Domain Review (PASS, 2026-06-18):** it does not block Wave 3 closure and is not needed before Wave 4 domain work. It stays in the backlog (not implemented, not deleted); pull it forward only when the first capture renderer/API or read-model slice is scheduled.
 
 Contents:
 

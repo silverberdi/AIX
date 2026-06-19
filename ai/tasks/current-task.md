@@ -11,21 +11,30 @@ Load operational memory (read in order):
 
 Then continue with this file.
 
-## Active slice
+## Current task
 
-**slice-021-capture-context-contract** — Wave 3 — Capture MVP (**optional, last priority**)
+**Wave 4 preparation / planning — OpenSpec config cleanup.**
 
-Slice 021 is optional and last-priority within Wave 3 (required only before future API/UI renderer work). If it is deferred, proceed to the **Wave 3 Domain Review** instead.
+Wave 3 — Capture MVP core is **complete and reviewed**: slices 016–020 are Done and the **Wave 3 Domain Review** is **PASS** (2026-06-18, `docs/reviews/wave-3-domain-review.md`). The next task is Wave 4 preparation, beginning with OpenSpec config cleanup — **not** Wave 3 slice work and **not** Wave 4 implementation.
 
-- Slice file: `ai/backlog/mvp/wave-3-capture/slice-021-capture-context-contract.md`
-- Planning reference: `openspec/changes/wave-3-capture-mvp-planning/design.md`
-- Wave 3 folder: `ai/backlog/mvp/wave-3-capture/`
+- Domain review: `docs/reviews/wave-3-domain-review.md`
+- OpenSpec config: `openspec/config.yaml`
+- Planning change: `openspec/changes/wave-3-capture-mvp-planning/`
+- Backlog registry: `ai/backlog/mvp/index.md`
 
-## Context
+### Scope of Wave 4 preparation (OpenSpec config cleanup)
 
-Wave 2 and **Wave 2 Domain Review** are **Done** (review verified 2026-05-23, **PASS**). Slice 016 introduced passive capture contracts in `AIX.Documents.Contracts`. Slice 017 attached captured metadata on the `Document` aggregate (Draft only). Slice 018 added the `ICaptureMetadataValidator` port and wired `SetCapturedMetadata` to version-scoped validation (validates before store; Complete guard before validation). Slice 019 added the pure `DocumentCaptureReadiness.Evaluate(document, validator)` policy returning `CaptureReadinessResult` (ready, or not-ready with deterministic reasons: `MetadataRequired` / `MetadataInvalid` / `PrimaryFileRequired`), with no state mutation and `Complete()` left unchanged. Slice 020 made `Complete(ICaptureMetadataValidator, IClock)` **enforce** that readiness policy (AlreadyComplete guard first; not-ready → deterministic failure with no state change / no event; capture-ready → Complete + `DocumentCompleted`). The core capture path 016–020 is now **Done**; slice 021 is last-priority and optional.
+- Confirm `openspec/config.yaml` context reflects current reality (Wave 3 core complete; slice 021 deferred; Wave 4 planning is next, not yet started).
+- Decide whether to archive the completed planning change `wave-3-capture-mvp-planning` (its tasks are done); archive only when explicitly ready and `openspec validate --all` passes.
+- Tidy any stale change/spec references before Wave 4 planning artifacts are authored.
 
-### Wave 3 slice order
+## Slice 021 — Deferred / Optional (not active work)
+
+**slice-021-capture-context-contract** stays in the backlog as **deferred / optional**. It is **not** part of the core capture completion path (016–020) and does **not** block Wave 3 closure. It becomes necessary **only before** API/UI renderer slices or capture-context read-model work begin. Do not implement, start, or delete it now.
+
+- Slice file (kept): `ai/backlog/mvp/wave-3-capture/slice-021-capture-context-contract.md`
+
+## Wave 3 status (closed)
 
 | Slice | Status |
 |-------|--------|
@@ -34,23 +43,21 @@ Wave 2 and **Wave 2 Domain Review** are **Done** (review verified 2026-05-23, **
 | slice-018-capture-validation-port | **Done** |
 | slice-019-document-completion-readiness | **Done** |
 | slice-020-complete-with-capture-enforcement | **Done** |
-| slice-021-capture-context-contract | **Next** (optional, last priority) |
+| slice-021-capture-context-contract | **Deferred / Optional** (does not block closure) |
+| **Wave 3 Domain Review** | **Done — PASS** (`docs/reviews/wave-3-domain-review.md`) |
 
 ## Execution rules
 
-1. **Test-first** — add or extend behavior tests before or alongside domain code.
-2. **Read before edit** — memory files above, slice file, and relevant `docs/`.
-3. **Bounded scope** — touch only projects listed in the active slice.
-4. **No drift** — no persistence, APIs, EF Core, MediatR, UI, or unrelated BCs unless the slice requires it.
-5. **Minimal change** — satisfy the slice only.
+1. **Do not start Wave 4 implementation** — this is preparation/planning only.
+2. **Read before edit** — memory files above, the domain review, and relevant `docs/`.
+3. **No drift** — no persistence, APIs, EF Core, MediatR, UI, or unrelated BCs.
+4. **Do not implement or delete slice 021** — it remains deferred in the backlog.
+5. **Minimal change** — config/planning hygiene only.
 
 ## Validation
 
 ```bash
-cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.sln
+openspec validate --all
 ```
 
-## After each Wave 3 slice
-
-1. Update `ai/context/memory.md`, `ai/context/current-state.md`, and `ai/backlog/mvp/index.md`.
-2. Point this file at the next Wave 3 slice.
+(Backend build/tests unchanged from slice-020: full solution **218 passed / 0 failed**.)
