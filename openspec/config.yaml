@@ -65,5 +65,5 @@ rules:
     - Describe observable behavior; avoid implementation details.
   tasks:
     - Include verification (local build/tests confirmed by the developer).
-    - "Include control-doc updates: ai/backlog/mvp/index.md, ai/tasks/current-task.md, ai/context/current-state.md, ai/context/memory.md."
+    - Include control-doc updates: ai/backlog/mvp/index.md, ai/tasks/current-task.md, ai/context/current-state.md, ai/context/memory.md.
     - Include handoff to the next task or slice.
