@@ -13,20 +13,30 @@ Then continue with this file.
 
 ## Current task
 
-**Wave 4 preparation / planning — OpenSpec config cleanup.**
+**Wave 4 planning — author the first Wave 4 OpenSpec proposal (not started).**
 
-Wave 3 — Capture MVP core is **complete and reviewed**: slices 016–020 are Done and the **Wave 3 Domain Review** is **PASS** (2026-06-18, `docs/reviews/wave-3-domain-review.md`). The next task is Wave 4 preparation, beginning with OpenSpec config cleanup — **not** Wave 3 slice work and **not** Wave 4 implementation.
+Wave 3 — Capture MVP core is **complete and reviewed**: slices 016–020 are Done and the **Wave 3 Domain Review** is **PASS** (2026-06-18, `docs/reviews/wave-3-domain-review.md`). OpenSpec config cleanup is **complete and committed**. The next task is to author the first Wave 4 OpenSpec proposal — only after confirming the Wave 4 objective and scope — **not** Wave 3 slice work and **not** Wave 4 implementation.
 
 - Domain review: `docs/reviews/wave-3-domain-review.md`
 - OpenSpec config: `openspec/config.yaml`
-- Planning change: `openspec/changes/wave-3-capture-mvp-planning/`
 - Backlog registry: `ai/backlog/mvp/index.md`
 
-### Scope of Wave 4 preparation (OpenSpec config cleanup)
+### Next step
 
-- Confirm `openspec/config.yaml` context reflects current reality (Wave 3 core complete; slice 021 deferred; Wave 4 planning is next, not yet started).
-- Decide whether to archive the completed planning change `wave-3-capture-mvp-planning` (its tasks are done); archive only when explicitly ready and `openspec validate --all` passes.
-- Tidy any stale change/spec references before Wave 4 planning artifacts are authored.
+- Author the first Wave 4 OpenSpec proposal **only after** confirming the Wave 4 objective and scope (recorded below and in `ai/context/active-decisions.md`).
+
+### Wave 4 planning decision (recorded 2026-06-19 — not started)
+
+**Wave 4 = Search MVP Domain Foundation.** Decision recorded in `ai/context/active-decisions.md` and `ai/backlog/mvp/index.md`.
+
+- Wave 4 stays **domain-first**: introduce a new **`AIX.Search`** bounded context + **passive search contracts**, plus pure domain/search modeling only.
+- **Not** in Wave 4: persistence, EF Core, HTTP APIs, UI, MediatR, search infrastructure, full-text indexing, storage, or authorization filtering.
+- **Objective:** model how completed documents become discoverable via structured, metadata-driven search (contracts + pure policies + Saved Search aggregate).
+- **Candidate slices:** 022 (Search BC scaffold + projection contract), 023 (structured query/criteria model), 024 (pure search projection builder), 025 (Saved Search aggregate); **026 optional/deferred** (search match/evaluation policy). Slice files **not yet authored**.
+- **Authorization filtering deferred to Wave 5**; **no runtime search exposure before security exists**.
+- **Slice 021 remains deferred** and is not pulled forward by Wave 4.
+
+This remains **planning only** — do not author Wave 4 slice files or start implementation before Wave 4 is explicitly greenlit through an OpenSpec proposal.
 
 ## Slice 021 — Deferred / Optional (not active work)
 

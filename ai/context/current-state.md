@@ -88,7 +88,9 @@ cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.
 
 ## Current focus
 
-**Wave 4 preparation / planning — OpenSpec config cleanup.** Wave 3 Capture MVP core (016–020) is closed and reviewed (**PASS**). Slice 021 remains in backlog as **deferred / optional** (pull forward only before API/UI renderer or capture-context read-model work). Do not start Wave 4 implementation yet. See `ai/tasks/current-task.md`.
+**Wave 4 planning — author the first Wave 4 OpenSpec proposal.** Wave 3 Capture MVP core (016–020) is closed and reviewed (**PASS**); OpenSpec config cleanup is **complete and committed**. Slice 021 remains in backlog as **deferred / optional** (pull forward only before API/UI renderer or capture-context read-model work). Do not start Wave 4 implementation yet. See `ai/tasks/current-task.md`.
+
+**Wave 4 planning decision recorded (2026-06-19):** Wave 4 = **Search MVP Domain Foundation** — **domain-first**, new **`AIX.Search`** BC + passive search contracts + pure domain/search modeling. **No** persistence, EF Core, APIs, UI, MediatR, search infrastructure, full-text indexing, storage, or authorization filtering. **Authorization filtering deferred to Wave 5; no runtime search exposure before security exists.** Candidate slices **022–025** (+ optional/deferred **026**) noted in `ai/backlog/mvp/index.md`; slice files **not yet authored**. Slice 021 stays deferred. Details: `ai/context/active-decisions.md`.
 
 ## Slice 020 summary (complete)
 

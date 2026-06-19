@@ -29,3 +29,13 @@ Things agents must **avoid**. Reviewers should flag violations as blockers when 
 - Skipping **`ai/context/memory.md`** and **`ai/tasks/current-task.md`** at session start
 - Expanding scope with drive-by refactors, extra docs, or unrelated features
 - Assuming Wave 0 needs persistence/API/UI because “the app will need them eventually”
+
+## Wave 4 — Search MVP Domain Foundation (domain-first)
+
+- Adding **search infrastructure, full-text indexing, a search engine/index, persistence, or a query-execution runtime** during Wave 4 — it is **domain-first** (passive contracts + pure modeling) only
+- Adding **APIs, UI, MediatR, EF Core, or storage** to Wave 4 search slices
+- **Exposing search at runtime before Security (Wave 5) exists** — authorization filtering is **deferred to Wave 5**; do not ship a queryable/exposed search path without security
+- Building **authorization/permission filtering** into Wave 4 search modeling
+- Making **`AIX.Search`** reference the **`AIX.Documents` or `AIX.Metadata` domain projects directly** — cross-BC inputs must use **approved contracts/ports** (read-only), with any **domain coupling behind test-only adapters**; do not reverse-couple or alter the passive `AIX.Documents.Contracts` surface
+- Pulling **slice 021** forward as part of Wave 4 (it stays deferred — capture-context read model, not search projection)
+- **Authoring Wave 4 slice files or starting implementation** before Wave 4 is explicitly greenlit through an OpenSpec proposal

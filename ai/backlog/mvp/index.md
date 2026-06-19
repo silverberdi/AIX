@@ -23,6 +23,11 @@
 | slice-019-document-completion-readiness | Wave 3 | Done | slice-004, slice-017, slice-018 |
 | slice-020-complete-with-capture-enforcement | Wave 3 | Done | slice-019 |
 | slice-021-capture-context-contract | Wave 3 | Deferred / Optional (does not block Wave 3 closure) | slice-014, slice-016 |
+| slice-022-search-bc-scaffold-projection-contract | Wave 4 | Planned (candidate) | slice-016, slice-014 |
+| slice-023-structured-query-criteria-model | Wave 4 | Planned (candidate) | slice-022 |
+| slice-024-search-projection-builder | Wave 4 | Planned (candidate) | slice-022, slice-014, slice-017 |
+| slice-025-saved-search-aggregate | Wave 4 | Planned (candidate) | slice-023 |
+| slice-026-search-match-evaluation-policy | Wave 4 | Planned (Optional / Deferred) | slice-023, slice-024 |
 
 ## Wave folders
 
@@ -32,5 +37,26 @@
 | Wave 1 — Document Type System | `ai/backlog/mvp/wave-1-document-type-system/` |
 | Wave 2 — Metadata & Layouts | `ai/backlog/mvp/wave-2-metadata-layouts/` |
 | Wave 3 — Capture MVP | `ai/backlog/mvp/wave-3-capture/` |
+| Wave 4 — Search MVP (Domain Foundation) | `ai/backlog/mvp/wave-4-search/` *(folder + slice files not yet authored)* |
 
-**Wave 3 notes:** Core Capture MVP is **complete** through slices 016–020 (Wave 3 Domain Review **PASS**, 2026-06-18 — `docs/reviews/wave-3-domain-review.md`). Slice 021 is **deferred / optional** and does **not** block Wave 3 closure; it becomes necessary only before API/UI renderer or capture-context read-model work. Next focus: Wave 4 preparation (OpenSpec config cleanup).
+**Wave 3 notes:** Core Capture MVP is **complete** through slices 016–020 (Wave 3 Domain Review **PASS**, 2026-06-18 — `docs/reviews/wave-3-domain-review.md`). Slice 021 is **deferred / optional** and does **not** block Wave 3 closure; it becomes necessary only before API/UI renderer or capture-context read-model work.
+
+**Wave 4 notes (planning decision, 2026-06-19 — not yet started):** Wave 4 is the **Search MVP Domain Foundation** (`docs/roadmap/aix-mvp-sequencing.md` Wave 4 — Search MVP).
+
+**Objective:** Establish the Search MVP domain foundation — model how completed documents become discoverable via structured, metadata-driven search — delivered **domain-first** in a new **`AIX.Search`** bounded context (passive contracts + pure policies + a Saved Search aggregate). **No** persistence, EF Core, HTTP APIs, UI, MediatR, search infrastructure, full-text indexing, storage, or authorization filtering.
+
+**Candidate slices (not yet authored; subject to confirmation):**
+
+- **slice-022 — Search BC scaffold + search projection contract:** new `AIX.Search` + `AIX.Search.Contracts`; passive `SearchDocument`/projection DTO (identity, document type/version, state, indexed keyword/field values) consuming `AIX.Documents.Contracts` / `AIX.Metadata.Contracts` read-only.
+- **slice-023 — Structured query / search criteria model:** domain value objects for structured queries (filter by document type, version, state, keyword/field values, ranges) with validation; no execution engine.
+- **slice-024 — Search projection builder (pure):** pure mapper from a completed Document + projected `DocumentSchema` into a `SearchDocument`, behind a port with a **test-only** adapter (slice-018 pattern); no store.
+- **slice-025 — Saved Search aggregate:** named, reusable query definitions with validation and events; pure domain.
+- **slice-026 — Search match / evaluation policy (Optional / Deferred):** pure in-memory matching of a query against projections (analogous to `DocumentCaptureReadiness`); validates the model in tests without persistence.
+
+**Deferred / guardrails for Wave 4:**
+
+- **Authorization filtering is deferred to Wave 5** (Authorization MVP). Search depends on Security per the capability dependency map; **no runtime search exposure before security exists** — Wave 4 delivers the model only.
+- Persistence, indexing, query execution, HTTP search API, and search UI are **out of scope** and deferred to later, explicitly-scoped infra/UI work.
+- **Slice 021 remains deferred** and is not pulled forward by Wave 4.
+
+Next focus: author the first Wave 4 OpenSpec proposal only after confirming the Wave 4 objective and scope.
