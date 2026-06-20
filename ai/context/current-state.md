@@ -1,6 +1,6 @@
 # Current Execution State
 
-Last updated: 2026-06-18 (Wave 3 Domain Review **PASS**; core 016–020 closed; slice 021 deferred). Refresh after each slice completes or health changes.
+Last updated: 2026-06-20 (Wave 4 started — slice-022 Done locally, build/tests confirmed, pending OpenSpec sync/archive; core 016–020 closed; slice 021 deferred). Refresh after each slice completes or health changes.
 
 ## Wave 0 progress
 
@@ -57,18 +57,32 @@ Wave 2 is **complete**.
 
 Backlog: `ai/backlog/mvp/wave-3-capture/`
 
+## Wave 4 progress
+
+| Slice | Status |
+|-------|--------|
+| slice-022-search-bc-scaffold-projection-contract | **Done locally** (build/tests confirmed) — pending OpenSpec sync/archive |
+| slice-023-structured-query-criteria-model | Planned (next) |
+| slice-024-search-projection-builder | Planned |
+| slice-025-saved-search-aggregate | Planned |
+| slice-026-search-match-evaluation-policy | Planned (Optional / Deferred) |
+
+**slice-022** adds a separate passive `AIX.Search.Contracts` project (+ `AIX.Search.Contracts.Tests`) to `backend/AIX.sln` with the immutable `SearchDocument` projection. **Local build/tests confirmed** (full solution **227 passed / 0 failed**); Done locally, pending OpenSpec sync/archive. Backlog: `ai/backlog/mvp/index.md`.
+
 ## Backend health
 
 | Check | Status |
 |-------|--------|
 | .NET 9 solution (`backend/AIX.sln`) | Builds |
-| Full solution tests | **218 passed / 0 failed** — full `dotnet build AIX.sln` + `dotnet test AIX.sln` passed locally after slice-020 |
+| Full solution tests | **227 passed / 0 failed** — full `dotnet build AIX.sln` + `dotnet test AIX.sln` passed locally after slice-022 (was 218 after slice-020) |
 | `AIX.Documents.Tests` | **59 passed / 0 failed** (49 prior + 10 completion-enforcement scenarios) |
 | `AIX.SharedKernel.Tests` | **12/12** pass |
 | `AIX.Metadata.Tests` | **129/129** pass |
 | `AIX.Metadata.Contracts` | Builds (no SharedKernel dependency) |
 | `AIX.Documents.Contracts` | Builds (no forbidden dependencies) |
 | `AIX.Documents.Contracts.Tests` | **8/8** pass |
+| `AIX.Search.Contracts` | Builds (no `AIX.Documents`/`AIX.Metadata`/`AIX.Search` domain refs, no `AIX.SharedKernel`) |
+| `AIX.Search.Contracts.Tests` | Added (slice-022) — passing in full-solution run (**227 passed / 0 failed**) |
 
 Validation command:
 
@@ -88,9 +102,17 @@ cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.
 
 ## Current focus
 
-**Wave 4 planning — author the first Wave 4 OpenSpec proposal.** Wave 3 Capture MVP core (016–020) is closed and reviewed (**PASS**); OpenSpec config cleanup is **complete and committed**. Slice 021 remains in backlog as **deferred / optional** (pull forward only before API/UI renderer or capture-context read-model work). Do not start Wave 4 implementation yet. See `ai/tasks/current-task.md`.
+**Wave 4 — slice-022 Done locally; sync/archive, then start slice-023.** Wave 3 Capture MVP core (016–020) is closed and reviewed (**PASS**). slice-022 (Search BC scaffold + search projection contract) is **implemented and verified locally** (2026-06-20): **build/tests confirmed** (full solution **227 passed / 0 failed**) and `openspec validate` passed (**5 passed / 0 failed**) — **Done locally, pending OpenSpec sync/archive** (`/opsx-sync`, `/opsx-archive`, `openspec validate`, then commit). Slice 021 remains in backlog as **deferred / optional** and is not pulled forward. See `ai/tasks/current-task.md`.
 
 **Wave 4 planning decision recorded (2026-06-19):** Wave 4 = **Search MVP Domain Foundation** — **domain-first**, new **`AIX.Search`** BC + passive search contracts + pure domain/search modeling. **No** persistence, EF Core, APIs, UI, MediatR, search infrastructure, full-text indexing, storage, or authorization filtering. **Authorization filtering deferred to Wave 5; no runtime search exposure before security exists.** Candidate slices **022–025** (+ optional/deferred **026**) noted in `ai/backlog/mvp/index.md`; slice files **not yet authored**. Slice 021 stays deferred. Details: `ai/context/active-decisions.md`.
+
+## Slice 022 summary (Done locally — pending OpenSpec sync/archive)
+
+- New separate **passive `AIX.Search.Contracts`** project (`backend/src/AIX.Search.Contracts/`, `net9.0`) added to `backend/AIX.sln` under the `src` solution folder. **No** `AIX.Documents`/`AIX.Metadata`/`AIX.Search` domain references and **no** `AIX.SharedKernel` — contract-level primitives only (`Guid`, `string`/`string?`, `int?`, read-only collections).
+- Immutable `SearchDocument` projection: `DocumentId`, `DocumentTypeId`, `DocumentTypeVersionId` (version-aware), `State`, optional `DocumentTypeCode`/`VersionNumber`/`SchemaBindingKey`, `StandaloneValues` (keyword-code-keyed), and `GroupValues` (list of `SearchDocumentGroupValueInstance`). Collections exposed as truly read-only `ReadOnlyDictionary`/`ReadOnlyCollection` wrappers over defensive copies (cannot be mutated via caller input or via a cast to `IDictionary`/`IList`); owns its own field shape (no embedding/re-export of other BCs' contract types); exposes no behavior, ports, query, or matching logic.
+- Supporting `SearchDocumentGroupValueInstance` record: `GroupCode`, optional `InstanceKey`, keyword-code-keyed `Values` (defensive copy) — mirrors `CapturedMetadataGroupInstance` shape without referencing it.
+- New **`AIX.Search.Contracts.Tests`** project added to `backend/AIX.sln` (references `AIX.Search.Contracts` + `AIX.Documents.Contracts` for the regression assertion). Tests: forbidden-reference, no-behavioral-ports, projection immutability (mutating caller inputs does not change the projection), cast-mutation rejection (exposed collections throw when mutated via a cast), and `AIX.Documents.Contracts` zero-reference surface unchanged / not reverse-coupled to `AIX.Search`.
+- Boundaries preserved: `AIX.Documents` production still does not reference `AIX.Metadata`; `AIX.Documents.Contracts` unchanged and passive. **Local verification confirmed (2026-06-20):** `dotnet build AIX.sln` succeeded and `dotnet test AIX.sln --verbosity normal` reported full solution **227 passed / 0 failed**; `openspec validate slice-022-search-bc-scaffold-projection-contract` passed and `openspec validate` passed (**5 passed / 0 failed**). Next: `/opsx-sync`, `/opsx-archive`, `openspec validate`, then commit.
 
 ## Slice 020 summary (complete)
 

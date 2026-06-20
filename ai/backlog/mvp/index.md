@@ -23,7 +23,7 @@
 | slice-019-document-completion-readiness | Wave 3 | Done | slice-004, slice-017, slice-018 |
 | slice-020-complete-with-capture-enforcement | Wave 3 | Done | slice-019 |
 | slice-021-capture-context-contract | Wave 3 | Deferred / Optional (does not block Wave 3 closure) | slice-014, slice-016 |
-| slice-022-search-bc-scaffold-projection-contract | Wave 4 | Planned (candidate) | slice-016, slice-014 |
+| slice-022-search-bc-scaffold-projection-contract | Wave 4 | Done locally (build/tests confirmed) — pending OpenSpec sync/archive | slice-016, slice-014 |
 | slice-023-structured-query-criteria-model | Wave 4 | Planned (candidate) | slice-022 |
 | slice-024-search-projection-builder | Wave 4 | Planned (candidate) | slice-022, slice-014, slice-017 |
 | slice-025-saved-search-aggregate | Wave 4 | Planned (candidate) | slice-023 |
@@ -41,7 +41,7 @@
 
 **Wave 3 notes:** Core Capture MVP is **complete** through slices 016–020 (Wave 3 Domain Review **PASS**, 2026-06-18 — `docs/reviews/wave-3-domain-review.md`). Slice 021 is **deferred / optional** and does **not** block Wave 3 closure; it becomes necessary only before API/UI renderer or capture-context read-model work.
 
-**Wave 4 notes (planning decision, 2026-06-19 — not yet started):** Wave 4 is the **Search MVP Domain Foundation** (`docs/roadmap/aix-mvp-sequencing.md` Wave 4 — Search MVP).
+**Wave 4 notes (in progress):** Wave 4 is the **Search MVP Domain Foundation** (`docs/roadmap/aix-mvp-sequencing.md` Wave 4 — Search MVP). **slice-022 is implemented** (2026-06-20): a separate passive `AIX.Search.Contracts` project (+ `AIX.Search.Contracts.Tests`) was added to `backend/AIX.sln` with the immutable `SearchDocument` projection (document identity, document type/version identity, state, indexed standalone + grouped keyword values) and `SearchDocumentGroupValueInstance`. It references no `AIX.Documents`/`AIX.Metadata`/`AIX.Search` domain projects and no `AIX.SharedKernel`. Forbidden-reference, no-behavioral-ports, immutability, and `AIX.Documents.Contracts` zero-reference-surface tests were added. **Local build/tests confirmed** (full solution **227 passed / 0 failed**) and `openspec validate` passed (**5 passed / 0 failed**); slice-022 is **Done locally — pending OpenSpec sync/archive**. **Next: run `/opsx-sync`, `/opsx-archive`, `openspec validate`, then commit; start slice-023.**
 
 **Objective:** Establish the Search MVP domain foundation — model how completed documents become discoverable via structured, metadata-driven search — delivered **domain-first** in a new **`AIX.Search`** bounded context (passive contracts + pure policies + a Saved Search aggregate). **No** persistence, EF Core, HTTP APIs, UI, MediatR, search infrastructure, full-text indexing, storage, or authorization filtering.
 
