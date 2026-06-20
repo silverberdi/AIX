@@ -13,18 +13,18 @@ Then continue with this file.
 
 ## Current task
 
-**Wave 4 — slice-022 Done locally; sync/archive, then proceed to slice-023.**
+**Wave 4 — slice-023 Done locally (build/tests confirmed); sync/archive, then proceed to slice-024.**
 
-Wave 3 — Capture MVP core is **complete and reviewed**: slices 016–020 are Done and the **Wave 3 Domain Review** is **PASS** (2026-06-18, `docs/reviews/wave-3-domain-review.md`). **slice-022 (Search BC scaffold + search projection contract) is implemented and verified locally** (2026-06-20): a separate passive `AIX.Search.Contracts` project + `AIX.Search.Contracts.Tests` added to `backend/AIX.sln`, with the immutable `SearchDocument` projection and `SearchDocumentGroupValueInstance`, contract-level primitives only, no domain/`AIX.SharedKernel` references, and boundary/passive/immutability tests. **Local build/tests confirmed** (full solution **227 passed / 0 failed**) and `openspec validate` passed (**5 passed / 0 failed**). It is **Done locally — pending OpenSpec sync/archive**.
+Wave 3 — Capture MVP core is **complete and reviewed**: slices 016–020 are Done and the **Wave 3 Domain Review** is **PASS** (2026-06-18, `docs/reviews/wave-3-domain-review.md`). **slice-022** is **Done locally — pending OpenSpec sync/archive**. **slice-023 (Structured query / search criteria model) is Done locally** (2026-06-20, build/tests confirmed): pure search criteria value objects added to the existing `AIX.Search` domain assembly (`backend/src/AIX.Search/Domain/`, references `AIX.SharedKernel` only) — `ISearchCriterion` marker, six per-facet criteria with `Result<T>` factories, a `SearchCriteriaErrors` catalog, and a `SearchCriteria` root (implicit AND, deduplication, empty/unconstrained form). No matching/scoring/ranking/execution/persistence. Slice-023 tests added to the **existing** `backend/tests/AIX.Search.Tests` project. **Local build/tests confirmed: Build succeeded; full solution tests 265 passed / 0 failed** (build retains the known pre-existing 12 CS8629 warnings in `AIX.Metadata`, unrelated to slice-023); `openspec validate slice-023-structured-query-criteria-model` passed and `openspec validate` passed (**6 passed / 0 failed**). **Done locally — pending OpenSpec sync/archive.**
 
-- Active change: `openspec/changes/slice-022-search-bc-scaffold-projection-contract/`
+- Active change: `openspec/changes/slice-023-structured-query-criteria-model/`
 - OpenSpec config: `openspec/config.yaml`
 - Backlog registry: `ai/backlog/mvp/index.md`
 
 ### Next step
 
-1. Local build/tests are confirmed (full solution **227 passed / 0 failed**; `openspec validate` **5 passed / 0 failed**). Run `/opsx-sync`, then `/opsx-archive`, then `openspec validate`, then commit to finalize slice-022.
-2. Then author **slice-023 — Structured query / search criteria model** (domain value objects for structured queries; no execution engine). Confirm **slice-021 remains deferred** and is not pulled forward.
+1. Local build/tests are confirmed (full solution **265 passed / 0 failed**; `openspec validate` **6 passed / 0 failed**). Finalize slice-023 via `/opsx-sync`, then `/opsx-archive`, then `openspec validate`, then commit (also finalize slice-022 if not yet synced/archived).
+2. Then author **slice-024 — Search projection builder** (pure mapper from a completed Document + projected schema into a `SearchDocument`, behind a port with a test-only adapter; no store). Confirm **slice-021 remains deferred** and is not pulled forward.
 
 ### Wave 4 planning decision (recorded 2026-06-19 — not started)
 
@@ -75,3 +75,12 @@ openspec validate slice-022-search-bc-scaffold-projection-contract
 ```
 
 Result: **Build succeeded**; full solution tests **227 passed / 0 failed**; `openspec validate slice-022-search-bc-scaffold-projection-contract` passed and `openspec validate` passed (**5 passed / 0 failed**). (Baseline after slice-020 was 218 passed; slice-022 adds the `AIX.Search.Contracts.Tests` project.)
+
+Developer-run local verification for slice-023 — **confirmed 2026-06-20**:
+
+```bash
+cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.sln --verbosity normal
+openspec validate slice-023-structured-query-criteria-model
+```
+
+Result: **Build succeeded**; full solution tests **265 passed / 0 failed**; `openspec validate slice-023-structured-query-criteria-model` passed and `openspec validate` passed (**6 passed / 0 failed**). Build retains the **known pre-existing 12 CS8629 warnings in `AIX.Metadata`** (unrelated to slice-023). No changes to `AIX.Documents`/`AIX.Metadata` behavior or `SearchDocument` passivity. (Baseline after slice-022 was 227 passed; slice-023 adds the `AIX.Search.Tests` criteria-model tests.)
