@@ -24,6 +24,7 @@
     <ProjectReference Include="..\..\src\AIX.Search\AIX.Search.csproj" />
     <ProjectReference Include="..\..\src\AIX.Search.Contracts\AIX.Search.Contracts.csproj" />
     <ProjectReference Include="..\..\src\AIX.Documents.Contracts\AIX.Documents.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\AIX.Metadata.Contracts\AIX.Metadata.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

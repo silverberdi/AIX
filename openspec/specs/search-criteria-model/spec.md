@@ -103,12 +103,12 @@ The criteria value objects SHALL be immutable after construction (read-only memb
 
 ### Requirement: Bounded-context isolation is preserved
 
-This change SHALL preserve existing bounded-context isolation. `AIX.Search` SHALL reference `AIX.SharedKernel` only and SHALL NOT reference the `AIX.Documents` or `AIX.Metadata` domain projects; `AIX.Search.Contracts` SHALL remain passive; and `AIX.Documents.Contracts` SHALL remain passive and SHALL NOT be reverse-coupled.
+This change SHALL preserve existing bounded-context isolation. `AIX.Search` SHALL reference `AIX.SharedKernel` and its own passive `AIX.Search.Contracts` project only, and SHALL NOT reference the `AIX.Documents` or `AIX.Metadata` domain projects nor `AIX.Documents.Contracts` / `AIX.Metadata.Contracts`; `AIX.Search.Contracts` SHALL remain passive; and `AIX.Documents.Contracts` SHALL remain passive and SHALL NOT be reverse-coupled. The criteria value objects themselves SHALL remain decoupled from `SearchDocument` (they do not reference, embed, or extend it).
 
-#### Scenario: Search references SharedKernel only
+#### Scenario: Search references SharedKernel and its own contracts only
 
 - **WHEN** the `AIX.Search` project is built
-- **THEN** it SHALL reference `AIX.SharedKernel` only and SHALL NOT reference the `AIX.Documents` or `AIX.Metadata` domain projects
+- **THEN** it SHALL reference `AIX.SharedKernel` and `AIX.Search.Contracts` only, and SHALL NOT reference the `AIX.Documents` or `AIX.Metadata` domain projects nor `AIX.Documents.Contracts` / `AIX.Metadata.Contracts`
 
 #### Scenario: Contracts remain passive and not reverse-coupled
 
