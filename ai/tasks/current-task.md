@@ -13,37 +13,43 @@ Then continue with this file.
 
 ## Current task
 
-**Wave 4 — slice-025 (Saved Search aggregate) Done locally (build/tests confirmed: 320 passed / 0 failed); pending OpenSpec sync/archive. slice-024 already build/tests-confirmed.**
+**Wave 5 startup — Security / Runtime Foundation (Authorization MVP). Wave 4 Search MVP Domain Foundation is fully CLOSED.**
 
-Wave 3 — Capture MVP core is **complete and reviewed**: slices 016–020 are Done and the **Wave 3 Domain Review** is **PASS** (2026-06-18, `docs/reviews/wave-3-domain-review.md`). **slice-022** and **slice-023** are **Done (synced/archived)**. **slice-024 (Search projection builder, pure) is Done locally** (2026-06-22, build/tests confirmed): a Search-owned input model (`SearchProjectionSource` + `SearchProjectionGroupValueInstance`) and a dedicated `SearchProjectionErrors` catalog were added to `backend/src/AIX.Search/Domain/`, plus an infallible `Application/SearchProjectionBuilder` mapping an already-valid input into `AIX.Search.Contracts.SearchDocument` (pure, deterministic, order-preserving, defensive copies; no I/O/matching/scoring). The one new production reference is intra-BC — `AIX.Search` → `AIX.Search.Contracts` — so `AIX.Search` references **`AIX.SharedKernel` + `AIX.Search.Contracts` only** with **no** `AIX.Documents`/`AIX.Documents.Contracts`/`AIX.Metadata`/`AIX.Metadata.Contracts` production references. Slice-024 tests (validation, mapping, purity/immutability, updated boundary test, and a test-only cross-BC adapter) were added to the **existing** `backend/tests/AIX.Search.Tests` project. **Local build/tests confirmed: Build succeeded; full solution tests 288 passed / 0 failed** (build retains the known pre-existing `AIX.Metadata` CS8629 warnings, unrelated to slice-024); `openspec validate slice-024-search-projection-builder` passed and `openspec validate` passed (**7 passed / 0 failed**). **Done locally — pending OpenSpec sync/archive.**
+Wave 4 — the **Search MVP Domain Foundation** — is **fully closed**. All core slices **022–025** are **Done — synced, archived, and committed**:
 
-- Active change: `openspec/changes/slice-024-search-projection-builder/`
+- **slice-022** — passive `AIX.Search.Contracts` (`SearchDocument`, `SearchDocumentGroupValueInstance`).
+- **slice-023** — structured `SearchCriteria` query-intent model in `AIX.Search.Domain`.
+- **slice-024** — pure `SearchProjectionBuilder` + `SearchProjectionSource` mapping.
+- **slice-025** — pure `SavedSearch` aggregate + `SavedSearchId` + `SavedSearchErrors`.
+
+`AIX.Search` references **`AIX.SharedKernel` + `AIX.Search.Contracts` only** (no `AIX.Documents`/`AIX.Documents.Contracts`/`AIX.Metadata`/`AIX.Metadata.Contracts` production references); `AIX.Search.Contracts` is passive and not reverse-coupled.
+
+**Final Wave 4 validation:** Build succeeded; **full solution tests 320 passed / 0 failed**; `openspec validate` **8 passed / 0 failed**; working tree clean after commits.
+
+**Wave 4 Domain Review: PASS** — `docs/reviews/wave-4-search-domain-review.md`.
+
+**slice-026 — Search match / evaluation policy** remains **Optional / Deferred** and **must not be pulled forward**. **slice-021** remains **Deferred / Optional**.
+
+- Wave 5 planning: `ai/planning/wave-5-security-runtime-foundation.md`
 - OpenSpec config: `openspec/config.yaml`
 - Backlog registry: `ai/backlog/mvp/index.md`
 
-### slice-025 Done locally (2026-06-25 — build/tests confirmed)
+### Next step (Wave 5 startup)
 
-**slice-025 — Saved Search aggregate** has been implemented in the existing `AIX.Search` domain assembly (`backend/src/AIX.Search/Domain/`): `SavedSearchId` (`StronglyTypedId<Guid>` + `New()`), a dedicated `SavedSearchErrors` catalog (`NameRequired`/`NameTooLong`/`DescriptionTooLong`), and the `SavedSearch` aggregate root (`Entity<SavedSearchId>`; private ctor + static `Result<SavedSearch> Create(...)`; read-only `Name`/`Description`/`Criteria`; invariant-guarded `Rename`/`Revise`/`Describe` returning `Result`, leaving state unchanged on failure; no public setters). Validation is well-formedness only (name required/trimmed/≤200; description optional/trimmed/≤1000 with whitespace-only → `null`; `ArgumentNullException.ThrowIfNull` for null criteria; `SearchCriteria.Empty` accepted). The aggregate contains a slice-023 `SearchCriteria` by composition and carries **no** timestamps/clock/events, ownership/tenant/permissions, or persistence/I/O/matching. **No new project references** — `AIX.Search` references `AIX.SharedKernel` + `AIX.Search.Contracts` only; the aggregate does not couple to `SearchDocument`/`AIX.Search.Contracts`; slice-023 criteria + slice-024 `SearchProjectionBuilder` are unchanged. Tests added to the existing `backend/tests/AIX.Search.Tests` project (`SavedSearchTests`, `SavedSearchBoundaryTests`).
+Wave 5 planning document exists: `ai/planning/wave-5-security-runtime-foundation.md`
 
-**Verified locally (2026-06-25):** `cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.sln --verbosity normal` — **Build succeeded; full solution tests 320 passed / 0 failed** (known pre-existing `AIX.Metadata` CS8629 warnings remain, unrelated to slice-025; FluentAssertions license notice is informational); `openspec validate slice-025-saved-search-aggregate` passed and `openspec validate` passed (**8 passed / 0 failed**). SavedSearch implementation + tests reviewed; no production/test changes required.
+1. **Inspect the existing `AIX.Security` project** — `backend/src/AIX.Security/` already exists as a **placeholder** (references `AIX.SharedKernel` only; `AssemblyReference.cs`; placeholder `AIX.Security.Tests/SecurityPlaceholderTests`). Wave 5 work **extends this existing project**. **Do NOT create a duplicate `AIX.Security` project.**
+2. **Prepare the slice-027-security-principal-model OpenSpec proposal** (pure `SecurityPrincipal` + `PrincipalId` + `SecurityErrors` in the existing `AIX.Security`). **Do NOT add `AIX.Security.Contracts` unless a concrete cross-BC consumer is justified and approved.** Do **not** start implementation before the proposal is greenlit.
 
-### Next step
+### Wave 5 planning decision (Security / Runtime Foundation)
 
-1. Finalize **slice-025** via `/opsx-sync` (slice-025), then `/opsx-archive`, then `openspec validate`, then commit. (If slice-024 is still pending sync/archive, finalize it first.)
-2. Hand off to **slice-026 — Search match / evaluation policy (Optional / Deferred)**. Confirm **slice-021 and slice-026 remain deferred** and are not pulled forward.
+**Wave 5 = Security / Runtime Foundation**, roadmap anchor **Authorization MVP** ("enable secure multi-user operation"). Per `docs/roadmap/aix-capability-dependencies.md`, **Search & Retrieval depends on Security**, and **runtime search must not be exposed before Security exists**. Wave 5 builds the minimum Security/Runtime **domain + application** foundation so later waves (persistence, APIs, runtime search) can build on an enforceable access model.
 
-### Wave 4 planning decision (recorded 2026-06-19 — not started)
+- Stays **domain-first**: extend the existing **`AIX.Security`** bounded context; pure domain + application abstractions only.
+- **Candidate slices (planned; not yet authored):** 027 (security principal model), 028 (tenant/workspace boundary), 029 (authorization policy foundation), 030 (search discoverability policy), 031 (runtime application boundary — ports only). **Recommended order: 027 → 028 → 029 → 030 → 031.**
+- **Guardrails (preserved):** no APIs, no EF Core, no persistence, no UI, no MediatR, no runtime search, no matching/evaluation; **slice-026 stays deferred**; no cross-BC domain references (contracts-only links are reviewed decisions; slice-030 reads the passive `AIX.Search.Contracts.SearchDocument` only); contracts remain passive; **no duplicate `AIX.Security` project**; **no `AIX.Security.Contracts`** unless a concrete cross-BC consumer is justified and approved.
 
-**Wave 4 = Search MVP Domain Foundation.** Decision recorded in `ai/context/active-decisions.md` and `ai/backlog/mvp/index.md`.
-
-- Wave 4 stays **domain-first**: introduce a new **`AIX.Search`** bounded context + **passive search contracts**, plus pure domain/search modeling only.
-- **Not** in Wave 4: persistence, EF Core, HTTP APIs, UI, MediatR, search infrastructure, full-text indexing, storage, or authorization filtering.
-- **Objective:** model how completed documents become discoverable via structured, metadata-driven search (contracts + pure policies + Saved Search aggregate).
-- **Candidate slices:** 022 (Search BC scaffold + projection contract), 023 (structured query/criteria model), 024 (pure search projection builder), 025 (Saved Search aggregate); **026 optional/deferred** (search match/evaluation policy). Slice files **not yet authored**.
-- **Authorization filtering deferred to Wave 5**; **no runtime search exposure before security exists**.
-- **Slice 021 remains deferred** and is not pulled forward by Wave 4.
-
-This remains **planning only** — do not author Wave 4 slice files or start implementation before Wave 4 is explicitly greenlit through an OpenSpec proposal.
+This remains **planning only** — do not author Wave 5 slice files or start implementation before slice-027 is explicitly greenlit through an OpenSpec proposal.
 
 ## Slice 021 — Deferred / Optional (not active work)
 
@@ -63,13 +69,25 @@ This remains **planning only** — do not author Wave 4 slice files or start imp
 | slice-021-capture-context-contract | **Deferred / Optional** (does not block closure) |
 | **Wave 3 Domain Review** | **Done — PASS** (`docs/reviews/wave-3-domain-review.md`) |
 
+## Wave 4 status (CLOSED)
+
+| Slice | Status |
+|-------|--------|
+| slice-022-search-bc-scaffold-projection-contract | **Done** (synced/archived/committed) |
+| slice-023-structured-query-criteria-model | **Done** (synced/archived/committed) |
+| slice-024-search-projection-builder | **Done** (synced/archived/committed) |
+| slice-025-saved-search-aggregate | **Done** (synced/archived/committed) |
+| slice-026-search-match-evaluation-policy | **Deferred / Optional** (not pulled forward) |
+| **Wave 4 Domain Review** | **Done — PASS** (`docs/reviews/wave-4-search-domain-review.md`) |
+
 ## Execution rules
 
-1. **Wave 4 is domain/contracts-first** — slice-022 delivers passive contracts only; no persistence, APIs, EF Core, MediatR, UI, search infra, indexing, storage, or authorization filtering.
-2. **Read before edit** — memory files above, the domain review, and relevant `docs/`.
-3. **No drift** — no query execution, projection builder, Saved Search, or match policy (those are slices 023–026).
-4. **Do not implement or delete slice 021** — it remains deferred in the backlog.
-5. **Minimal change** — stay within `AIX.Search.Contracts` (+ tests) for slice-022.
+1. **Wave 5 is domain/application-first** — extend the existing `AIX.Security` BC with pure domain + application abstractions only; **no APIs, EF Core, persistence, MediatR, UI, runtime search, or matching/evaluation**.
+2. **Read before edit** — memory files above, the Wave 4 domain review, the Wave 5 planning doc, and relevant `docs/`.
+3. **No drift** — no runtime search exposure, no matching/scoring/ranking/evaluation, and **slice-026 stays deferred**.
+4. **Do not implement or delete slice 021 or slice 026** — both remain deferred in the backlog.
+5. **No duplicate projects** — `AIX.Security` already exists; extend it. Do **not** add `AIX.Security.Contracts` unless a concrete cross-BC consumer is justified and approved.
+6. **Planning only until greenlit** — author the slice-027 OpenSpec proposal before any implementation.
 
 ## Validation
 
