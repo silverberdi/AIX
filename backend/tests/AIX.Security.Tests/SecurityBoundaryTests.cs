@@ -13,7 +13,10 @@ public class SecurityBoundaryTests
             typeof(SecurityPrincipal),
             typeof(PrincipalId),
             typeof(PrincipalType),
-            typeof(SecurityErrors)
+            typeof(SecurityErrors),
+            typeof(TenantId),
+            typeof(WorkspaceId),
+            typeof(AccessContext)
         };
 
         foreach (var type in types)
