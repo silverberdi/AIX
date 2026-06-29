@@ -28,8 +28,8 @@
 | slice-024-search-projection-builder | Wave 4 | Done (synced/archived/committed) | slice-022, slice-014, slice-017 |
 | slice-025-saved-search-aggregate | Wave 4 | Done (synced/archived/committed) | slice-023 |
 | slice-026-search-match-evaluation-policy | Wave 4 | Deferred / Optional (does not block Wave 4 closure; not pulled forward) | slice-023, slice-024 |
-| slice-027-security-principal-model | Wave 5 | Candidate (planned; not yet authored) | none (extends existing `AIX.Security`) |
-| slice-028-tenant-workspace-boundary | Wave 5 | Candidate (planned; not yet authored) | slice-027 |
+| slice-027-security-principal-model | Wave 5 | Done (implemented + verified; sync done; pending archive/commit) | none (extends existing `AIX.Security`) |
+| slice-028-tenant-workspace-boundary | Wave 5 | Candidate (planned; not yet authored) — **next slice** | slice-027 |
 | slice-029-authorization-policy-foundation | Wave 5 | Candidate (planned; not yet authored) | slice-027, slice-028 |
 | slice-030-search-discoverability-policy | Wave 5 | Candidate (planned; not yet authored) | slice-029, Wave 4 contracts |
 | slice-031-runtime-application-boundary | Wave 5 | Candidate (planned; not yet authored) | slice-027, slice-028, slice-029, slice-030 |
@@ -67,9 +67,9 @@
 
 **Existing project (do NOT duplicate):** `backend/src/AIX.Security/` already exists as a **placeholder** (references `AIX.SharedKernel` only; contains `AssemblyReference.cs`), with `backend/tests/AIX.Security.Tests/` (placeholder `SecurityPlaceholderTests`). slice-027 and later Wave 5 work **must extend this existing project** — do **not** create a duplicate `AIX.Security` project. Do **not** add an `AIX.Security.Contracts` project unless a concrete cross-BC contract consumer is justified and approved.
 
-**Candidate slices (planned; not yet authored; subject to confirmation via OpenSpec proposal):**
+**slice-027 — Security principal model (DONE; implemented + verified 2026-06-28):** pure `SecurityPrincipal` (`Entity<PrincipalId>`, private ctor + static `Result<SecurityPrincipal> Create(PrincipalId, PrincipalType)`) + strongly-typed `PrincipalId` (`StronglyTypedId<Guid>` + `New()`) + `PrincipalType` enum (`User`/`Service`) + dedicated `SecurityErrors` catalog (`Security.Principal.Id.Required`, `Security.Principal.Type.Unknown`), all in the **existing** `AIX.Security` domain assembly. Validates structural well-formedness only (non-empty identity, defined type); no authentication/tokens/claims/JWT/OAuth/OIDC/identity-provider, no roles/permissions/authorization, no tenant/workspace, no timestamps/clock/events, no persistence/I/O/search. `AIX.Security` still references **`AIX.SharedKernel` only**; no new project/references; no duplicate `AIX.Security`/`AIX.Security.Domain`/`AIX.Security.Contracts` project. Tests added to existing `AIX.Security.Tests` (`PrincipalIdTests`, `SecurityPrincipalTests`, `SecurityBoundaryTests`). **Verified: full solution 331 passed / 0 failed; `openspec validate` 10 passed / 0 failed; delta specs synced to `openspec/specs/security-principal-model/spec.md`.** Pending archive + commit.
 
-- **slice-027 — Security principal model:** pure `SecurityPrincipal` + strongly-typed `PrincipalId` + `SecurityErrors`, in the existing `AIX.Security`. No authentication/tokens/identity-provider/persistence.
+**Remaining Wave 5 candidate slices (planned; not yet authored; subject to confirmation via OpenSpec proposal):**
 - **slice-028 — Tenant / workspace boundary:** tenant/workspace identities + a pure access context value object scoping access decisions and discoverability.
 - **slice-029 — Authorization policy foundation:** pure allow/deny decision surface (principal + context + action + resource → `Result`); no role/permission persistence, no policy engine, no middleware.
 - **slice-030 — Search discoverability policy:** pure rule constraining which **passive** `SearchDocument` projections are discoverable per principal/context — the explicit Security↔Search bridge that (later) unblocks runtime search. Not matching/evaluation (that is slice-026).
@@ -86,4 +86,4 @@
 - **Contracts remain passive** and not reverse-coupled.
 - **No duplicate `AIX.Security` project**; **no `AIX.Security.Contracts`** unless a concrete cross-BC consumer is justified and approved.
 
-**Next focus:** (1) inspect the existing `AIX.Security` project; (2) prepare the **slice-027-security-principal-model** OpenSpec proposal. Do not start implementation before the proposal is approved.
+**Next focus:** slice-027 is **Done** (implemented, verified, synced; pending archive/commit). Hand off to **slice-028 — tenant / workspace boundary** (depends on slice-027): tenant/workspace identities + a pure access context value object scoping access decisions and discoverability. Prepare the slice-028 OpenSpec proposal before implementation. **slice-021 and slice-026 remain Deferred / Optional and are not pulled forward.**

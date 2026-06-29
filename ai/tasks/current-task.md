@@ -13,7 +13,17 @@ Then continue with this file.
 
 ## Current task
 
-**Wave 5 startup — Security / Runtime Foundation (Authorization MVP). Wave 4 Search MVP Domain Foundation is fully CLOSED.**
+**Wave 5 — Security / Runtime Foundation (Authorization MVP). slice-027 (security principal model) is DONE; next is slice-028 (tenant/workspace boundary).**
+
+**slice-027 — Security principal model: DONE (implemented + verified 2026-06-28; delta specs synced; pending archive + commit).** Pure `SecurityPrincipal` (`Entity<PrincipalId>`; private ctor + static `Result<SecurityPrincipal> Create(PrincipalId, PrincipalType)`), strongly-typed `PrincipalId` (`StronglyTypedId<Guid>` + `New()`), `PrincipalType` enum (`User`/`Service`), and a dedicated `SecurityErrors` catalog (`Security.Principal.Id.Required`, `Security.Principal.Type.Unknown`) — all in the **existing** `AIX.Security` domain assembly. Validates structural well-formedness only (non-empty identity, defined type via `Enum.IsDefined`; `ArgumentNullException.ThrowIfNull` for a genuinely null identity reference). No authentication/tokens/claims/JWT/OAuth/OIDC/identity-provider; no roles/permissions/authorization; no tenant/workspace/access context; no clock/timestamps/events; no persistence/I/O/search. `AIX.Security` still references **`AIX.SharedKernel` only** — no new project/references, no duplicate `AIX.Security`/`AIX.Security.Domain`/`AIX.Security.Contracts` project. Tests added to existing `AIX.Security.Tests` (`PrincipalIdTests`, `SecurityPrincipalTests`, `SecurityBoundaryTests`; `SecurityPlaceholderTests` retained). **Verification (2026-06-28): restore + build succeeded; full solution 331 passed / 0 failed (only known unrelated `AIX.Metadata` CS8629 warnings; FluentAssertions/Xceed license notice did not fail tests); `openspec validate slice-027-security-principal-model` passed; `openspec validate` 10 passed / 0 failed.** Delta specs synced to `openspec/specs/security-principal-model/spec.md`.
+
+### Next step (Wave 5)
+
+**Hand off to slice-028 — tenant / workspace boundary** (depends on slice-027): tenant/workspace identities + a pure access context value object scoping access decisions and discoverability, in the existing `AIX.Security` BC. Prepare the slice-028 OpenSpec proposal before any implementation. **slice-021 and slice-026 remain Deferred / Optional and are not pulled forward.** slice-027 still needs `/opsx-archive` + commit (task 6.4) once approved.
+
+---
+
+### Wave 4 closure (reference)
 
 Wave 4 — the **Search MVP Domain Foundation** — is **fully closed**. All core slices **022–025** are **Done — synced, archived, and committed**:
 
@@ -34,22 +44,19 @@ Wave 4 — the **Search MVP Domain Foundation** — is **fully closed**. All cor
 - OpenSpec config: `openspec/config.yaml`
 - Backlog registry: `ai/backlog/mvp/index.md`
 
-### Next step (Wave 5 startup)
+### Wave 5 reference (planning)
 
-Wave 5 planning document exists: `ai/planning/wave-5-security-runtime-foundation.md`
-
-1. **Inspect the existing `AIX.Security` project** — `backend/src/AIX.Security/` already exists as a **placeholder** (references `AIX.SharedKernel` only; `AssemblyReference.cs`; placeholder `AIX.Security.Tests/SecurityPlaceholderTests`). Wave 5 work **extends this existing project**. **Do NOT create a duplicate `AIX.Security` project.**
-2. **Prepare the slice-027-security-principal-model OpenSpec proposal** (pure `SecurityPrincipal` + `PrincipalId` + `SecurityErrors` in the existing `AIX.Security`). **Do NOT add `AIX.Security.Contracts` unless a concrete cross-BC consumer is justified and approved.** Do **not** start implementation before the proposal is greenlit.
+Wave 5 planning document exists: `ai/planning/wave-5-security-runtime-foundation.md`. The existing `backend/src/AIX.Security/` project (previously a placeholder) is now **extended** by slice-027 with the security principal model; later Wave 5 slices continue to **extend this same project**. **Do NOT create a duplicate `AIX.Security` project.** **Do NOT add `AIX.Security.Contracts` unless a concrete cross-BC consumer is justified and approved.**
 
 ### Wave 5 planning decision (Security / Runtime Foundation)
 
 **Wave 5 = Security / Runtime Foundation**, roadmap anchor **Authorization MVP** ("enable secure multi-user operation"). Per `docs/roadmap/aix-capability-dependencies.md`, **Search & Retrieval depends on Security**, and **runtime search must not be exposed before Security exists**. Wave 5 builds the minimum Security/Runtime **domain + application** foundation so later waves (persistence, APIs, runtime search) can build on an enforceable access model.
 
 - Stays **domain-first**: extend the existing **`AIX.Security`** bounded context; pure domain + application abstractions only.
-- **Candidate slices (planned; not yet authored):** 027 (security principal model), 028 (tenant/workspace boundary), 029 (authorization policy foundation), 030 (search discoverability policy), 031 (runtime application boundary — ports only). **Recommended order: 027 → 028 → 029 → 030 → 031.**
+- **Slices:** 027 (security principal model) **— Done (pending archive/commit)**; remaining candidates 028 (tenant/workspace boundary), 029 (authorization policy foundation), 030 (search discoverability policy), 031 (runtime application boundary — ports only) are planned/not yet authored. **Recommended order: 027 → 028 → 029 → 030 → 031.**
 - **Guardrails (preserved):** no APIs, no EF Core, no persistence, no UI, no MediatR, no runtime search, no matching/evaluation; **slice-026 stays deferred**; no cross-BC domain references (contracts-only links are reviewed decisions; slice-030 reads the passive `AIX.Search.Contracts.SearchDocument` only); contracts remain passive; **no duplicate `AIX.Security` project**; **no `AIX.Security.Contracts`** unless a concrete cross-BC consumer is justified and approved.
 
-This remains **planning only** — do not author Wave 5 slice files or start implementation before slice-027 is explicitly greenlit through an OpenSpec proposal.
+slice-027 is now **Done** (implemented, verified, synced; pending archive/commit). The next slice (028 — tenant/workspace boundary) remains **planning only** — do not start implementation before it is explicitly greenlit through an OpenSpec proposal.
 
 ## Slice 021 — Deferred / Optional (not active work)
 
@@ -117,3 +124,13 @@ openspec validate slice-024-search-projection-builder
 ```
 
 Result: **Build succeeded**; full solution tests **288 passed / 0 failed**; `openspec validate slice-024-search-projection-builder` passed and `openspec validate` passed (**7 passed / 0 failed**). Build retains the **known pre-existing `AIX.Metadata` CS8629 warnings** (unrelated to slice-024). No changes to `AIX.Documents`/`AIX.Metadata` behavior or `SearchDocument` passivity; `AIX.Search` references `AIX.SharedKernel` + `AIX.Search.Contracts` only (no Documents/Metadata production references). (Baseline after slice-023 was 265 passed; slice-024 adds the `AIX.Search.Tests` projection-builder tests.)
+
+Developer-run local verification for slice-027 — **confirmed 2026-06-28**:
+
+```bash
+cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.sln --verbosity normal
+openspec validate slice-027-security-principal-model
+openspec validate
+```
+
+Result: Restore succeeded; **Build succeeded**; full solution tests **331 passed / 0 failed**; `openspec validate slice-027-security-principal-model` passed and `openspec validate` passed (**10 passed / 0 failed**). Build retains only the **known pre-existing `AIX.Metadata` CS8629 warnings** (unrelated to slice-027); a FluentAssertions/Xceed license notice appeared during tests but did not fail them. `AIX.Security` references `AIX.SharedKernel` only (no new project references; no duplicate `AIX.Security`/`AIX.Security.Domain`/`AIX.Security.Contracts` project); `AIX.Search`/`AIX.Search.Contracts`/`SearchDocument`/`SearchCriteria`/`SavedSearch`, `AIX.Documents`, and `AIX.Metadata` unchanged. (Baseline after slice-025 was 320 passed; slice-027 adds the `AIX.Security.Tests` principal tests.)
