@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AIX.SharedKernel\AIX.SharedKernel.csproj" />
+    <ProjectReference Include="..\AIX.Search.Contracts\AIX.Search.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

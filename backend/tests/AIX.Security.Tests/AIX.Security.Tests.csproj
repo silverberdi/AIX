@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\AIX.Security\AIX.Security.csproj" />
+    <ProjectReference Include="..\..\src\AIX.Search.Contracts\AIX.Search.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

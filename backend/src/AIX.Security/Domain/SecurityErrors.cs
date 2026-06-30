@@ -34,4 +34,7 @@ public static class SecurityErrors
 
     public static readonly Error AuthorizationDenied =
         new("Security.Authorization.Denied", "Authorization denied.");
+
+    public static readonly Error SearchDocumentNotDiscoverable =
+        new("Security.Search.Document.NotDiscoverable", "Search document is not discoverable for the access context.");
 }

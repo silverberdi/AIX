@@ -19,7 +19,8 @@ public class SecurityBoundaryTests
             typeof(AccessContext),
             typeof(AuthorizationAction),
             typeof(AuthorizationResource),
-            typeof(AuthorizationDecision)
+            typeof(AuthorizationDecision),
+            typeof(SearchDiscoverabilityPolicy)
         };
 
         foreach (var type in types)
@@ -30,18 +31,18 @@ public class SecurityBoundaryTests
     }
 
     [Fact]
-    public void security_references_sharedkernel_only()
+    public void security_references_sharedkernel_and_search_contracts_only()
     {
         var assembly = typeof(SecurityPrincipal).Assembly;
         var referencedNames = assembly.GetReferencedAssemblies().Select(a => a.Name).ToList();
 
         assembly.GetName().Name.Should().Be("AIX.Security");
         referencedNames.Should().Contain("AIX.SharedKernel");
+        referencedNames.Should().Contain("AIX.Search.Contracts");
+        referencedNames.Should().NotContain("AIX.Search");
         referencedNames.Should().NotContain("AIX.Documents");
         referencedNames.Should().NotContain("AIX.Documents.Contracts");
         referencedNames.Should().NotContain("AIX.Metadata");
         referencedNames.Should().NotContain("AIX.Metadata.Contracts");
-        referencedNames.Should().NotContain("AIX.Search");
-        referencedNames.Should().NotContain("AIX.Search.Contracts");
     }
 }
