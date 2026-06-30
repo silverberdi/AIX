@@ -16,7 +16,10 @@ public class SecurityBoundaryTests
             typeof(SecurityErrors),
             typeof(TenantId),
             typeof(WorkspaceId),
-            typeof(AccessContext)
+            typeof(AccessContext),
+            typeof(AuthorizationAction),
+            typeof(AuthorizationResource),
+            typeof(AuthorizationDecision)
         };
 
         foreach (var type in types)
