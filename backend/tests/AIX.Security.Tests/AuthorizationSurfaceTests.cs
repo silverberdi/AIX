@@ -1,4 +1,5 @@
 using System.Reflection;
+using AIX.Security.Application;
 using AIX.Security.Domain;
 using FluentAssertions;
 
@@ -63,15 +64,51 @@ public class AuthorizationSurfaceTests
     }
 
     [Fact]
-    public void no_authorization_application_port_or_policy_interface_exists()
+    public void the_authorization_evaluator_is_the_only_authorization_port()
     {
-        var interfaces = typeof(AuthorizationDecision).Assembly
+        var authorizationInterfaces = typeof(AuthorizationDecision).Assembly
             .GetTypes()
             .Where(t => t.IsInterface)
+            .Where(t =>
+                t.Name.Contains("Authorization", StringComparison.Ordinal)
+                || t.Name.Contains("Policy", StringComparison.Ordinal))
             .Select(t => t.Name);
 
-        interfaces.Should().NotContain(name =>
-            name.Contains("Authorization", StringComparison.Ordinal)
-            || name.Contains("Policy", StringComparison.Ordinal));
+        authorizationInterfaces.Should().BeEquivalentTo(nameof(IAuthorizationEvaluator));
+    }
+
+    [Fact]
+    public void authorization_evaluator_port_exposes_only_evaluate_request_to_decision()
+    {
+        var methods = typeof(IAuthorizationEvaluator)
+            .GetMethods(BindingFlags.Public | BindingFlags.Instance)
+            .ToArray();
+
+        methods.Should().ContainSingle();
+
+        var evaluate = methods.Single();
+        evaluate.Name.Should().Be("Evaluate");
+        evaluate.ReturnType.Should().Be(typeof(AuthorizationDecision));
+
+        var parameterTypes = evaluate.GetParameters().Select(p => p.ParameterType).ToArray();
+        parameterTypes.Should().Equal(typeof(AuthorizationRequest));
+        parameterTypes.Should().NotContain(t =>
+            t.Name.Contains("Criteria", StringComparison.Ordinal)
+            || t.Name.Contains("SearchDocument", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void authorization_evaluator_port_exposes_no_forbidden_member()
+    {
+        var memberNames = typeof(IAuthorizationEvaluator)
+            .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
+            .Select(m => m.Name);
+
+        foreach (var name in memberNames)
+        {
+            name.Should().NotContainAny(
+                "Authenticate", "Resolve", "Role", "Permission", "Claim", "Save", "Load", "Persist",
+                "Repository", "Store", "Search", "Criteria", "Rank", "Score", "Page", "Filter");
+        }
     }
 }

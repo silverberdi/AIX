@@ -1,3 +1,4 @@
+using AIX.Security.Application;
 using AIX.Security.Domain;
 using FluentAssertions;
 
@@ -20,6 +21,7 @@ public class SecurityBoundaryTests
             typeof(AuthorizationAction),
             typeof(AuthorizationResource),
             typeof(AuthorizationDecision),
+            typeof(AuthorizationRequest),
             typeof(SearchDiscoverabilityPolicy)
         };
 
@@ -27,6 +29,22 @@ public class SecurityBoundaryTests
         {
             type.Assembly.GetName().Name.Should().Be("AIX.Security");
             type.Namespace.Should().Be("AIX.Security.Domain");
+        }
+    }
+
+    [Fact]
+    public void the_authorization_seam_lives_in_the_security_application_layer()
+    {
+        var types = new[]
+        {
+            typeof(IAuthorizationEvaluator),
+            typeof(DenyByDefaultAuthorizationEvaluator)
+        };
+
+        foreach (var type in types)
+        {
+            type.Assembly.GetName().Name.Should().Be("AIX.Security");
+            type.Namespace.Should().Be("AIX.Security.Application");
         }
     }
 

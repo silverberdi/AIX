@@ -171,8 +171,7 @@ public class SearchDiscoverabilityPolicyTests
         interfaces.Should().NotContain(name =>
             name.Contains("Discoverability", StringComparison.Ordinal)
             || name.Contains("Filter", StringComparison.Ordinal)
-            || name.Contains("Policy", StringComparison.Ordinal)
-            || name.Contains("Authorization", StringComparison.Ordinal));
+            || name.Contains("Policy", StringComparison.Ordinal));
     }
 
     [Fact]

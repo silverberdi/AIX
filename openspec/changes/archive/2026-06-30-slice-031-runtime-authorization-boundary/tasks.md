@@ -1,0 +1,42 @@
+## 1. Authorization request value object (`AIX.Security` Domain)
+
+- [x] 1.1 Add `AuthorizationRequest` to `backend/src/AIX.Security/Domain/` (namespace `AIX.Security.Domain`) as a `public sealed class … : ValueObject` composing the existing parts: read-only `AccessContext Context`, `AuthorizationAction Action`, `AuthorizationResource Resource`. Mirror `AuthorizationDecision`'s shape (same three parts, no outcome). Do NOT modify `AccessContext`/`AuthorizationAction`/`AuthorizationResource`.
+- [x] 1.2 Expose creation via a static `Create(AccessContext context, AuthorizationAction action, AuthorizationResource resource)` (a guarded `public` constructor is an acceptable cosmetic alternative) that `ArgumentNullException.ThrowIfNull`s each part (a null reference is a programming error; the parts are already validated by their own factories). Do NOT add structural validation, a `Result`, or a new `SecurityErrors` entry. Implement value equality over the three components (`GetEqualityComponents`).
+
+## 2. Authorization evaluator boundary (`AIX.Security` Application)
+
+- [x] 2.1 Add a new `backend/src/AIX.Security/Application/` folder (namespace `AIX.Security.Application`). Add the application port `IAuthorizationEvaluator` exposing a single pure method `AuthorizationDecision Evaluate(AuthorizationRequest request)`. The name MUST denote evaluating an authorization request into a decision — NOT authentication (`*Authenticator`), NOT a broad service (`*Service`), and NOT an external policy engine. (`IAuthorizationDecisionProvider` is an acceptable fallback name.)
+- [x] 2.2 Keep the port a pure boundary contract: a single `Evaluate(AuthorizationRequest)` member, no other methods/properties, no `Authenticate`/`Resolve`/`Role`/`Permission`/`Claim`/`Save`/`Load`/`Persist`/`Repository`/`Store`/`Search`/`Criteria`/`Rank`/`Score`/`Page`/`Filter` member, and no HTTP/middleware/DI/transport concern. Separate the contract from policy computation — the port defines how a decision is requested, not how it is decided.
+
+## 3. Deny-by-default evaluator (`AIX.Security` Application)
+
+- [x] 3.1 Add `DenyByDefaultAuthorizationEvaluator : IAuthorizationEvaluator` to `Application/` as a `public sealed class` (an instance class; `DenyAllAuthorizationEvaluator` is an acceptable name). It MUST be stateless with no constructor dependencies.
+- [x] 3.2 Implement `Evaluate`: `ArgumentNullException.ThrowIfNull(request)`, then return `AuthorizationDecision.Deny(request.Context, request.Action, request.Resource, SecurityErrors.AuthorizationDenied)` for EVERY request. Reuse the EXISTING `SecurityErrors.AuthorizationDenied` (do NOT add a new error). It MUST NOT allow any request and MUST NOT fail open (deny-by-default, never allow-by-default).
+- [x] 3.3 Keep it pure: no I/O; no repository/database/cache/search-index/external-service access; no role/permission/claims storage or transformation; no authentication; no tenant/workspace resolution; no existence checks; no `SearchCriteria` inspection/evaluation; no ranking/scoring/paging/filtering/search execution; no `IClock`, no timestamps, no domain events, nothing under `Events/`; no `Infrastructure/`, no `Contracts/` project; no DI registration; and no call/wrap/bridge to `SearchDiscoverabilityPolicy`.
+
+## 4. References and isolation (`AIX.Security` project)
+
+- [x] 4.1 Add NO new production reference. Confirm `backend/src/AIX.Security/AIX.Security.csproj` still references `AIX.SharedKernel` + `AIX.Search.Contracts` only, and does NOT reference the `AIX.Search` domain project, `AIX.Documents`, `AIX.Documents.Contracts`, `AIX.Metadata`, or `AIX.Metadata.Contracts`. Create no new project (no duplicate `AIX.Security`, no `AIX.Security.Domain`, no `AIX.Security.Contracts`).
+
+## 5. Tests (existing `backend/tests/AIX.Security.Tests`)
+
+- [x] 5.1 Add `AuthorizationRequest` tests: a request created from a context + action + resource exposes those three parts; two requests built from equal parts are equal by value (and unequal when any part differs); a null context, action, or resource throws (programming error). No new test-project reference is needed (`AIX.Security.Tests` already references `AIX.Security` + `AIX.Search.Contracts`).
+- [x] 5.2 Add `DenyByDefaultAuthorizationEvaluator` deny tests: evaluating any request returns a DENY decision (`IsAllowed == false`) carrying `SecurityErrors.AuthorizationDenied` and the request's exact context/action/resource; assert it is an explicit deny (never allow) and not a null/silent result.
+- [x] 5.3 Add determinism/purity tests: evaluating two equal requests yields deny decisions that are equal by value; the evaluator is stateless (a fresh instance behaves identically) and performs no I/O.
+- [x] 5.4 Add a boundary/surface / no-leak test for `IAuthorizationEvaluator`: it exposes only `AuthorizationDecision Evaluate(AuthorizationRequest)` and no member named with `Authenticate`/`Resolve`/`Role`/`Permission`/`Claim`/`Save`/`Load`/`Persist`/`Repository`/`Store`/`Search`/`Criteria`/`Rank`/`Score`/`Page`/`Filter`; it takes only an `AuthorizationRequest` (no `SearchCriteria`/`SearchDocument` parameter) and returns an `AuthorizationDecision`.
+- [x] 5.5 Update the existing `AuthorizationSurfaceTests.no_authorization_application_port_or_policy_interface_exists`: reframe it to assert `IAuthorizationEvaluator` is the ONLY authorization port in the `AIX.Security` assembly (no other unexpected `*Authorization*`/`*Policy*` interface exists) and that the port carries no forbidden member (per 5.4). Keep the existing surface assertions over `AuthorizationAction`/`AuthorizationResource`/`AuthorizationDecision` unchanged.
+- [x] 5.6 (Optional) Extend `SecurityBoundaryTests` to include `AuthorizationRequest`/`IAuthorizationEvaluator`/`DenyByDefaultAuthorizationEvaluator` in the assembly assertion (assembly = `AIX.Security`; allow the `AIX.Security.Application` namespace for the port/impl while `Domain/` types stay under `AIX.Security.Domain`). Leave the reference assertion unchanged (`AIX.SharedKernel` + `AIX.Search.Contracts` only; `AIX.Search`/`AIX.Documents`/`AIX.Metadata` + contracts still forbidden).
+- [x] 5.7 Confirm no test asserts a bridge/wrap of `SearchDiscoverabilityPolicy` and that `SearchDiscoverabilityPolicy` tests are unchanged.
+
+## 6. Verification (developer-run, local)
+
+- [x] 6.1 Developer runs `cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.sln --verbosity normal`: build succeeds and full solution tests pass (slice-031 adds the new boundary tests and the reframed surface test to the prior passing baseline). Note any known pre-existing warnings as unrelated.
+- [x] 6.2 Confirm no regression elsewhere: `AIX.Security` references `AIX.SharedKernel` + `AIX.Search.Contracts` only; the `AIX.Search` domain project, `AIX.Documents`, and `AIX.Metadata` are NOT referenced; `SearchDiscoverabilityPolicy`, `AuthorizationDecision`, `AccessContext`, `AuthorizationAction`, `AuthorizationResource`, the `SecurityErrors` catalog, `AIX.Search`, `AIX.Search.Contracts`, `SearchDocument`, `SearchCriteria`, `SearchProjectionBuilder`, and `SavedSearch` are unchanged; no new `SecurityErrors` entry was added; no duplicate/extra project was created; no current-principal accessor or discoverability-filter port was introduced; no concrete runtime adapter/host/transport/DI wiring was added.
+- [x] 6.3 Run `openspec validate slice-031-runtime-authorization-boundary` (passes) and `openspec validate --all` (all changes pass).
+
+## 7. Control docs and handoff
+
+- [x] 7.1 Update `ai/backlog/mvp/index.md` (slice-031 status) and `ai/tasks/current-task.md` (current task + next step) — record that slice-031 was **narrowed** to the authorization-evaluation seam.
+- [x] 7.2 Update `ai/context/current-state.md` and `ai/context/memory.md` with the `AuthorizationRequest` value object, the `IAuthorizationEvaluator` application port, the pure `DenyByDefaultAuthorizationEvaluator` (deny-by-default via the existing `SecurityErrors.AuthorizationDenied`), the unchanged references (`AIX.SharedKernel` + `AIX.Search.Contracts` only), and the **deferred** current-principal accessor / discoverability-filter ports and runtime adapters.
+- [x] 7.3 Record Wave 5 status (slice-031 is the last Wave 5 slice); confirm **slice-021 and slice-026 remain Deferred / Optional** and are not pulled forward.
+- [ ] 7.4 Run `/opsx-sync` then `/opsx-archive` for slice-031, then `openspec validate`, and commit (after the developer confirms local build/tests pass).
