@@ -1,7 +1,7 @@
 # Wave 5 Planning — Security / Runtime Foundation
 
-**Status:** Draft plan (no OpenSpec proposal authored yet; no slices implemented)
-**Date:** 2026-06-26
+**Status:** DELIVERED & CLOSED — slices 027–031 implemented, synced, archived, and committed (working tree clean). Note: the planned slice-031 "runtime application boundary (ports only)" sketch below was deliberately **narrowed** during delivery to the single authorization-evaluation seam (`AuthorizationRequest` + `IAuthorizationEvaluator` + pure `DenyByDefaultAuthorizationEvaluator`); the current-principal accessor and search-discoverability *filter* ports (and all runtime adapters) were deferred. This document is retained as historical planning context.
+**Date:** 2026-06-26 (closed 2026-06-30)
 **Roadmap anchor:** Wave 5 — Authorization MVP (`docs/roadmap/aix-mvp-sequencing.md`) — "Enable secure multi-user operation."
 **Prerequisite:** Wave 4 Search MVP Domain Foundation **closed** (Wave 4 Domain Review **PASS**, 2026-06-26 — `docs/reviews/wave-4-search-domain-review.md`).
 
