@@ -33,6 +33,7 @@
 | slice-029-authorization-policy-foundation | Wave 5 | Done (synced/archived/committed) | slice-027, slice-028 |
 | slice-030-search-discoverability-policy | Wave 5 | Done (synced/archived/committed) | slice-029, Wave 4 contracts |
 | slice-031-runtime-authorization-boundary | Wave 5 | Done (synced/archived/committed) — **narrowed** to the authorization-evaluation seam | slice-027, slice-028, slice-029, slice-030 |
+| slice-032-governance-policy-registry-foundation | Wave 6 | Done (synced/archived; pending commit) | none (extends existing `AIX.Governance`) |
 
 ## Wave folders
 
@@ -88,4 +89,8 @@
 - **Contracts remain passive** and not reverse-coupled.
 - **No duplicate `AIX.Security` project**; **no `AIX.Security.Contracts`** unless a concrete cross-BC consumer is justified and approved.
 
-**Next focus:** **Wave 5 — Security / Runtime Foundation is complete and CLOSED** (slices 027–031 synced, archived, and committed; working tree clean). slice-031 (runtime authorization boundary, the last Wave 5 slice) was **narrowed** to the authorization-evaluation seam, deferring the current-principal accessor and the search-discoverability *filter* port (and all runtime adapters). **Future work should begin from the next planned wave/slice (not ad-hoc implementation); runtime search stays blocked until explicitly planned. slice-021 and slice-026 remain Deferred / Optional and are not pulled forward.**
+**Wave 6 notes (in progress):** Wave 6 — Governance MVP (`ai/planning/wave-6-governance-mvp.md`). The existing `backend/src/AIX.Governance/` placeholder is **extended** (not duplicated); `AIX.Governance` references **`AIX.SharedKernel` only**; no `AIX.Governance.Contracts`. slice-032 delivers the pure declarative policy registry foundation (`GovernancePolicy`, `GovernancePolicyId`, `GovernancePolicyType`, `GovernancePolicyState`, `GovernanceErrors`). **Next:** slice-033 (retention policy definitions).
+
+**slice-032 — Governance policy registry foundation (DONE; synced/archived; pending commit):** pure `GovernancePolicy` (`Entity<GovernancePolicyId>`; private ctor + static `Result<GovernancePolicy> Create(...)` with explicit initial state) + `GovernancePolicyId` (`StronglyTypedId<Guid>` + `New()`) + canon-aligned `GovernancePolicyType` enum (incl. `Retention`) + `GovernancePolicyState` enum (`Draft`/`Active`/`Disabled`/`Archived`) + dedicated `GovernanceErrors` catalog — all in the **existing** `AIX.Governance` domain assembly. Validates structural well-formedness only; no execution/evaluation/persistence/lifecycle transitions/code uniqueness. Tests added to existing `AIX.Governance.Tests` (`GovernancePolicyIdTests`, `GovernancePolicyTests`, `GovernanceBoundaryTests`; `GovernancePlaceholderTests` retained). **Verified: full solution 424 passed / 0 failed; `AIX.Governance.Tests` 24 passed / 0 failed.** Canonical spec at `openspec/specs/governance-policy-registry/spec.md`. Archived to `openspec/changes/archive/2026-06-30-slice-032-governance-policy-registry-foundation/`. Post-archive: `openspec validate --all` **14 passed / 0 failed** (no active change).
+
+**Next focus:** **slice-033 — retention policy definitions** (Wave 6, 2nd slice). slice-021 and slice-026 remain **Deferred / Optional** and are not pulled forward. Runtime search stays blocked until explicitly planned.
