@@ -7,7 +7,7 @@ namespace AIX.Governance.Tests;
 public class GovernanceBoundaryTests
 {
     [Fact]
-    public void policy_registry_types_live_in_the_governance_domain_assembly()
+    public void governance_domain_types_live_in_the_governance_domain_assembly()
     {
         var types = new[]
         {
@@ -15,7 +15,11 @@ public class GovernanceBoundaryTests
             typeof(GovernancePolicyId),
             typeof(GovernancePolicyType),
             typeof(GovernancePolicyState),
-            typeof(GovernanceErrors)
+            typeof(GovernanceErrors),
+            typeof(RetentionPolicyDefinition),
+            typeof(RetentionDuration),
+            typeof(RetentionTrigger),
+            typeof(StorageTierIntent)
         };
 
         foreach (var type in types)
@@ -59,6 +63,104 @@ public class GovernanceBoundaryTests
         foreach (var name in declaredMembers)
         {
             name.Should().NotContainAny(forbiddenNames);
+        }
+    }
+
+    [Fact]
+    public void retention_policy_definition_exposes_no_execution_scheduling_or_disposition_members()
+    {
+        var forbiddenNames = new[]
+        {
+            "Evaluate", "Execute", "Apply", "Compute", "Schedule", "Disposition",
+            "DisposeContent", "Destroy", "Delete", "DeleteContent", "Enforce",
+            "Move", "MoveTier", "Transition", "TransitionTier", "Expire"
+        };
+
+        var declaredMembers = typeof(RetentionPolicyDefinition)
+            .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
+            .Select(m => m.Name);
+
+        foreach (var name in declaredMembers)
+        {
+            name.Should().NotContainAny(forbiddenNames);
+        }
+    }
+
+    [Fact]
+    public void retention_types_do_not_reference_forbidden_bounded_context_namespaces()
+    {
+        var forbiddenNamespacePrefixes = new[]
+        {
+            "AIX.Documents",
+            "AIX.Metadata",
+            "AIX.Search",
+            "AIX.Security"
+        };
+
+        var retentionTypes = new[]
+        {
+            typeof(RetentionPolicyDefinition),
+            typeof(RetentionDuration),
+            typeof(RetentionTrigger),
+            typeof(StorageTierIntent)
+        };
+
+        foreach (var type in retentionTypes)
+        {
+            foreach (var referencedType in EnumerateReferencedTypes(type))
+            {
+                if (referencedType.Namespace is null)
+                {
+                    continue;
+                }
+
+                foreach (var prefix in forbiddenNamespacePrefixes)
+                {
+                    referencedType.Namespace.Should().NotStartWith(prefix);
+                }
+            }
+        }
+    }
+
+    private static IEnumerable<Type> EnumerateReferencedTypes(Type root)
+    {
+        var visited = new HashSet<Type>();
+        var queue = new Queue<Type>();
+
+        void Enqueue(Type type)
+        {
+            if (!visited.Add(type))
+            {
+                return;
+            }
+
+            queue.Enqueue(type);
+        }
+
+        Enqueue(root);
+
+        while (queue.Count > 0)
+        {
+            var current = queue.Dequeue();
+            yield return current;
+
+            foreach (var property in current.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
+                Enqueue(property.PropertyType);
+            }
+
+            foreach (var field in current.GetFields(BindingFlags.Public | BindingFlags.Instance))
+            {
+                Enqueue(field.FieldType);
+            }
+
+            if (current.IsGenericType)
+            {
+                foreach (var argument in current.GetGenericArguments())
+                {
+                    Enqueue(argument);
+                }
+            }
         }
     }
 }
