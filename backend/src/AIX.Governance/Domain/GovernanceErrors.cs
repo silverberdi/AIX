@@ -35,4 +35,25 @@ public static class GovernanceErrors
 
     public static readonly Error StorageTierIntentUnknown =
         new("Governance.Retention.StorageTierIntent.Unknown", "Storage tier intent is not a defined value.");
+
+    public static readonly Error AuditEventIdRequired =
+        new("Governance.Audit.EventId.Required", "Governance audit event identity is required.");
+
+    public static readonly Error AuditEventTypeUnknown =
+        new("Governance.Audit.EventType.Unknown", "Governance audit event type is not a defined value.");
+
+    public static readonly Error AuditOccurredAtRequired =
+        new("Governance.Audit.OccurredAt.Required", "Governance audit event occurred-at timestamp is required.");
+
+    public static readonly Error AuditActorReferenceRequired =
+        new("Governance.Audit.ActorReference.Required", "Governance audit actor reference is required.");
+
+    public static readonly Error AuditTargetReferenceRequired =
+        new("Governance.Audit.TargetReference.Required", "Governance audit target reference is required.");
+
+    public static readonly Error AuditCorrelationIdRequired =
+        new("Governance.Audit.CorrelationId.Required", "Governance audit correlation identity is required.");
+
+    public static readonly Error AuditCausationIdRequired =
+        new("Governance.Audit.CausationId.Required", "Governance audit causation identity is required.");
 }

@@ -19,7 +19,15 @@ public class GovernanceBoundaryTests
             typeof(RetentionPolicyDefinition),
             typeof(RetentionDuration),
             typeof(RetentionTrigger),
-            typeof(StorageTierIntent)
+            typeof(StorageTierIntent),
+            typeof(GovernanceAuditEvent),
+            typeof(GovernanceAuditEventId),
+            typeof(GovernanceAuditEventType),
+            typeof(GovernanceAuditActorReference),
+            typeof(GovernanceAuditTargetReference),
+            typeof(GovernanceAuditCorrelationId),
+            typeof(GovernanceAuditCausationId),
+            typeof(GovernanceAuditDetails)
         };
 
         foreach (var type in types)
@@ -118,6 +126,77 @@ public class GovernanceBoundaryTests
                 {
                     referencedType.Namespace.Should().NotStartWith(prefix);
                 }
+            }
+        }
+    }
+
+    [Fact]
+    public void audit_types_do_not_reference_forbidden_bounded_context_namespaces()
+    {
+        var forbiddenNamespacePrefixes = new[]
+        {
+            "AIX.Documents",
+            "AIX.Metadata",
+            "AIX.Search",
+            "AIX.Security"
+        };
+
+        var auditTypes = new[]
+        {
+            typeof(GovernanceAuditEvent),
+            typeof(GovernanceAuditEventId),
+            typeof(GovernanceAuditEventType),
+            typeof(GovernanceAuditActorReference),
+            typeof(GovernanceAuditTargetReference),
+            typeof(GovernanceAuditCorrelationId),
+            typeof(GovernanceAuditCausationId),
+            typeof(GovernanceAuditDetails)
+        };
+
+        foreach (var type in auditTypes)
+        {
+            foreach (var referencedType in EnumerateReferencedTypes(type))
+            {
+                if (referencedType.Namespace is null)
+                {
+                    continue;
+                }
+
+                foreach (var prefix in forbiddenNamespacePrefixes)
+                {
+                    referencedType.Namespace.Should().NotStartWith(prefix);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void audit_types_expose_no_persistence_outbox_or_messaging_members()
+    {
+        var forbiddenNames = new[]
+        {
+            "Save", "Publish", "Emit", "Enqueue", "Dispatch", "Persist", "Append", "Outbox", "Bus"
+        };
+
+        var auditTypes = new[]
+        {
+            typeof(GovernanceAuditEvent),
+            typeof(GovernanceAuditActorReference),
+            typeof(GovernanceAuditTargetReference),
+            typeof(GovernanceAuditCorrelationId),
+            typeof(GovernanceAuditCausationId),
+            typeof(GovernanceAuditDetails)
+        };
+
+        foreach (var type in auditTypes)
+        {
+            var declaredMembers = type
+                .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
+                .Select(m => m.Name);
+
+            foreach (var name in declaredMembers)
+            {
+                name.Should().NotContainAny(forbiddenNames);
             }
         }
     }
