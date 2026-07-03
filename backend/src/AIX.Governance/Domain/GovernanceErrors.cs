@@ -56,4 +56,10 @@ public static class GovernanceErrors
 
     public static readonly Error AuditCausationIdRequired =
         new("Governance.Audit.CausationId.Required", "Governance audit causation identity is required.");
+
+    public static readonly Error ScopeBindingIdRequired =
+        new("Governance.ScopeBinding.Id.Required", "Governance scope binding identity is required.");
+
+    public static readonly Error ScopeReferenceRequired =
+        new("Governance.ScopeBinding.ScopeReference.Required", "Governance scope reference is required.");
 }

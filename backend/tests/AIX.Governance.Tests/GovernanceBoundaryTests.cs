@@ -27,7 +27,10 @@ public class GovernanceBoundaryTests
             typeof(GovernanceAuditTargetReference),
             typeof(GovernanceAuditCorrelationId),
             typeof(GovernanceAuditCausationId),
-            typeof(GovernanceAuditDetails)
+            typeof(GovernanceAuditDetails),
+            typeof(GovernanceScopeBinding),
+            typeof(GovernanceScopeBindingId),
+            typeof(GovernanceScopeReference)
         };
 
         foreach (var type in types)
@@ -166,6 +169,69 @@ public class GovernanceBoundaryTests
                 {
                     referencedType.Namespace.Should().NotStartWith(prefix);
                 }
+            }
+        }
+    }
+
+    [Fact]
+    public void scope_binding_types_do_not_reference_forbidden_bounded_context_namespaces()
+    {
+        var forbiddenNamespacePrefixes = new[]
+        {
+            "AIX.Documents",
+            "AIX.Metadata",
+            "AIX.Search",
+            "AIX.Security"
+        };
+
+        var scopeBindingTypes = new[]
+        {
+            typeof(GovernanceScopeBinding),
+            typeof(GovernanceScopeBindingId),
+            typeof(GovernanceScopeReference)
+        };
+
+        foreach (var type in scopeBindingTypes)
+        {
+            foreach (var referencedType in EnumerateReferencedTypes(type))
+            {
+                if (referencedType.Namespace is null)
+                {
+                    continue;
+                }
+
+                foreach (var prefix in forbiddenNamespacePrefixes)
+                {
+                    referencedType.Namespace.Should().NotStartWith(prefix);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void scope_binding_types_expose_no_persistence_resolution_messaging_or_runtime_members()
+    {
+        var forbiddenNames = new[]
+        {
+            "Save", "Publish", "Emit", "Resolve", "Execute", "Enqueue", "Dispatch", "Persist", "Append", "Outbox", "Bus"
+        };
+
+        var scopeBindingTypes = new[]
+        {
+            typeof(GovernanceScopeBinding),
+            typeof(GovernanceScopeBindingId),
+            typeof(GovernanceScopeReference)
+        };
+
+        foreach (var type in scopeBindingTypes)
+        {
+            var declaredMembers = type
+                .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
+                .Select(m => m.Name);
+
+            foreach (var name in declaredMembers)
+            {
+                name.Should().NotContainAny(forbiddenNames);
             }
         }
     }
