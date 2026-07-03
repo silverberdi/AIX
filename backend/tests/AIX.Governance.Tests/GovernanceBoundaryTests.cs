@@ -1,4 +1,5 @@
 using System.Reflection;
+using AIX.Governance.Application;
 using AIX.Governance.Domain;
 using FluentAssertions;
 
@@ -37,6 +38,24 @@ public class GovernanceBoundaryTests
         {
             type.Assembly.GetName().Name.Should().Be("AIX.Governance");
             type.Namespace.Should().Be("AIX.Governance.Domain");
+        }
+    }
+
+    [Fact]
+    public void governance_application_port_types_live_in_the_governance_application_layer()
+    {
+        var types = new[]
+        {
+            typeof(IGovernancePolicyResolver),
+            typeof(EmptyGovernancePolicyResolver),
+            typeof(IGovernanceAuditEventRecorder),
+            typeof(NoOpGovernanceAuditEventRecorder)
+        };
+
+        foreach (var type in types)
+        {
+            type.Assembly.GetName().Name.Should().Be("AIX.Governance");
+            type.Namespace.Should().Be("AIX.Governance.Application");
         }
     }
 
