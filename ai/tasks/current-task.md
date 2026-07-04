@@ -13,7 +13,7 @@ Then continue with this file.
 
 ## Current task
 
-**Roadmap alignment / next-wave selection. Wave 7 has not started.**
+**Wave 7 planning accepted. Next step: prepare Wave 7 execution handoff and then begin slice-037 OpenSpec proposal in a new execution conversation. Wave 7 implementation has not started.**
 
 Wave 6 — Governance MVP is **complete and CLOSED** (reviewed: `docs/reviews/wave-6-governance-mvp-review.md`, commit 2d62e1e). All slices 032–036 are **Done — synced, archived, and committed** (commits 6d86ec7, 9d9d37e, e78ffa2, 3fe3097, 4056277). **slice-036 is the last Wave 6 slice.**
 
@@ -28,7 +28,19 @@ Wave 6 — Governance MVP is **complete and CLOSED** (reviewed: `docs/reviews/wa
 
 ### Next step
 
-**Roadmap alignment / next-wave selection.** Wave 7 has not started — do not open implementation until a wave is explicitly greenlit through OpenSpec. **slice-021 and slice-026 remain Deferred / Optional and are not pulled forward.** Runtime search stays blocked until explicitly planned. No new features are currently active.
+**Prepare Wave 7 execution handoff**, then begin **slice-037 OpenSpec proposal** in a new execution conversation. Wave 7 — Operational UX Foundation is **planned but not started** (`ai/planning/wave-7-operational-ux-foundation.md`, commit a8bba93). Candidate bounded context: `AIX.Operational` (subject to approval in slice-037 proposal). Candidate slices 037–041 are **planned only** — do not mark any as Done; do not implement code without an approved OpenSpec proposal. slice-041 is **optional / last**. **slice-021 and slice-026 remain Deferred / Optional and are not pulled forward.** Runtime search stays blocked until explicitly planned. No persistence, EF Core, APIs, MediatR, DI, Infrastructure, UI, runtime execution, background jobs, queue processors, event bus/outbox, governance runtime, retention execution, audit persistence, or cross-BC domain references in Wave 7.
+
+### Wave 7 status (PLANNED — not started)
+
+| Slice | Status |
+|-------|--------|
+| slice-037-operational-workspace-model | **Planned** |
+| slice-038-operational-widget-definition-model | **Planned** |
+| slice-039-operational-queue-model | **Planned** |
+| slice-040-bulk-operation-intent-model | **Planned** |
+| slice-041-operational-ux-application-ports | **Optional / Planned last** |
+
+Planning doc: `ai/planning/wave-7-operational-ux-foundation.md`. Backlog registry: `ai/backlog/mvp/index.md`. Planned folder: `ai/backlog/mvp/wave-7-operational-ux/` (not yet created).
 
 ---
 

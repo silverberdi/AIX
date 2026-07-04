@@ -1,6 +1,6 @@
 # Current Execution State
 
-Last updated: 2026-07-04 (**Wave 6 complete and CLOSED — Governance MVP reviewed.** Closure review: `docs/reviews/wave-6-governance-mvp-review.md` (commit 2d62e1e). Slices 032–036 synced/archived/committed (6d86ec7, 9d9d37e, e78ffa2, 3fe3097, 4056277). **Post-Wave 6 cleanup complete and CLOSED** — technical debt review `docs/reviews/post-wave-6-technical-debt-review.md` (commit 126084d); debt addressed: FluentAssertions v7 (bb752b0), `AIX.Metadata` CS8629 (6ec385c), control-doc alignment (bce6346). Wave 5 complete and CLOSED (slices 027–031 synced/archived/committed). Full solution **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**; working tree clean; `AIX.Governance.Tests` **116 passed / 0 failed**; slice-021 + slice-026 deferred). **Current focus:** Roadmap alignment / next-wave selection. Wave 7 has not started. Refresh after each slice completes or health changes.
+Last updated: 2026-07-04 (**Wave 6 complete and CLOSED — Governance MVP reviewed.** Closure review: `docs/reviews/wave-6-governance-mvp-review.md` (commit 2d62e1e). Slices 032–036 synced/archived/committed (6d86ec7, 9d9d37e, e78ffa2, 3fe3097, 4056277). **Post-Wave 6 cleanup complete and CLOSED** — technical debt review `docs/reviews/post-wave-6-technical-debt-review.md` (commit 126084d); debt addressed: FluentAssertions v7 (bb752b0), `AIX.Metadata` CS8629 (6ec385c), control-doc alignment (bce6346). Wave 5 complete and CLOSED (slices 027–031 synced/archived/committed). **Wave 7 planning accepted** (`ai/planning/wave-7-operational-ux-foundation.md`, commit a8bba93) — implementation **not started**. Full solution **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**; working tree clean; `AIX.Governance.Tests` **116 passed / 0 failed**; slice-021 + slice-026 deferred). **Current focus:** Wave 7 planning accepted. Next step: prepare Wave 7 execution handoff and then begin slice-037 OpenSpec proposal in a new execution conversation. Wave 7 implementation has not started. Refresh after each slice completes or health changes.
 
 ## Wave 6 progress (complete and CLOSED — reviewed)
 
@@ -13,7 +13,19 @@ Last updated: 2026-07-04 (**Wave 6 complete and CLOSED — Governance MVP review
 | slice-036-governance-application-ports | **Done** (synced/archived/committed; commit 4056277) — **last Wave 6 slice** |
 | **Wave 6 Governance MVP Review** | **Done** — `docs/reviews/wave-6-governance-mvp-review.md` (commit 2d62e1e) |
 
-**Wave 6 = Governance MVP** (`ai/planning/wave-6-governance-mvp.md`) — **complete and CLOSED**. Extends the **existing** `backend/src/AIX.Governance/` placeholder — do **not** duplicate it; **no `AIX.Governance.Contracts`**. `AIX.Governance` references **`AIX.SharedKernel` only** (no cross-BC domain or contract references). slice-032 delivers the pure declarative policy registry; slice-033 adds retention policy definition details; slice-034 adds the pure audit event model (`GovernanceAuditEvent` + supporting types); slice-035 adds document-type governance scope binding (`GovernanceScopeBinding` + opaque `GovernanceScopeReference`); slice-036 adds application ports (`IGovernancePolicyResolver`, `IGovernanceAuditEventRecorder`, `EmptyGovernancePolicyResolver`, `NoOpGovernanceAuditEventRecorder`). No execution, persistence, APIs, messaging, or tier movement in these slices. **slice-036 is the last Wave 6 slice.** **Post-Wave 6 cleanup complete and CLOSED** (`docs/reviews/post-wave-6-technical-debt-review.md`, commit 126084d). **Current focus:** Roadmap alignment / next-wave selection. Wave 7 has not started. slice-021 + slice-026 remain deferred.
+**Wave 6 = Governance MVP** (`ai/planning/wave-6-governance-mvp.md`) — **complete and CLOSED**. Extends the **existing** `backend/src/AIX.Governance/` placeholder — do **not** duplicate it; **no `AIX.Governance.Contracts`**. `AIX.Governance` references **`AIX.SharedKernel` only** (no cross-BC domain or contract references). slice-032 delivers the pure declarative policy registry; slice-033 adds retention policy definition details; slice-034 adds the pure audit event model (`GovernanceAuditEvent` + supporting types); slice-035 adds document-type governance scope binding (`GovernanceScopeBinding` + opaque `GovernanceScopeReference`); slice-036 adds application ports (`IGovernancePolicyResolver`, `IGovernanceAuditEventRecorder`, `EmptyGovernancePolicyResolver`, `NoOpGovernanceAuditEventRecorder`). No execution, persistence, APIs, messaging, or tier movement in these slices. **slice-036 is the last Wave 6 slice.** **Post-Wave 6 cleanup complete and CLOSED** (`docs/reviews/post-wave-6-technical-debt-review.md`, commit 126084d). **Current focus:** Wave 7 planning accepted. Next step: prepare Wave 7 execution handoff and then begin slice-037 OpenSpec proposal in a new execution conversation. Wave 7 implementation has not started. slice-021 + slice-026 remain deferred.
+
+## Wave 7 progress (PLANNED — not started)
+
+| Slice | Status |
+|-------|--------|
+| slice-037-operational-workspace-model | **Planned** |
+| slice-038-operational-widget-definition-model | **Planned** |
+| slice-039-operational-queue-model | **Planned** |
+| slice-040-bulk-operation-intent-model | **Planned** |
+| slice-041-operational-ux-application-ports | **Optional / Planned last** |
+
+**Wave 7 = Operational UX Foundation** (`ai/planning/wave-7-operational-ux-foundation.md`, commit a8bba93) — **planned but not started.** This is a **domain/application-first foundation wave**, not UI/runtime implementation. Candidate bounded context: `AIX.Operational` (subject to approval in slice-037 OpenSpec proposal). Candidate slices 037–041 are **planned only** — none are Done. slice-041 is **optional / last** and should be included only if justified after slices 037–040. **No implementation may start before an approved OpenSpec proposal.** Explicitly excluded: persistence, EF Core, APIs, MediatR, DI, Infrastructure, UI, runtime execution, runtime search, search matching/scoring/ranking/evaluation, background jobs, queue processors, event bus/outbox, governance runtime, retention execution, audit persistence, and cross-BC domain references. slice-021 and slice-026 remain **Deferred / Optional** and are not pulled forward. Runtime search remains blocked until explicitly planned. Backlog: `ai/backlog/mvp/index.md`; planned folder: `ai/backlog/mvp/wave-7-operational-ux/` (not yet created).
 
 ## Wave 0 progress
 
@@ -134,7 +146,7 @@ cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.
 
 ## Current focus
 
-**Roadmap alignment / next-wave selection. Wave 7 has not started.**
+**Wave 7 planning accepted. Next step: prepare Wave 7 execution handoff and then begin slice-037 OpenSpec proposal in a new execution conversation. Wave 7 implementation has not started.**
 
 Wave 6 — Governance MVP is **complete and CLOSED** (reviewed: `docs/reviews/wave-6-governance-mvp-review.md`, commit 2d62e1e). All slices 032–036 are **Done — synced, archived, and committed** (commits 6d86ec7, 9d9d37e, e78ffa2, 3fe3097, 4056277). **slice-036 is the last Wave 6 slice.**
 

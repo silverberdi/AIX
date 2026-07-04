@@ -38,6 +38,11 @@
 | slice-034-audit-event-model | Wave 6 | Done (synced/archived/committed; commit e78ffa2) | slice-032, slice-033 |
 | slice-035-document-type-governance-scope-binding | Wave 6 | Done (synced/archived/committed; commit 3fe3097) | slice-032, slice-033, slice-034 |
 | slice-036-governance-application-ports | Wave 6 | Done (synced/archived/committed; commit 4056277) | slice-032, slice-033, slice-034, slice-035 |
+| slice-037-operational-workspace-model | Wave 7 | Planned | none / SharedKernel only |
+| slice-038-operational-widget-definition-model | Wave 7 | Planned | slice-037 |
+| slice-039-operational-queue-model | Wave 7 | Planned | slice-037 |
+| slice-040-bulk-operation-intent-model | Wave 7 | Planned | slice-037 |
+| slice-041-operational-ux-application-ports | Wave 7 | Optional / Planned last | slice-037, slice-038, slice-039, slice-040 |
 
 ## Wave folders
 
@@ -50,6 +55,7 @@
 | Wave 4 — Search MVP (Domain Foundation) | `ai/backlog/mvp/wave-4-search/` *(closed; slice files were not authored — slices tracked via OpenSpec changes/archive)* |
 | Wave 5 — Security / Runtime Foundation (Authorization MVP) | `ai/backlog/mvp/wave-5-security/` *(closed; see `ai/planning/wave-5-security-runtime-foundation.md`)* |
 | Wave 6 — Governance MVP | `ai/planning/wave-6-governance-mvp.md` *(closed; slices tracked via OpenSpec changes/archive)* |
+| Wave 7 — Operational UX Foundation | `ai/backlog/mvp/wave-7-operational-ux/` *(planned — folder not yet created; see `ai/planning/wave-7-operational-ux-foundation.md`)* |
 
 **Wave 3 notes:** Core Capture MVP is **complete** through slices 016–020 (Wave 3 Domain Review **PASS**, 2026-06-18 — `docs/reviews/wave-3-domain-review.md`). Slice 021 is **deferred / optional** and does **not** block Wave 3 closure; it becomes necessary only before API/UI renderer or capture-context read-model work.
 
@@ -108,4 +114,6 @@
 
 **Post-Wave 6 cleanup (complete and CLOSED):** technical debt review at `docs/reviews/post-wave-6-technical-debt-review.md` (commit 126084d). **Completed debt:** FluentAssertions/Xceed licensing notice addressed by downgrading test projects to FluentAssertions v7 (commit bb752b0); `AIX.Metadata` CS8629 warnings addressed by explicit failed-result error extraction (commit 6ec385c); control-doc alignment (commit bce6346). **Final validation:** Backend tests **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**; working tree clean.
 
-**Next focus:** Roadmap alignment / next-wave selection. Wave 7 has not started. Wave 6 is **complete and CLOSED** (slices 032–036 synced/archived/committed; closure review at `docs/reviews/wave-6-governance-mvp-review.md`). slice-036 is the **last Wave 6 slice**. slice-021 and slice-026 remain **Deferred / Optional** and are not pulled forward. Runtime search stays blocked until explicitly planned. No new features are currently active.
+**Wave 7 notes (PLANNED — not started):** Wave 7 — Operational UX Foundation (`ai/planning/wave-7-operational-ux-foundation.md`, commit a8bba93). **This is a foundation wave, not UI/runtime implementation.** Candidate bounded context: `AIX.Operational` (subject to approval in slice-037 OpenSpec proposal). Candidate slices **037–041 are planned only** — none are Done. **slice-041 is optional / last** and should be included only if justified after slices 037–040. **No implementation may start before an approved OpenSpec proposal.** Explicitly excluded: persistence, EF Core, APIs, MediatR, DI, Infrastructure, UI, runtime execution, runtime search, search matching/scoring/ranking/evaluation, background jobs, queue processors, event bus/outbox, governance runtime, retention execution, audit persistence, and cross-BC domain references. **slice-021 and slice-026 remain Deferred / Optional** and are not pulled forward. Runtime search remains blocked until explicitly planned.
+
+**Next focus:** Wave 7 planning accepted. Next step: prepare Wave 7 execution handoff and then begin slice-037 OpenSpec proposal in a new execution conversation. Wave 7 implementation has not started. Wave 6 is **complete and CLOSED** (slices 032–036 synced/archived/committed; closure review at `docs/reviews/wave-6-governance-mvp-review.md`). slice-036 is the **last Wave 6 slice**. slice-021 and slice-026 remain **Deferred / Optional** and are not pulled forward. Runtime search stays blocked until explicitly planned.
