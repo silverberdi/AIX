@@ -22,6 +22,12 @@ public class OperationalBoundaryTests
             typeof(OperationalWidgetTitle),
             typeof(OperationalWidgetType),
             typeof(OperationalWidgetConfiguration),
+            typeof(OperationalQueue),
+            typeof(OperationalQueueId),
+            typeof(OperationalQueueName),
+            typeof(OperationalQueueKind),
+            typeof(OperationalQueueScope),
+            typeof(OperationalQueuePriorityIntent),
             typeof(OperationalErrors)
         };
 
@@ -224,6 +230,122 @@ public class OperationalBoundaryTests
                 foreach (var prefix in forbiddenNamespacePrefixes)
                 {
                     referencedType.Namespace.Should().NotStartWith(prefix);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void operational_queue_exposes_no_ui_persistence_or_execution_members()
+    {
+        var forbiddenNames = new[]
+        {
+            "Dashboard", "Component", "Screen", "Render", "Panel", "Table",
+            "Repository", "Persist", "Save", "Load", "DbContext", "Store",
+            "Processor", "Executor", "Job", "Worker", "Dispatcher", "Handler", "Scheduler"
+        };
+
+        var queueTypes = new[]
+        {
+            typeof(OperationalQueue),
+            typeof(OperationalQueueName),
+            typeof(OperationalQueueKind),
+            typeof(OperationalQueueScope),
+            typeof(OperationalQueuePriorityIntent)
+        };
+
+        foreach (var type in queueTypes)
+        {
+            var declaredMembers = type
+                .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
+                .Select(m => m.Name);
+
+            foreach (var name in declaredMembers)
+            {
+                name.Should().NotContainAny(forbiddenNames);
+            }
+        }
+    }
+
+    [Fact]
+    public void operational_queue_types_do_not_reference_forbidden_bounded_context_namespaces()
+    {
+        var forbiddenNamespacePrefixes = new[]
+        {
+            "AIX.Documents",
+            "AIX.Metadata",
+            "AIX.Search",
+            "AIX.Security",
+            "AIX.Governance",
+            "AIX.Workflow"
+        };
+
+        var queueTypes = new[]
+        {
+            typeof(OperationalQueue),
+            typeof(OperationalQueueId),
+            typeof(OperationalQueueName),
+            typeof(OperationalQueueKind),
+            typeof(OperationalQueueScope),
+            typeof(OperationalQueuePriorityIntent)
+        };
+
+        foreach (var type in queueTypes)
+        {
+            foreach (var referencedType in EnumerateReferencedTypes(type))
+            {
+                if (referencedType.Namespace is null)
+                {
+                    continue;
+                }
+
+                foreach (var prefix in forbiddenNamespacePrefixes)
+                {
+                    referencedType.Namespace.Should().NotStartWith(prefix);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void operational_queue_does_not_couple_to_widget_types()
+    {
+        var queueReferencedTypes = EnumerateReferencedTypes(typeof(OperationalQueue)).ToList();
+
+        queueReferencedTypes.Should().NotContain(typeof(OperationalWidgetDefinition));
+        queueReferencedTypes.Should().NotContain(typeof(OperationalWidgetId));
+        queueReferencedTypes.Should().NotContain(typeof(OperationalWidgetTitle));
+        queueReferencedTypes.Should().NotContain(typeof(OperationalWidgetType));
+        queueReferencedTypes.Should().NotContain(typeof(OperationalWidgetConfiguration));
+    }
+
+    [Fact]
+    public void operational_queue_does_not_expose_search_criteria_or_membership_collection_surface()
+    {
+        var queueTypes = new[]
+        {
+            typeof(OperationalQueue),
+            typeof(OperationalQueueName),
+            typeof(OperationalQueueKind),
+            typeof(OperationalQueueScope),
+            typeof(OperationalQueuePriorityIntent)
+        };
+
+        foreach (var type in queueTypes)
+        {
+            foreach (var property in type.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
+                property.Name.Should().NotContain("SearchCriteria");
+                property.Name.Should().NotContain("Member");
+                property.Name.Should().NotContain("Document");
+
+                if (property.PropertyType.IsGenericType)
+                {
+                    var genericDefinition = property.PropertyType.GetGenericTypeDefinition();
+                    genericDefinition.Should().NotBe(typeof(IReadOnlyCollection<>));
+                    genericDefinition.Should().NotBe(typeof(IEnumerable<>));
+                    genericDefinition.Should().NotBe(typeof(ICollection<>));
+                    genericDefinition.Should().NotBe(typeof(IList<>));
                 }
             }
         }

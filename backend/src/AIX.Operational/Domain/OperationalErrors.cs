@@ -54,4 +54,31 @@ public static class OperationalErrors
 
     public static readonly Error WidgetConfigurationTooLong =
         new("Operational.Widget.Configuration.TooLong", "Operational widget configuration exceeds the maximum allowed length.");
+
+    public static readonly Error QueueIdRequired =
+        new("Operational.Queue.Id.Required", "Operational queue identity is required.");
+
+    public static readonly Error QueueWorkspaceIdRequired =
+        new("Operational.Queue.WorkspaceId.Required", "Operational queue workspace identity is required.");
+
+    public static readonly Error QueueNameRequired =
+        new("Operational.Queue.Name.Required", "Operational queue name is required.");
+
+    public static readonly Error QueueNameTooLong =
+        new("Operational.Queue.Name.TooLong", "Operational queue name exceeds the maximum allowed length.");
+
+    public static readonly Error QueueKindRequired =
+        new("Operational.Queue.Kind.Required", "Operational queue kind is required.");
+
+    public static readonly Error QueueKindUnsupported =
+        new("Operational.Queue.Kind.Unsupported", "Operational queue kind is not supported.");
+
+    public static readonly Error QueueScopeRequired =
+        new("Operational.Queue.Scope.Required", "Operational queue scope is required.");
+
+    public static readonly Error QueueScopeTooLong =
+        new("Operational.Queue.Scope.TooLong", "Operational queue scope exceeds the maximum allowed length.");
+
+    public static readonly Error QueuePriorityIntentInvalid =
+        new("Operational.Queue.PriorityIntent.Invalid", "Operational queue priority intent rank must be at least 1.");
 }
