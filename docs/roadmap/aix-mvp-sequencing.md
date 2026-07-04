@@ -33,3 +33,7 @@ Introduce governance-first behavior.
 ## Wave 7 — Operational UX
 Goal:
 Optimize operational workflows for SMEs.
+
+**Status (2026-07-04):** Wave 7 — Operational UX Foundation is **closed and reviewed** (slices 037–041; review `docs/reviews/wave-7-operational-ux-foundation-review.md`, commit bcab40a). Post-Wave 7 roadmap/context review: `docs/reviews/post-wave-7-roadmap-context-review.md` (commit 9268999).
+
+**Wave 8:** Not yet defined here. Post-Wave 7 review recommends **Persistence Foundation planning** next (planning only — no implementation authorized).

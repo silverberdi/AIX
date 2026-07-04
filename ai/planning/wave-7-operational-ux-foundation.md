@@ -2,7 +2,9 @@
 
 > **Planning snapshot.** Live execution status is in `ai/tasks/current-task.md` and `ai/backlog/mvp/index.md`. Do not infer current implementation status from this planning file alone.
 
-**Status:** PLANNED — candidate slices 037–041; no implementation, OpenSpec change, or spec sync yet.
+**Status:** CLOSED / REVIEWED — slices 037–041 complete; historical planning artifact only.
+**Wave 7 review:** `docs/reviews/wave-7-operational-ux-foundation-review.md` (commit bcab40a).
+**Post-Wave 7 review:** `docs/reviews/post-wave-7-roadmap-context-review.md` (commit 9268999).
 **Date:** 2026-07-04
 **Roadmap anchor:** Wave 7 — Operational UX (`docs/roadmap/aix-mvp-sequencing.md`) — "Optimize operational workflows for SMEs."
 **Prerequisite:** Wave 6 — Governance MVP **closed** (Wave 6 Review **PASS WITH NOTES** — `docs/reviews/wave-6-governance-mvp-review.md`). Post-Wave 6 cleanup **closed** (`docs/reviews/post-wave-6-technical-debt-review.md`, commit 126084d). Roadmap alignment **complete** (`docs/roadmap/wave-7-readiness-and-dependency-alignment.md`, commit b2ffa68).
@@ -54,7 +56,7 @@ Wave 7 remains **aligned with the roadmap's Operational UX direction** (`docs/ro
 | Working tree | Clean |
 | Wave 6 — Governance MVP | Closed |
 | Post-Wave 6 cleanup | Closed |
-| Wave 7 | Planning only — not started |
+| Wave 7 | Closed / reviewed — executed as Operational UX Foundation only (Path A); slices 037–041 complete |
 
 ---
 

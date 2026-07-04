@@ -6,6 +6,8 @@
 **Status:** Alignment document — not an implementation plan, not a Wave 7 proposal  
 **Prerequisite context:** `docs/context/next-wave-roadmap-alignment-context.md`
 
+> **Status update (2026-07-04):** Superseded/updated by Wave 7 completion and reviews. Wave 7 executed **Path A: Operational UX Foundation only** (domain/application-first; slices 037–041). Full-stack Operational UX runtime remains deferred. Post-Wave 7 recommendation: cleanup/alignment, then **Wave 8 Persistence Foundation planning** (planning only — no implementation authorized). See `docs/reviews/wave-7-operational-ux-foundation-review.md` (commit bcab40a) and `docs/reviews/post-wave-7-roadmap-context-review.md` (commit 9268999). The remainder of this document is preserved as historical readiness analysis.
+
 ---
 
 ## 1. Executive summary
