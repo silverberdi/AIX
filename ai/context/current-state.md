@@ -1,6 +1,6 @@
 # Current Execution State
 
-Last updated: 2026-07-04 (**Wave 7 in progress — slices 037–038 synced/archived/committed (commits 76bf3a6, 919a433); slice-039 synced/archived pending commit.** Wave 6 complete and CLOSED. **`AIX.Operational`** extended with workspace + widget definition + queue models; references **`AIX.SharedKernel` only**; no `AIX.Operational.Contracts`. Full solution **651 passed / 0 failed**; `AIX.Operational.Tests` **135 passed / 0 failed**; post-archive OpenSpec **21 passed / 0 failed**. slice-039 canonical spec at `openspec/specs/operational-queue-model/spec.md`; archived at `openspec/changes/archive/2026-07-04-slice-039-operational-queue-model/`. No active change. slice-021 + slice-026 deferred). **Current focus:** slice-039 pending commit. Refresh after each slice completes or health changes.
+Last updated: 2026-07-04 (**Wave 7 in progress — slices 037–039 synced/archived/committed (commits 76bf3a6, 919a433, f43929b).** Wave 6 complete and CLOSED. **`AIX.Operational`** extended with workspace + widget definition + queue models; references **`AIX.SharedKernel` only**; no `AIX.Operational.Contracts`. Full solution **651 passed / 0 failed**; `AIX.Operational.Tests` **135 passed / 0 failed**; post-commit OpenSpec **21 passed / 0 failed**. slice-039 canonical spec at `openspec/specs/operational-queue-model/spec.md`; archived at `openspec/changes/archive/2026-07-04-slice-039-operational-queue-model/`. No active change. slice-021 + slice-026 deferred). **Current focus:** slice-040 OpenSpec proposal only. Refresh after each slice completes or health changes.
 
 ## Wave 6 progress (complete and CLOSED — reviewed)
 
@@ -21,11 +21,11 @@ Last updated: 2026-07-04 (**Wave 7 in progress — slices 037–038 synced/archi
 |-------|--------|
 | slice-037-operational-workspace-model | **Done** (synced/archived/committed; commit 76bf3a6) |
 | slice-038-operational-widget-definition-model | **Done** (synced/archived/committed; commit 919a433) |
-| slice-039-operational-queue-model | **Synced/archived** — pending commit |
+| slice-039-operational-queue-model | **Done** (synced/archived/committed; commit f43929b) |
 | slice-040-bulk-operation-intent-model | **Planned** |
 | slice-041-operational-ux-application-ports | **Optional / Planned last** |
 
-**Wave 7 = Operational UX Foundation** (`ai/planning/wave-7-operational-ux-foundation.md`, commit a8bba93) — **in progress.** Domain/application-first foundation wave — **not UI/runtime implementation.** **`AIX.Operational`** bounded context **created** by slice-037 and **extended** by slice-038 and slice-039 (`backend/src/AIX.Operational/`, references **`AIX.SharedKernel` only**; no `AIX.Operational.Contracts`). Pure domain: workspace types (slice-037), widget definition types (slice-038), queue types (slice-039). Tests: `AIX.Operational.Tests` (**135 passed / 0 failed**). slice-037 canonical spec: `openspec/specs/operational-workspace-model/spec.md`. slice-038 canonical spec: `openspec/specs/operational-widget-definition-model/spec.md`. slice-039 canonical spec: `openspec/specs/operational-queue-model/spec.md`. slice-038 archived at `openspec/changes/archive/2026-07-04-slice-038-operational-widget-definition-model/`. slice-039 archived at `openspec/changes/archive/2026-07-04-slice-039-operational-queue-model/` — **synced/archived, pending commit**. No active OpenSpec change for slice-039. Slices 040–041 **planned only**. slice-041 optional/last. Explicitly excluded: persistence, EF Core, APIs, MediatR, DI, Infrastructure, UI, runtime execution, runtime search, matching/scoring/ranking/evaluation, background jobs, queue processors, event bus/outbox, governance runtime, retention execution, audit persistence, cross-BC domain references. slice-021 and slice-026 remain **Deferred / Optional**. Runtime search blocked until explicitly planned.
+**Wave 7 = Operational UX Foundation** (`ai/planning/wave-7-operational-ux-foundation.md`, commit a8bba93) — **in progress.** Domain/application-first foundation wave — **not UI/runtime implementation.** **`AIX.Operational`** bounded context **created** by slice-037 and **extended** by slice-038 and slice-039 (`backend/src/AIX.Operational/`, references **`AIX.SharedKernel` only**; no `AIX.Operational.Contracts`). Pure domain: workspace types (slice-037), widget definition types (slice-038), queue types (slice-039). Tests: `AIX.Operational.Tests` (**135 passed / 0 failed**). slice-037 canonical spec: `openspec/specs/operational-workspace-model/spec.md`. slice-038 canonical spec: `openspec/specs/operational-widget-definition-model/spec.md`. slice-039 canonical spec: `openspec/specs/operational-queue-model/spec.md`. slice-038 archived at `openspec/changes/archive/2026-07-04-slice-038-operational-widget-definition-model/`. slice-039 archived at `openspec/changes/archive/2026-07-04-slice-039-operational-queue-model/` — **Done (commit f43929b)**. No active OpenSpec change. Slices 040–041 **planned only**. slice-041 optional/last. Explicitly excluded: persistence, EF Core, APIs, MediatR, DI, Infrastructure, UI, runtime execution, runtime search, matching/scoring/ranking/evaluation, background jobs, queue processors, event bus/outbox, governance runtime, retention execution, audit persistence, cross-BC domain references. slice-021 and slice-026 remain **Deferred / Optional**. Runtime search blocked until explicitly planned.
 
 ## Wave 0 progress
 
@@ -112,7 +112,7 @@ Backlog: `ai/backlog/mvp/wave-3-capture/`
 | Check | Status |
 |-------|--------|
 | .NET 9 solution (`backend/AIX.sln`) | Builds |
-| Full solution tests | **651 passed / 0 failed** — slice-039 adds queue model tests (`AIX.Operational.Tests` = 135). OpenSpec **22 passed / 0 failed** |
+| Full solution tests | **651 passed / 0 failed** — slice-039 adds queue model tests (`AIX.Operational.Tests` = 135). OpenSpec **21 passed / 0 failed** |
 | `AIX.Documents.Tests` | **59 passed / 0 failed** (49 prior + 10 completion-enforcement scenarios) |
 | `AIX.SharedKernel.Tests` | **12/12** pass |
 | `AIX.Metadata.Tests` | **129/129** pass |
@@ -148,9 +148,9 @@ cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.
 
 ## Current focus
 
-Wave 7 — Operational UX Foundation is **in progress**. slice-037 — operational workspace model — is **Done — synced/archived/committed (commit 76bf3a6)**. slice-038 — operational widget definition model — is **Done — synced/archived/committed (commit 919a433)**. slice-039 — operational queue model — is **synced/archived — pending commit**. **`AIX.Operational`** references **`AIX.SharedKernel` only**; no `AIX.Operational.Contracts`. Canonical specs at `openspec/specs/operational-workspace-model/spec.md`, `openspec/specs/operational-widget-definition-model/spec.md`, and `openspec/specs/operational-queue-model/spec.md`. **Verified:** full solution **651 passed / 0 failed**; `AIX.Operational.Tests` **135 passed / 0 failed**; post-archive `openspec validate --all` **21 passed / 0 failed**. No active OpenSpec change for slice-039. Archived at `openspec/changes/archive/2026-07-04-slice-039-operational-queue-model/`.
+Wave 7 — Operational UX Foundation is **in progress**. slice-037 — operational workspace model — is **Done — synced/archived/committed (commit 76bf3a6)**. slice-038 — operational widget definition model — is **Done — synced/archived/committed (commit 919a433)**. slice-039 — operational queue model — is **Done — synced/archived/committed (commit f43929b)**. **`AIX.Operational`** references **`AIX.SharedKernel` only**; no `AIX.Operational.Contracts`. Canonical specs at `openspec/specs/operational-workspace-model/spec.md`, `openspec/specs/operational-widget-definition-model/spec.md`, and `openspec/specs/operational-queue-model/spec.md`. **Verified:** full solution **651 passed / 0 failed**; `AIX.Operational.Tests` **135 passed / 0 failed**; post-commit `openspec validate --all` **21 passed / 0 failed**. No active OpenSpec change. Archived at `openspec/changes/archive/2026-07-04-slice-039-operational-queue-model/`.
 
-**Next:** Commit slice-039 and record commit hash in control docs. Do not start slice-040 until slice-039 is fully closed.
+**Next:** Prepare slice-040 OpenSpec proposal only. Do not implement slice-040 until the proposal is reviewed and approved. No `/opsx:apply` for slice-040 yet. Do not start slice-041.
 
 slice-021 and slice-026 remain **Deferred / Optional**; runtime search stays blocked until explicitly planned. No persistence, APIs, UI, or runtime execution in Wave 7 domain slices.
 
