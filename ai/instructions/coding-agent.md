@@ -26,6 +26,7 @@ Also consult `ai/context/active-decisions.md`, `ai/context/known-pitfalls.md`, `
 8. Add or update tests with every behavioral change.
 9. Do not commit unless the user asks.
 10. After every completed slice, update operational memory, current state, backlog status, and current task.
+11. Follow the slice lifecycle protocol in [`execution-protocol.md`](execution-protocol.md): update control docs after apply, sync, archive, and commit; never apply before proposal approval; never start the next slice while closing the current one.
 
 ## Workflow
 

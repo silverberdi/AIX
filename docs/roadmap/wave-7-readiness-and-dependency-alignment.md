@@ -1,5 +1,7 @@
 # Wave 7 Readiness and Dependency Alignment
 
+> **Readiness/alignment snapshot.** This document is not live execution status. Consult `ai/tasks/current-task.md` and `ai/backlog/mvp/index.md` for current slice state.
+
 **Created:** 2026-07-04  
 **Status:** Alignment document — not an implementation plan, not a Wave 7 proposal  
 **Prerequisite context:** `docs/context/next-wave-roadmap-alignment-context.md`

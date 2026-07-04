@@ -12,9 +12,21 @@ context: |
   and implemented through OpenSpec.
 
   ## Current stage
-  - Wave 3 Capture MVP core is complete: slices 016-020.
-  - Slice 021 is optional/deferred until API/UI renderer work requires it.
-  - Current next phase is Wave 4 planning. Do not start Wave 4 implementation yet.
+  - Wave 7 — Operational UX Foundation is **in progress**.
+  - slice-037 is **Done** — synced/archived/committed (commit 76bf3a6).
+  - Next candidate: **slice-038 proposal only** — do not apply or implement
+    until the proposal is reviewed and approved.
+  - slice-021 and slice-026 remain **Deferred / Optional**.
+  - Runtime search remains **blocked** until explicitly planned.
+
+  ## Live execution status (canonical)
+  - ai/tasks/current-task.md
+  - ai/backlog/mvp/index.md
+  - Slice lifecycle protocol: ai/instructions/execution-protocol.md
+
+  ## Planning snapshots (not live execution status)
+  - ai/planning/wave-*.md
+  - docs/roadmap/wave-*-readiness*.md
 
   ## Scope guardrails
   - Do not add persistence, EF Core, APIs, MediatR, UI, storage, OCR, search,
@@ -36,18 +48,17 @@ context: |
   - ai/constitution/engineering-principles.md
   - ai/tasks/current-task.md
   - ai/backlog/mvp/index.md
-  - docs/reviews/wave-3-domain-review.md
 
   ## Workflow and apply discipline
-  - After implementation, update control docs when applicable:
-    ai/backlog/mvp/index.md, ai/tasks/current-task.md,
-    ai/context/current-state.md, ai/context/memory.md.
+  - Follow ai/instructions/execution-protocol.md for the full slice lifecycle.
+  - /opsx commands are Cursor slash commands, not shell commands.
+  - Update control docs after apply, sync, archive, and commit.
   - Do not mark a slice complete until the developer confirms a local
     build/tests pass.
   - Do not run `dotnet test ... --verbosity quiet | tail` or similar hidden test
     commands.
   - Do not run full solution tests inside Cursor unless explicitly requested.
-  - After /opsx-sync and /opsx-archive, the developer should run
+  - After /opsx:sync and /opsx:archive, the developer should run
     `openspec validate`.
 
 rules:
@@ -65,5 +76,9 @@ rules:
     - Describe observable behavior; avoid implementation details.
   tasks:
     - Include verification (local build/tests confirmed by the developer).
+    - Include post-apply, post-sync, post-archive, and post-commit documentation
+      lifecycle checkpoints per ai/instructions/execution-protocol.md.
     - Include control-doc updates: ai/backlog/mvp/index.md, ai/tasks/current-task.md, ai/context/current-state.md, ai/context/memory.md.
+    - Archive step must not be the last lifecycle state; include commit
+      finalization and handoff (next slice planning/proposal only).
     - Include handoff to the next task or slice.

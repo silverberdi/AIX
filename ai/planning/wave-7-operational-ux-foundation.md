@@ -1,5 +1,7 @@
 # Wave 7 Planning — Operational UX Foundation
 
+> **Planning snapshot.** Live execution status is in `ai/tasks/current-task.md` and `ai/backlog/mvp/index.md`. Do not infer current implementation status from this planning file alone.
+
 **Status:** PLANNED — candidate slices 037–041; no implementation, OpenSpec change, or spec sync yet.
 **Date:** 2026-07-04
 **Roadmap anchor:** Wave 7 — Operational UX (`docs/roadmap/aix-mvp-sequencing.md`) — "Optimize operational workflows for SMEs."

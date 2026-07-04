@@ -45,6 +45,7 @@ Confirm changes respect:
 - [ ] ADR or doc update if architectural decision changed
 - [ ] `ai/tasks/current-task.md` aligned if task scope shifted
 - [ ] Slice completion includes updates to `ai/context/memory.md`, `ai/context/current-state.md`, `ai/backlog/mvp/index.md`, and `ai/tasks/current-task.md`
+- [ ] Control-doc lifecycle state is consistent before approving sync/archive/commit (see [`execution-protocol.md`](execution-protocol.md)). **Reject** stale states such as "pending archive" after archive, "pending commit" after commit, or an active OpenSpec change after archive.
 
 ## Output format
 
