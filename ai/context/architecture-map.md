@@ -21,6 +21,7 @@
 | AIX.Business.Api | Business HTTP: documents, governance, workflows (~5169) |
 | AIX.SharedKernel | Minimal primitives only |
 | AIX.Documents … AIX.Integrations | Business bounded contexts |
+| AIX.Operational | Operational UX Foundation BC — domain only; references `AIX.SharedKernel` only; no Contracts project (`backend/src/AIX.Operational/`, `backend/tests/AIX.Operational.Tests/`) |
 | AIX.Platform | Platform bounded context (tenants, registry) |
 | AIX.Infrastructure | Composition / shared infrastructure adapters only |
 
