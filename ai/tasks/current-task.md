@@ -13,34 +13,30 @@ Then continue with this file.
 
 ## Current task
 
-**Wave 7 planning accepted. Next step: prepare Wave 7 execution handoff and then begin slice-037 OpenSpec proposal in a new execution conversation. Wave 7 implementation has not started.**
+**slice-037 — Operational workspace model: DONE (implemented + synced/archived; pending commit).** Current task: **commit slice-037**. **Do not start slice-038 implementation** until slice-037 is committed and an approved OpenSpec proposal exists.
 
-Wave 6 — Governance MVP is **complete and CLOSED** (reviewed: `docs/reviews/wave-6-governance-mvp-review.md`, commit 2d62e1e). All slices 032–036 are **Done — synced, archived, and committed** (commits 6d86ec7, 9d9d37e, e78ffa2, 3fe3097, 4056277). **slice-036 is the last Wave 6 slice.**
+Wave 7 — Operational UX Foundation is **in progress** (first slice complete). **`AIX.Operational`** bounded context created with pure domain model only. slice-038–041 remain **planned only**.
 
-**Post-Wave 6 cleanup complete and CLOSED** (`docs/reviews/post-wave-6-technical-debt-review.md`, commit 126084d). Completed debt:
-- FluentAssertions/Xceed licensing notice addressed by downgrading test projects to FluentAssertions v7 (commit bb752b0).
-- `AIX.Metadata` CS8629 warnings addressed by explicit failed-result error extraction (commit 6ec385c).
-- Control-doc alignment (commit bce6346).
-
-**Final validation:** full solution **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**; working tree clean. slice-021 and slice-026 remain **Deferred / Optional** and are not pulled forward; runtime search stays blocked until explicitly planned. No new features are currently active.
-
-**slice-036 — Governance application ports: DONE (synced/archived/committed; commit 4056277).** New `Application/` folder in the **existing** `AIX.Governance` BC (`AIX.Governance.Application`): `IGovernancePolicyResolver` (`IReadOnlyCollection<GovernancePolicyId> Resolve(GovernanceScopeReference)` — policy identities only, sync) + `EmptyGovernancePolicyResolver` (stateless; returns empty collection for every scope); `IGovernanceAuditEventRecorder` (`void Record(GovernanceAuditEvent)` — recording intent only, sync) + `NoOpGovernanceAuditEventRecorder` (stateless no-op). **No** `IGovernanceScopeBindingReader` or repository/store port. Domain types and factories (slice-032–035) unchanged; no audit emission from domain factories. `AIX.Governance` still references **`AIX.SharedKernel` only**; no new project; no `AIX.Governance.Contracts`. Tests added to existing `AIX.Governance.Tests`: `EmptyGovernancePolicyResolverTests`, `NoOpGovernanceAuditEventRecorderTests`, `GovernanceApplicationPortSurfaceTests`; `GovernanceBoundaryTests` extended. Canonical spec at `openspec/specs/governance-application-ports/spec.md`; archived to `openspec/changes/archive/2026-07-03-slice-036-governance-application-ports/`.
+**slice-037 summary:** New `backend/src/AIX.Operational/` (`AssemblyReference.cs`) referencing **`AIX.SharedKernel` only**; **no `AIX.Operational.Contracts`**. Domain types in `Domain/`: `OperationalWorkspace`, `OperationalWorkspaceId`, `OperationalWorkspaceName` (max 200), `OperationalWorkspacePurpose` (max 500), opaque `OperationalWorkspaceScope` (max 500), `OperationalErrors`. Pure declarative model — no UI, persistence, APIs, application ports, events, clocks, mutators, or cross-BC references. Tests in `backend/tests/AIX.Operational.Tests` (**34 passed / 0 failed**). **Verified:** full solution **550 passed / 0 failed**; post-archive `openspec validate --all` **19 passed / 0 failed** (no active change). Canonical spec at `openspec/specs/operational-workspace-model/spec.md`. Archived change at `openspec/changes/archive/2026-07-04-slice-037-operational-workspace-model/`; pending commit.
 
 ### Next step
 
-**Prepare Wave 7 execution handoff**, then begin **slice-037 OpenSpec proposal** in a new execution conversation. Wave 7 — Operational UX Foundation is **planned but not started** (`ai/planning/wave-7-operational-ux-foundation.md`, commit a8bba93). Candidate bounded context: `AIX.Operational` (subject to approval in slice-037 proposal). Candidate slices 037–041 are **planned only** — do not mark any as Done; do not implement code without an approved OpenSpec proposal. slice-041 is **optional / last**. **slice-021 and slice-026 remain Deferred / Optional and are not pulled forward.** Runtime search stays blocked until explicitly planned. No persistence, EF Core, APIs, MediatR, DI, Infrastructure, UI, runtime execution, background jobs, queue processors, event bus/outbox, governance runtime, retention execution, audit persistence, or cross-BC domain references in Wave 7.
+1. **Commit slice-037** — stage implementation, tests, canonical spec, archived change, and control docs; commit.
+2. **Start slice-038 planning only** — operational widget definition model; **no implementation** until an approved OpenSpec proposal exists.
 
-### Wave 7 status (PLANNED — not started)
+**Guardrails preserved:** no persistence, EF Core, APIs, MediatR, DI, Infrastructure, UI, runtime execution, runtime search, background jobs, queue processors, event bus/outbox, governance runtime, retention execution, audit persistence, or cross-BC domain references. **slice-021 and slice-026 remain Deferred / Optional.** Runtime search stays blocked until explicitly planned.
+
+### Wave 7 status (IN PROGRESS)
 
 | Slice | Status |
 |-------|--------|
-| slice-037-operational-workspace-model | **Planned** |
-| slice-038-operational-widget-definition-model | **Planned** |
+| slice-037-operational-workspace-model | **Done** (implemented + synced/archived; **pending commit**) |
+| slice-038-operational-widget-definition-model | **Planned** — next candidate; do not start |
 | slice-039-operational-queue-model | **Planned** |
 | slice-040-bulk-operation-intent-model | **Planned** |
 | slice-041-operational-ux-application-ports | **Optional / Planned last** |
 
-Planning doc: `ai/planning/wave-7-operational-ux-foundation.md`. Backlog registry: `ai/backlog/mvp/index.md`. Planned folder: `ai/backlog/mvp/wave-7-operational-ux/` (not yet created).
+Planning doc: `ai/planning/wave-7-operational-ux-foundation.md`. Backlog registry: `ai/backlog/mvp/index.md`.
 
 ---
 
