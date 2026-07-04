@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Xml.Linq;
 using AIX.Operational.Domain;
 using FluentAssertions;
 
@@ -16,6 +17,11 @@ public class OperationalBoundaryTests
             typeof(OperationalWorkspaceName),
             typeof(OperationalWorkspacePurpose),
             typeof(OperationalWorkspaceScope),
+            typeof(OperationalWidgetDefinition),
+            typeof(OperationalWidgetId),
+            typeof(OperationalWidgetTitle),
+            typeof(OperationalWidgetType),
+            typeof(OperationalWidgetConfiguration),
             typeof(OperationalErrors)
         };
 
@@ -47,6 +53,34 @@ public class OperationalBoundaryTests
     }
 
     [Fact]
+    public void operational_tests_references_operational_and_test_packages_only()
+    {
+        var projectPath = FindTestProjectPath();
+        var document = XDocument.Load(projectPath);
+        var projectReferences = document
+            .Descendants("ProjectReference")
+            .Select(element =>
+            {
+                var include = element.Attribute("Include")!.Value.Replace('\\', Path.DirectorySeparatorChar);
+                return Path.GetFileNameWithoutExtension(include);
+            })
+            .ToList();
+
+        projectReferences.Should().Contain("AIX.Operational");
+        projectReferences.Should().NotContain("AIX.Documents");
+        projectReferences.Should().NotContain("AIX.Documents.Contracts");
+        projectReferences.Should().NotContain("AIX.Metadata");
+        projectReferences.Should().NotContain("AIX.Metadata.Contracts");
+        projectReferences.Should().NotContain("AIX.Search");
+        projectReferences.Should().NotContain("AIX.Search.Contracts");
+        projectReferences.Should().NotContain("AIX.Security");
+        projectReferences.Should().NotContain("AIX.Security.Contracts");
+        projectReferences.Should().NotContain("AIX.Governance");
+        projectReferences.Should().NotContain("AIX.Workflow");
+        projectReferences.Should().NotContain("AIX.Operational.Contracts");
+    }
+
+    [Fact]
     public void operational_contracts_project_does_not_exist_in_solution()
     {
         var solutionPath = FindSolutionPath();
@@ -74,6 +108,37 @@ public class OperationalBoundaryTests
         };
 
         foreach (var type in workspaceTypes)
+        {
+            var declaredMembers = type
+                .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
+                .Select(m => m.Name);
+
+            foreach (var name in declaredMembers)
+            {
+                name.Should().NotContainAny(forbiddenNames);
+            }
+        }
+    }
+
+    [Fact]
+    public void operational_widget_exposes_no_ui_persistence_or_execution_members()
+    {
+        var forbiddenNames = new[]
+        {
+            "Dashboard", "Component", "Screen", "Render", "Panel", "Table",
+            "Repository", "Persist", "Save", "Load",
+            "Processor", "Executor", "Job", "Worker"
+        };
+
+        var widgetTypes = new[]
+        {
+            typeof(OperationalWidgetDefinition),
+            typeof(OperationalWidgetTitle),
+            typeof(OperationalWidgetType),
+            typeof(OperationalWidgetConfiguration)
+        };
+
+        foreach (var type in widgetTypes)
         {
             var declaredMembers = type
                 .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
@@ -125,6 +190,45 @@ public class OperationalBoundaryTests
         }
     }
 
+    [Fact]
+    public void operational_widget_types_do_not_reference_forbidden_bounded_context_namespaces()
+    {
+        var forbiddenNamespacePrefixes = new[]
+        {
+            "AIX.Documents",
+            "AIX.Metadata",
+            "AIX.Search",
+            "AIX.Security",
+            "AIX.Governance",
+            "AIX.Workflow"
+        };
+
+        var widgetTypes = new[]
+        {
+            typeof(OperationalWidgetDefinition),
+            typeof(OperationalWidgetId),
+            typeof(OperationalWidgetTitle),
+            typeof(OperationalWidgetType),
+            typeof(OperationalWidgetConfiguration)
+        };
+
+        foreach (var type in widgetTypes)
+        {
+            foreach (var referencedType in EnumerateReferencedTypes(type))
+            {
+                if (referencedType.Namespace is null)
+                {
+                    continue;
+                }
+
+                foreach (var prefix in forbiddenNamespacePrefixes)
+                {
+                    referencedType.Namespace.Should().NotStartWith(prefix);
+                }
+            }
+        }
+    }
+
     private static string FindSolutionPath()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
@@ -141,6 +245,24 @@ public class OperationalBoundaryTests
         }
 
         throw new InvalidOperationException("Could not locate AIX.sln.");
+    }
+
+    private static string FindTestProjectPath()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+
+        while (directory is not null)
+        {
+            var candidate = Path.Combine(directory.FullName, "AIX.Operational.Tests.csproj");
+            if (File.Exists(candidate))
+            {
+                return candidate;
+            }
+
+            directory = directory.Parent;
+        }
+
+        throw new InvalidOperationException("Could not locate AIX.Operational.Tests.csproj.");
     }
 
     private static IEnumerable<Type> EnumerateReferencedTypes(Type root)

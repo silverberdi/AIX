@@ -13,20 +13,20 @@ Then continue with this file.
 
 ## Current task
 
-**Current task: slice-038 OpenSpec proposal preparation / planning only.**
+**Current task: slice-038 synced/archived — pending commit.**
 
 - **slice-037 is closed** — synced, archived, and committed (commit 76bf3a6).
-- **No `/opsx:apply` for slice-038 yet.**
-- **No implementation before approved proposal.**
+- **slice-038 is synced/archived** — canonical spec at `openspec/specs/operational-widget-definition-model/spec.md`; archived at `openspec/changes/archive/2026-07-04-slice-038-operational-widget-definition-model/`; pending git commit.
+- **No `/opsx:apply` for slice-039 yet.**
 
-Wave 7 — Operational UX Foundation is **in progress** (first slice complete). **`AIX.Operational`** bounded context created with pure domain model only. slice-038–041 remain **planned only**.
+Wave 7 — Operational UX Foundation is **in progress** (slice-037 closed; slice-038 synced/archived). **`AIX.Operational`** extended with operational widget definition model. slice-039–041 remain **planned only**.
 
-**slice-037 summary (closed):** New `backend/src/AIX.Operational/` (`AssemblyReference.cs`) referencing **`AIX.SharedKernel` only**; **no `AIX.Operational.Contracts`**. Domain types in `Domain/`: `OperationalWorkspace`, `OperationalWorkspaceId`, `OperationalWorkspaceName` (max 200), `OperationalWorkspacePurpose` (max 500), opaque `OperationalWorkspaceScope` (max 500), `OperationalErrors`. Pure declarative model — no UI, persistence, APIs, application ports, events, clocks, mutators, or cross-BC references. Tests in `backend/tests/AIX.Operational.Tests` (**34 passed / 0 failed**). **Verified:** full solution **550 passed / 0 failed**; post-archive `openspec validate --all` **19 passed / 0 failed** (no active change). Canonical spec at `openspec/specs/operational-workspace-model/spec.md`. Archived change at `openspec/changes/archive/2026-07-04-slice-037-operational-workspace-model/`.
+**slice-038 summary (synced/archived; pending commit):** Extended `backend/src/AIX.Operational/Domain/` with `OperationalWidgetDefinition`, `OperationalWidgetId`, `OperationalWidgetTitle` (max 200), closed-vocabulary `OperationalWidgetType` (`summary`/`list`/`action-set`), opaque `OperationalWidgetConfiguration` (max 4000), and extended `OperationalErrors` (`Operational.Widget.*`). Pure declarative model bound to same-BC `OperationalWorkspaceId` — no UI, persistence, APIs, application ports, events, clocks, mutators, workspace existence checks, or cross-BC references. Tests extended in `backend/tests/AIX.Operational.Tests` (**79 passed / 0 failed**). **Verified:** full solution **595 passed / 0 failed**; post-archive `openspec validate --all` **20 passed / 0 failed** (no active change). Canonical spec at `openspec/specs/operational-widget-definition-model/spec.md`. Archived change at `openspec/changes/archive/2026-07-04-slice-038-operational-widget-definition-model/`.
 
 ### Next step
 
-1. **Prepare slice-038 OpenSpec proposal** — operational widget definition model; planning/proposal only.
-2. **Do not implement slice-038** until the proposal is reviewed and approved. No `/opsx:apply` yet.
+1. **Git commit** — record slice-038 implementation + OpenSpec archive; update control docs with commit hash (tasks 8.4/8.5).
+2. **Do not implement slice-039** until slice-038 is committed and slice-039 has an approved OpenSpec proposal.
 
 **Guardrails preserved:** no persistence, EF Core, APIs, MediatR, DI, Infrastructure, UI, runtime execution, runtime search, background jobs, queue processors, event bus/outbox, governance runtime, retention execution, audit persistence, or cross-BC domain references. **slice-021 and slice-026 remain Deferred / Optional.** Runtime search stays blocked until explicitly planned.
 
@@ -35,8 +35,8 @@ Wave 7 — Operational UX Foundation is **in progress** (first slice complete). 
 | Slice | Status |
 |-------|--------|
 | slice-037-operational-workspace-model | **Done** (synced/archived/committed; commit 76bf3a6) |
-| slice-038-operational-widget-definition-model | **Planned** — next candidate; do not start |
-| slice-039-operational-queue-model | **Planned** |
+| slice-038-operational-widget-definition-model | **Synced/archived** (pending commit) |
+| slice-039-operational-queue-model | **Planned** — do not start |
 | slice-040-bulk-operation-intent-model | **Planned** |
 | slice-041-operational-ux-application-ports | **Optional / Planned last** |
 

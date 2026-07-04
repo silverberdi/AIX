@@ -30,4 +30,28 @@ public static class OperationalErrors
 
     public static readonly Error WorkspaceScopeTooLong =
         new("Operational.Workspace.Scope.TooLong", "Operational workspace scope exceeds the maximum allowed length.");
+
+    public static readonly Error WidgetIdRequired =
+        new("Operational.Widget.Id.Required", "Operational widget identity is required.");
+
+    public static readonly Error WidgetWorkspaceIdRequired =
+        new("Operational.Widget.WorkspaceId.Required", "Operational widget workspace identity is required.");
+
+    public static readonly Error WidgetTitleRequired =
+        new("Operational.Widget.Title.Required", "Operational widget title is required.");
+
+    public static readonly Error WidgetTitleTooLong =
+        new("Operational.Widget.Title.TooLong", "Operational widget title exceeds the maximum allowed length.");
+
+    public static readonly Error WidgetTypeRequired =
+        new("Operational.Widget.Type.Required", "Operational widget type is required.");
+
+    public static readonly Error WidgetTypeUnsupported =
+        new("Operational.Widget.Type.Unsupported", "Operational widget type is not supported.");
+
+    public static readonly Error WidgetConfigurationRequired =
+        new("Operational.Widget.Configuration.Required", "Operational widget configuration is required.");
+
+    public static readonly Error WidgetConfigurationTooLong =
+        new("Operational.Widget.Configuration.TooLong", "Operational widget configuration exceeds the maximum allowed length.");
 }
