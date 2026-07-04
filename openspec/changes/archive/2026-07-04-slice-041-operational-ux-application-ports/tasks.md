@@ -57,8 +57,8 @@
 
 ## 10. Commit and handoff
 
-- [ ] 10.1 Commit slice-041 changes (after developer confirms local build/tests pass).
-- [ ] 10.2 Record the **commit hash** in control docs (`ai/backlog/mvp/index.md`, `ai/tasks/current-task.md`, `ai/context/current-state.md`, `ai/context/memory.md`).
-- [ ] 10.3 Mark slice-041 **Done (synced/archived/committed)**; confirm no active OpenSpec change remains for this slice.
-- [ ] 10.4 If slice-041 completes Wave 7, set Wave 7 to closed/review-ready in control docs; do **not** start the next wave's implementation without a new proposal.
-- [ ] 10.5 Confirm **slice-021 and slice-026 remain Deferred / Optional** and are not pulled forward; runtime search stays blocked until explicitly planned.
+- [x] 10.1 Commit slice-041 changes (commit 9586cef — `feat(operational): add operational UX application ports`).
+- [x] 10.2 Record the **commit hash** in control docs (`ai/backlog/mvp/index.md`, `ai/tasks/current-task.md`, `ai/context/current-state.md`, `ai/context/memory.md`).
+- [x] 10.3 Mark slice-041 **Done (synced/archived/committed)**; confirm no active OpenSpec change remains for this slice.
+- [x] 10.4 slice-041 completes Wave 7 — Wave 7 set to **closed / review-ready** in control docs; next wave implementation not started.
+- [x] 10.5 **slice-021 and slice-026 remain Deferred / Optional** and are not pulled forward; runtime search stays blocked until explicitly planned.
