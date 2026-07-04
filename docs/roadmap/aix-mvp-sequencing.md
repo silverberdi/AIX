@@ -36,4 +36,12 @@ Optimize operational workflows for SMEs.
 
 **Status (2026-07-04):** Wave 7 — Operational UX Foundation is **closed and reviewed** (slices 037–041; review `docs/reviews/wave-7-operational-ux-foundation-review.md`, commit bcab40a). Post-Wave 7 roadmap/context review: `docs/reviews/post-wave-7-roadmap-context-review.md` (commit 9268999).
 
-**Wave 8:** Not yet defined here. Post-Wave 7 review recommends **Persistence Foundation planning** next (planning only — no implementation authorized).
+## Wave 8 — Persistence Foundation
+Goal:
+Introduce tenant-aware persistence foundations for the modular monolith.
+
+**Status (2026-07-04):** Planning accepted / **pre-proposal**.
+
+**Planning document:** `ai/planning/wave-8-persistence-foundation.md` (commit `5e44484` — `docs(planning): add wave 8 persistence foundation plan`).
+
+**State:** No OpenSpec proposal created yet; implementation not authorized.

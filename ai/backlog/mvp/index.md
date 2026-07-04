@@ -43,6 +43,12 @@
 | slice-039-operational-queue-model | Wave 7 | Done (synced/archived/committed; commit f43929b) | slice-037 |
 | slice-040-bulk-operation-intent-model | Wave 7 | Done (synced/archived/committed; commit 56e372c) | slice-037 |
 | slice-041-operational-ux-application-ports | Wave 7 | Done (synced/archived/committed; commit 9586cef) | slice-037, slice-038, slice-039, slice-040 |
+| slice-042-persistence-foundation-decision | Wave 8 | Candidate / Not approved (planning only — not yet an OpenSpec proposal; not implementation-ready) | Wave 7 complete |
+| slice-043-persistence-project-and-conventions | Wave 8 | Candidate / Not approved (planning only — not yet an OpenSpec proposal; not implementation-ready) | slice-042 (candidate) |
+| slice-044-operational-workspace-persistence | Wave 8 | Candidate / Not approved (planning only — not yet an OpenSpec proposal; not implementation-ready) | slice-043 (candidate) |
+| slice-045-saved-search-persistence | Wave 8 | Candidate / Not approved (planning only — not yet an OpenSpec proposal; not implementation-ready) | slice-043 (candidate) |
+| slice-046-governance-policy-persistence | Wave 8 | Candidate / Not approved (planning only — not yet an OpenSpec proposal; not implementation-ready) | slice-043 (candidate) |
+| slice-047-audit-event-persistence | Wave 8 | Candidate / Not approved (planning only — not yet an OpenSpec proposal; not implementation-ready) | slice-043 (candidate) |
 
 ## Wave folders
 
@@ -56,6 +62,7 @@
 | Wave 5 — Security / Runtime Foundation (Authorization MVP) | `ai/backlog/mvp/wave-5-security/` *(closed; see `ai/planning/wave-5-security-runtime-foundation.md`)* |
 | Wave 6 — Governance MVP | `ai/planning/wave-6-governance-mvp.md` *(closed; slices tracked via OpenSpec changes/archive)* |
 | Wave 7 — Operational UX Foundation | `ai/planning/wave-7-operational-ux-foundation.md` *(closed and reviewed — slices 037–041 synced/archived/committed; Wave 7 review commit bcab40a; Post-Wave 7 review commit 9268999; folder `ai/backlog/mvp/wave-7-operational-ux/` not yet created)* |
+| Wave 8 — Persistence Foundation | `ai/planning/wave-8-persistence-foundation.md` *(planning accepted / pre-proposal — commit 5e44484; no OpenSpec proposal yet; no slice files; implementation not authorized)* |
 
 **Wave 3 notes:** Core Capture MVP is **complete** through slices 016–020 (Wave 3 Domain Review **PASS**, 2026-06-18 — `docs/reviews/wave-3-domain-review.md`). Slice 021 is **deferred / optional** and does **not** block Wave 3 closure; it becomes necessary only before API/UI renderer or capture-context read-model work.
 
@@ -128,4 +135,6 @@
 
 **Post-Wave 7 cleanup (complete):** control-doc alignment (commit f8f0379 — `docs(context): align post-wave-7 planning state`). Working tree clean; OpenSpec **23 passed / 0 failed**.
 
-**Next focus:** Wave 8 — Persistence Foundation planning (**planning only** — no implementation authorized; no OpenSpec proposal yet; no Wave 8 slices). Do **not** start Wave 8 implementation. slice-021 and slice-026 remain **Deferred / Optional**. Runtime search stays blocked until explicitly planned.
+**Wave 8 notes (PLANNING ACCEPTED / PRE-PROPOSAL):** Wave 8 — Persistence Foundation (`ai/planning/wave-8-persistence-foundation.md`, commit 5e44484). Planning document committed; roadmap/backlog/control docs aligned. **Candidate slices 042–047 are planning candidates only** — not approved implementation tasks, not yet OpenSpec proposals, not yet implementation-ready. No slice files; no OpenSpec change folders. **No EF Core, PostgreSQL packages, migrations, DbContext, adapters, or backend code** until an approved OpenSpec proposal authorizes them. slice-021 and slice-026 remain **Deferred / Optional**. Runtime search stays blocked until explicitly planned.
+
+**Next focus:** Ready to create first OpenSpec proposal for **slice-042-persistence-foundation-decision** in the next step/conversation. Do **not** create the proposal in this alignment update. Do **not** start Wave 8 implementation.
