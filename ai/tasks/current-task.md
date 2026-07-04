@@ -13,26 +13,27 @@ Then continue with this file.
 
 ## Current task
 
-**Current task: slice-041 OpenSpec proposal only (optional / last in Wave 7).**
+**Current task: slice-041 synced/archived — pending commit; Wave 7 review-ready pending commit.**
 
 - **slice-037 is closed** — synced, archived, and committed (commit 76bf3a6).
 - **slice-038 is closed** — synced, archived, and committed (commit 919a433).
 - **slice-039 is closed** — synced, archived, and committed (commit f43929b).
 - **slice-040 is closed** — synced, archived, and committed (commit 56e372c).
+- **slice-041 is synced/archived** — application-layer operational UX ports implemented; delta spec synced; change archived; **pending commit**.
 
-Wave 7 — Operational UX Foundation is **in progress** (slices 037–040 closed; slice-041 optional/planned last). **`AIX.Operational`** extended with operational workspace, widget definition, queue, and bulk operation intent models. **No `/opsx:apply` for slice-041 yet.**
+Wave 7 — Operational UX Foundation is **review-ready pending commit** (all slices 037–041 implemented; slice-041 awaits commit hash before Wave 7 is marked fully closed). **`AIX.Operational`** includes `Application/` with `OperationalWorkspaceDefinition`, `IOperationalWorkspaceDefinitionReader`, and `EmptyOperationalWorkspaceDefinitionReader`. Domain types (037–040) unchanged. **No active OpenSpec change** for slice-041. Canonical spec: `openspec/specs/operational-ux-application-ports/spec.md`. Archived change: `openspec/changes/archive/2026-07-04-slice-041-operational-ux-application-ports/`.
 
-**slice-040 summary (Done — synced/archived/committed; commit 56e372c):** Extended `backend/src/AIX.Operational/Domain/` with `BulkOperationIntent`, `BulkOperationIntentId`, closed-vocabulary `BulkOperationKind` (`assign`/`classify`/`tag`/`annotate`), opaque `BulkOperationTargetScope` (max 4000), declarative `BulkOperationTargetGroupingIntent` (`explicit-selection`/`scope-match`/`queue-context`), declarative `BulkOperationSafetyIntent` (positive `MaxTargetCount`, `RequiresConfirmation`, `RequiresPreview`), optional `BulkOperationReason` (max 500), and extended `OperationalErrors` (`Operational.BulkIntent.*`). Pure declarative model bound to same-BC `OperationalWorkspaceId`. Tests in `backend/tests/AIX.Operational.Tests` (**215 passed / 0 failed**). **Verified:** full solution **732 passed / 0 failed**; post-commit `openspec validate --all` **22 passed / 0 failed**; working tree clean. Canonical spec at `openspec/specs/bulk-operation-intent-model/spec.md`. Archived change at `openspec/changes/archive/2026-07-04-slice-040-bulk-operation-intent-model/`.
+**slice-041 summary (Synced/archived — pending commit):** Added `backend/src/AIX.Operational/Application/` (namespace `AIX.Operational.Application`) with passive read model `OperationalWorkspaceDefinition` (composes workspace + widgets + queues + bulk intents; defensive copies; no domain type), sync port `IOperationalWorkspaceDefinitionReader.Read(OperationalWorkspaceId) → OperationalWorkspaceDefinition?`, and pure default `EmptyOperationalWorkspaceDefinitionReader` (returns `null` for every workspace id). No new project references; `AIX.Operational` still references `AIX.SharedKernel` only; no new domain types. Tests in `backend/tests/AIX.Operational.Tests` (**238 passed / 0 failed**). **Verified locally:** full solution **755 passed / 0 failed**; post-archive `openspec validate --all` **23 passed / 0 failed** (no active change).
 
 ### Next step
 
-1. **Prepare slice-041 OpenSpec proposal only** — optional / last in Wave 7.
-2. **Do not implement slice-041** until proposal is reviewed and approved.
-3. **No `/opsx:apply` for slice-041 yet.**
+1. Commit slice-041 changes; record commit hash in control docs.
+2. Mark slice-041 **Done (synced/archived/committed)** and Wave 7 **closed** after commit hash is recorded.
+3. Prepare formal Wave 7 closure/review handoff — do **not** start the next wave without a new proposal.
 
 **Guardrails preserved:** no persistence, EF Core, APIs, MediatR, DI, Infrastructure, UI, runtime execution, runtime search, background jobs, queue processors, event bus/outbox, governance runtime, retention execution, audit persistence, or cross-BC domain references. **slice-021 and slice-026 remain Deferred / Optional.** Runtime search stays blocked until explicitly planned.
 
-### Wave 7 status (IN PROGRESS)
+### Wave 7 status (REVIEW-READY PENDING COMMIT)
 
 | Slice | Status |
 |-------|--------|
@@ -40,6 +41,8 @@ Wave 7 — Operational UX Foundation is **in progress** (slices 037–040 closed
 | slice-038-operational-widget-definition-model | **Done** (synced/archived/committed; commit 919a433) |
 | slice-039-operational-queue-model | **Done** (synced/archived/committed; commit f43929b) |
 | slice-040-bulk-operation-intent-model | **Done** (synced/archived/committed; commit 56e372c) |
-| slice-041-operational-ux-application-ports | **Optional / Planned last** — proposal only |
+| slice-041-operational-ux-application-ports | **Synced/archived / pending commit** |
+
+All planned Wave 7 slices (037–041) are implemented. Wave 7 formal closure awaits slice-041 commit.
 
 Planning doc: `ai/planning/wave-7-operational-ux-foundation.md`. Backlog registry: `ai/backlog/mvp/index.md`.

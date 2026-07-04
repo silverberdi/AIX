@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Xml.Linq;
+using AIX.Operational.Application;
 using AIX.Operational.Domain;
 using FluentAssertions;
 
@@ -43,6 +44,39 @@ public class OperationalBoundaryTests
             type.Assembly.GetName().Name.Should().Be("AIX.Operational");
             type.Namespace.Should().Be("AIX.Operational.Domain");
         }
+    }
+
+    [Fact]
+    public void operational_application_port_types_live_in_the_operational_application_layer()
+    {
+        var types = new[]
+        {
+            typeof(OperationalWorkspaceDefinition),
+            typeof(IOperationalWorkspaceDefinitionReader),
+            typeof(EmptyOperationalWorkspaceDefinitionReader)
+        };
+
+        foreach (var type in types)
+        {
+            type.Assembly.GetName().Name.Should().Be("AIX.Operational");
+            type.Namespace.Should().Be("AIX.Operational.Application");
+        }
+    }
+
+    [Fact]
+    public void slice_041_did_not_introduce_new_domain_types()
+    {
+        typeof(OperationalWorkspaceDefinition).Namespace.Should().NotBe("AIX.Operational.Domain");
+
+        var domainPublicTypes = typeof(OperationalWorkspace).Assembly
+            .GetTypes()
+            .Where(t => t is { Namespace: "AIX.Operational.Domain", IsPublic: true })
+            .Select(t => t.Name)
+            .OrderBy(name => name)
+            .ToArray();
+
+        domainPublicTypes.Should().NotContain(nameof(OperationalWorkspaceDefinition));
+        domainPublicTypes.Should().HaveCount(24);
     }
 
     [Fact]
