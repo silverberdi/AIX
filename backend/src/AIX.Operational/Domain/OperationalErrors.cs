@@ -81,4 +81,37 @@ public static class OperationalErrors
 
     public static readonly Error QueuePriorityIntentInvalid =
         new("Operational.Queue.PriorityIntent.Invalid", "Operational queue priority intent rank must be at least 1.");
+
+    public static readonly Error BulkIntentIdRequired =
+        new("Operational.BulkIntent.Id.Required", "Bulk operation intent identity is required.");
+
+    public static readonly Error BulkIntentWorkspaceIdRequired =
+        new("Operational.BulkIntent.WorkspaceId.Required", "Bulk operation intent workspace identity is required.");
+
+    public static readonly Error BulkIntentKindRequired =
+        new("Operational.BulkIntent.Kind.Required", "Bulk operation kind is required.");
+
+    public static readonly Error BulkIntentKindUnsupported =
+        new("Operational.BulkIntent.Kind.Unsupported", "Bulk operation kind is not supported.");
+
+    public static readonly Error BulkIntentTargetScopeRequired =
+        new("Operational.BulkIntent.TargetScope.Required", "Bulk operation target scope is required.");
+
+    public static readonly Error BulkIntentTargetScopeTooLong =
+        new("Operational.BulkIntent.TargetScope.TooLong", "Bulk operation target scope exceeds the maximum allowed length.");
+
+    public static readonly Error BulkIntentTargetGroupingRequired =
+        new("Operational.BulkIntent.TargetGrouping.Required", "Bulk operation target grouping intent is required.");
+
+    public static readonly Error BulkIntentTargetGroupingUnsupported =
+        new("Operational.BulkIntent.TargetGrouping.Unsupported", "Bulk operation target grouping intent is not supported.");
+
+    public static readonly Error BulkIntentSafetyMaxTargetCountInvalid =
+        new("Operational.BulkIntent.Safety.MaxTargetCount.Invalid", "Bulk operation safety maximum target count must be at least 1.");
+
+    public static readonly Error BulkIntentReasonRequired =
+        new("Operational.BulkIntent.Reason.Required", "Bulk operation reason is required.");
+
+    public static readonly Error BulkIntentReasonTooLong =
+        new("Operational.BulkIntent.Reason.TooLong", "Bulk operation reason exceeds the maximum allowed length.");
 }

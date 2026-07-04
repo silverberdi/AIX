@@ -28,6 +28,13 @@ public class OperationalBoundaryTests
             typeof(OperationalQueueKind),
             typeof(OperationalQueueScope),
             typeof(OperationalQueuePriorityIntent),
+            typeof(BulkOperationIntent),
+            typeof(BulkOperationIntentId),
+            typeof(BulkOperationKind),
+            typeof(BulkOperationTargetScope),
+            typeof(BulkOperationTargetGroupingIntent),
+            typeof(BulkOperationSafetyIntent),
+            typeof(BulkOperationReason),
             typeof(OperationalErrors)
         };
 
@@ -338,6 +345,135 @@ public class OperationalBoundaryTests
                 property.Name.Should().NotContain("SearchCriteria");
                 property.Name.Should().NotContain("Member");
                 property.Name.Should().NotContain("Document");
+
+                if (property.PropertyType.IsGenericType)
+                {
+                    var genericDefinition = property.PropertyType.GetGenericTypeDefinition();
+                    genericDefinition.Should().NotBe(typeof(IReadOnlyCollection<>));
+                    genericDefinition.Should().NotBe(typeof(IEnumerable<>));
+                    genericDefinition.Should().NotBe(typeof(ICollection<>));
+                    genericDefinition.Should().NotBe(typeof(IList<>));
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void bulk_operation_intent_exposes_no_ui_persistence_or_execution_members()
+    {
+        var forbiddenNames = new[]
+        {
+            "Dashboard", "Component", "Screen", "Render", "Panel", "Table",
+            "Repository", "Persist", "Save", "Load", "DbContext", "Store",
+            "Processor", "Executor", "Job", "Worker", "Dispatcher", "Handler", "Scheduler",
+            "Command", "Execute", "Execution", "Pending", "Running", "Completed", "Failed",
+            "Status", "State", "SubmittedAt", "CompletedAt", "Lifecycle"
+        };
+
+        var bulkIntentTypes = new[]
+        {
+            typeof(BulkOperationIntent),
+            typeof(BulkOperationKind),
+            typeof(BulkOperationTargetScope),
+            typeof(BulkOperationTargetGroupingIntent),
+            typeof(BulkOperationSafetyIntent),
+            typeof(BulkOperationReason)
+        };
+
+        foreach (var type in bulkIntentTypes)
+        {
+            var declaredMembers = type
+                .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
+                .Select(m => m.Name);
+
+            foreach (var name in declaredMembers)
+            {
+                name.Should().NotContainAny(forbiddenNames);
+            }
+        }
+    }
+
+    [Fact]
+    public void bulk_operation_intent_types_do_not_reference_forbidden_bounded_context_namespaces()
+    {
+        var forbiddenNamespacePrefixes = new[]
+        {
+            "AIX.Documents",
+            "AIX.Metadata",
+            "AIX.Search",
+            "AIX.Security",
+            "AIX.Governance",
+            "AIX.Workflow"
+        };
+
+        var bulkIntentTypes = new[]
+        {
+            typeof(BulkOperationIntent),
+            typeof(BulkOperationIntentId),
+            typeof(BulkOperationKind),
+            typeof(BulkOperationTargetScope),
+            typeof(BulkOperationTargetGroupingIntent),
+            typeof(BulkOperationSafetyIntent),
+            typeof(BulkOperationReason)
+        };
+
+        foreach (var type in bulkIntentTypes)
+        {
+            foreach (var referencedType in EnumerateReferencedTypes(type))
+            {
+                if (referencedType.Namespace is null)
+                {
+                    continue;
+                }
+
+                foreach (var prefix in forbiddenNamespacePrefixes)
+                {
+                    referencedType.Namespace.Should().NotStartWith(prefix);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void bulk_operation_intent_does_not_couple_to_widget_or_queue_types()
+    {
+        var bulkIntentReferencedTypes = EnumerateReferencedTypes(typeof(BulkOperationIntent)).ToList();
+
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalWidgetDefinition));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalWidgetId));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalWidgetTitle));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalWidgetType));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalWidgetConfiguration));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalQueue));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalQueueId));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalQueueName));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalQueueKind));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalQueueScope));
+        bulkIntentReferencedTypes.Should().NotContain(typeof(OperationalQueuePriorityIntent));
+    }
+
+    [Fact]
+    public void bulk_operation_intent_does_not_expose_search_criteria_or_target_collection_surface()
+    {
+        var bulkIntentTypes = new[]
+        {
+            typeof(BulkOperationIntent),
+            typeof(BulkOperationKind),
+            typeof(BulkOperationTargetScope),
+            typeof(BulkOperationTargetGroupingIntent),
+            typeof(BulkOperationSafetyIntent),
+            typeof(BulkOperationReason)
+        };
+
+        foreach (var type in bulkIntentTypes)
+        {
+            foreach (var property in type.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
+                property.Name.Should().NotContain("SearchCriteria");
+                property.Name.Should().NotContain("SearchDocument");
+                property.Name.Should().NotContain("DocumentId");
+                property.Name.Should().NotContain("Member");
+                property.Name.Should().NotContain("Targets");
 
                 if (property.PropertyType.IsGenericType)
                 {
