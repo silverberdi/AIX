@@ -1,6 +1,6 @@
 # Current Execution State
 
-Last updated: 2026-07-04 (**Wave 6 complete and CLOSED — Governance MVP reviewed.** Closure review: `docs/reviews/wave-6-governance-mvp-review.md` (commit 2d62e1e). Slices 032–036 synced/archived/committed (6d86ec7, 9d9d37e, e78ffa2, 3fe3097, 4056277). Post-Wave 6 debt addressed: FluentAssertions v7 (bb752b0), `AIX.Metadata` CS8629 (6ec385c). Wave 5 complete and CLOSED (slices 027–031 synced/archived/committed). Full solution **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**; `AIX.Governance.Tests` **116 passed / 0 failed**; slice-021 + slice-026 deferred). Refresh after each slice completes or health changes.
+Last updated: 2026-07-04 (**Wave 6 complete and CLOSED — Governance MVP reviewed.** Closure review: `docs/reviews/wave-6-governance-mvp-review.md` (commit 2d62e1e). Slices 032–036 synced/archived/committed (6d86ec7, 9d9d37e, e78ffa2, 3fe3097, 4056277). **Post-Wave 6 cleanup complete and CLOSED** — technical debt review `docs/reviews/post-wave-6-technical-debt-review.md` (commit 126084d); debt addressed: FluentAssertions v7 (bb752b0), `AIX.Metadata` CS8629 (6ec385c), control-doc alignment (bce6346). Wave 5 complete and CLOSED (slices 027–031 synced/archived/committed). Full solution **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**; working tree clean; `AIX.Governance.Tests` **116 passed / 0 failed**; slice-021 + slice-026 deferred). **Current focus:** Roadmap alignment / next-wave selection. Wave 7 has not started. Refresh after each slice completes or health changes.
 
 ## Wave 6 progress (complete and CLOSED — reviewed)
 
@@ -13,7 +13,7 @@ Last updated: 2026-07-04 (**Wave 6 complete and CLOSED — Governance MVP review
 | slice-036-governance-application-ports | **Done** (synced/archived/committed; commit 4056277) — **last Wave 6 slice** |
 | **Wave 6 Governance MVP Review** | **Done** — `docs/reviews/wave-6-governance-mvp-review.md` (commit 2d62e1e) |
 
-**Wave 6 = Governance MVP** (`ai/planning/wave-6-governance-mvp.md`) — **complete and CLOSED**. Extends the **existing** `backend/src/AIX.Governance/` placeholder — do **not** duplicate it; **no `AIX.Governance.Contracts`**. `AIX.Governance` references **`AIX.SharedKernel` only** (no cross-BC domain or contract references). slice-032 delivers the pure declarative policy registry; slice-033 adds retention policy definition details; slice-034 adds the pure audit event model (`GovernanceAuditEvent` + supporting types); slice-035 adds document-type governance scope binding (`GovernanceScopeBinding` + opaque `GovernanceScopeReference`); slice-036 adds application ports (`IGovernancePolicyResolver`, `IGovernanceAuditEventRecorder`, `EmptyGovernancePolicyResolver`, `NoOpGovernanceAuditEventRecorder`). No execution, persistence, APIs, messaging, or tier movement in these slices. **slice-036 is the last Wave 6 slice.** **Current focus:** post-Wave 6 technical debt review / control-doc consistency; do not open Wave 7 yet. slice-021 + slice-026 remain deferred.
+**Wave 6 = Governance MVP** (`ai/planning/wave-6-governance-mvp.md`) — **complete and CLOSED**. Extends the **existing** `backend/src/AIX.Governance/` placeholder — do **not** duplicate it; **no `AIX.Governance.Contracts`**. `AIX.Governance` references **`AIX.SharedKernel` only** (no cross-BC domain or contract references). slice-032 delivers the pure declarative policy registry; slice-033 adds retention policy definition details; slice-034 adds the pure audit event model (`GovernanceAuditEvent` + supporting types); slice-035 adds document-type governance scope binding (`GovernanceScopeBinding` + opaque `GovernanceScopeReference`); slice-036 adds application ports (`IGovernancePolicyResolver`, `IGovernanceAuditEventRecorder`, `EmptyGovernancePolicyResolver`, `NoOpGovernanceAuditEventRecorder`). No execution, persistence, APIs, messaging, or tier movement in these slices. **slice-036 is the last Wave 6 slice.** **Post-Wave 6 cleanup complete and CLOSED** (`docs/reviews/post-wave-6-technical-debt-review.md`, commit 126084d). **Current focus:** Roadmap alignment / next-wave selection. Wave 7 has not started. slice-021 + slice-026 remain deferred.
 
 ## Wave 0 progress
 
@@ -134,15 +134,16 @@ cd backend && dotnet restore AIX.sln && dotnet build AIX.sln && dotnet test AIX.
 
 ## Current focus
 
-**Post-Wave 6 technical debt review / control-doc consistency; do not open Wave 7 yet.**
+**Roadmap alignment / next-wave selection. Wave 7 has not started.**
 
 Wave 6 — Governance MVP is **complete and CLOSED** (reviewed: `docs/reviews/wave-6-governance-mvp-review.md`, commit 2d62e1e). All slices 032–036 are **Done — synced, archived, and committed** (commits 6d86ec7, 9d9d37e, e78ffa2, 3fe3097, 4056277). **slice-036 is the last Wave 6 slice.**
 
-**Completed post-Wave 6 debt:**
+**Post-Wave 6 cleanup complete and CLOSED** (`docs/reviews/post-wave-6-technical-debt-review.md`, commit 126084d). Completed debt:
 - FluentAssertions/Xceed licensing notice addressed by downgrading test projects to FluentAssertions v7 (commit bb752b0).
 - `AIX.Metadata` CS8629 warnings addressed by explicit failed-result error extraction (commit 6ec385c).
+- Control-doc alignment (commit bce6346).
 
-**Verification after debt:** full solution **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**. slice-021 and slice-026 remain **Deferred / Optional** and are not pulled forward; runtime search stays blocked until explicitly planned.
+**Final validation:** full solution **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**; working tree clean. slice-021 and slice-026 remain **Deferred / Optional** and are not pulled forward; runtime search stays blocked until explicitly planned. No new features are currently active.
 
 **Wave 5 complete and CLOSED — Security / Runtime Foundation (Authorization MVP).** All five slices (027–031) are **Done — synced, archived, and committed**. **slice-031 — runtime authorization boundary** is the **last** Wave 5 slice. It was **deliberately narrowed** to the single **authorization-evaluation seam**: a pure `AuthorizationRequest` value object in `Domain/` (composes the slice-028 `AccessContext` + slice-029 `AuthorizationAction` + `AuthorizationResource`), an `IAuthorizationEvaluator` application port in a new `Application/` folder (`AuthorizationDecision Evaluate(AuthorizationRequest)`), and one pure, deterministic `DenyByDefaultAuthorizationEvaluator` that denies **every** request with the existing `SecurityErrors.AuthorizationDenied` (deny-by-default, never fail-open). **No new production reference** (`AIX.Security` stays **`AIX.SharedKernel` + `AIX.Search.Contracts` only**); no new project; no `Infrastructure/`/`Contracts/`/`Events/`/DI/transport; no bridge to `SearchDiscoverabilityPolicy`. The **current-principal accessor** and **search-discoverability filter** ports (and all runtime adapters/host/transport/DI wiring) are **deferred**. Verification (2026-06-30): full solution **401 passed / 0 failed**; `openspec validate --all` **13 passed / 0 failed**. Wave 4 Search MVP Domain Foundation remains fully **CLOSED** (slices 022–025 Done/synced/archived/committed; Wave 4 Domain Review PASS). **Do NOT create a duplicate `AIX.Security` project; do NOT add `AIX.Security.Contracts` unless a concrete cross-BC consumer is justified and approved.** See `ai/tasks/current-task.md`.
 

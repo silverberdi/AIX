@@ -13,21 +13,22 @@ Then continue with this file.
 
 ## Current task
 
-**Post-Wave 6 technical debt review / control-doc consistency; do not open Wave 7 yet.**
+**Roadmap alignment / next-wave selection. Wave 7 has not started.**
 
 Wave 6 — Governance MVP is **complete and CLOSED** (reviewed: `docs/reviews/wave-6-governance-mvp-review.md`, commit 2d62e1e). All slices 032–036 are **Done — synced, archived, and committed** (commits 6d86ec7, 9d9d37e, e78ffa2, 3fe3097, 4056277). **slice-036 is the last Wave 6 slice.**
 
-**Completed post-Wave 6 debt:**
+**Post-Wave 6 cleanup complete and CLOSED** (`docs/reviews/post-wave-6-technical-debt-review.md`, commit 126084d). Completed debt:
 - FluentAssertions/Xceed licensing notice addressed by downgrading test projects to FluentAssertions v7 (commit bb752b0).
 - `AIX.Metadata` CS8629 warnings addressed by explicit failed-result error extraction (commit 6ec385c).
+- Control-doc alignment (commit bce6346).
 
-**Verification after debt:** full solution **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**. slice-021 and slice-026 remain **Deferred / Optional** and are not pulled forward; runtime search stays blocked until explicitly planned.
+**Final validation:** full solution **516 passed / 0 failed**; OpenSpec **18 passed / 0 failed**; working tree clean. slice-021 and slice-026 remain **Deferred / Optional** and are not pulled forward; runtime search stays blocked until explicitly planned. No new features are currently active.
 
 **slice-036 — Governance application ports: DONE (synced/archived/committed; commit 4056277).** New `Application/` folder in the **existing** `AIX.Governance` BC (`AIX.Governance.Application`): `IGovernancePolicyResolver` (`IReadOnlyCollection<GovernancePolicyId> Resolve(GovernanceScopeReference)` — policy identities only, sync) + `EmptyGovernancePolicyResolver` (stateless; returns empty collection for every scope); `IGovernanceAuditEventRecorder` (`void Record(GovernanceAuditEvent)` — recording intent only, sync) + `NoOpGovernanceAuditEventRecorder` (stateless no-op). **No** `IGovernanceScopeBindingReader` or repository/store port. Domain types and factories (slice-032–035) unchanged; no audit emission from domain factories. `AIX.Governance` still references **`AIX.SharedKernel` only**; no new project; no `AIX.Governance.Contracts`. Tests added to existing `AIX.Governance.Tests`: `EmptyGovernancePolicyResolverTests`, `NoOpGovernanceAuditEventRecorderTests`, `GovernanceApplicationPortSurfaceTests`; `GovernanceBoundaryTests` extended. Canonical spec at `openspec/specs/governance-application-ports/spec.md`; archived to `openspec/changes/archive/2026-07-03-slice-036-governance-application-ports/`.
 
 ### Next step
 
-**Control-doc consistency for the post-Wave 6 state** (this update). Do **not** open Wave 7 yet. **slice-021 and slice-026 remain Deferred / Optional and are not pulled forward.** Runtime search stays blocked until explicitly planned.
+**Roadmap alignment / next-wave selection.** Wave 7 has not started — do not open implementation until a wave is explicitly greenlit through OpenSpec. **slice-021 and slice-026 remain Deferred / Optional and are not pulled forward.** Runtime search stays blocked until explicitly planned. No new features are currently active.
 
 ---
 
