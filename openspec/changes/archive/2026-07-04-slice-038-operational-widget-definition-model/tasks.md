@@ -44,5 +44,5 @@
 - [x] 8.1 Post-apply: after implementation is verified locally, update `ai/backlog/mvp/index.md`, `ai/tasks/current-task.md`, `ai/context/current-state.md`, and `ai/context/memory.md` to mark slice-038 implemented; pending sync/archive.
 - [x] 8.2 Post-sync: after `/opsx:sync`, confirm canonical spec at `openspec/specs/operational-widget-definition-model/spec.md` and update control docs to mark slice-038 synced; pending archive/commit.
 - [x] 8.3 Post-archive: after `/opsx:archive`, confirm active change is removed, archived change exists under `openspec/changes/archive/`, mark archived `tasks.md` archive step complete, run `openspec validate --all`, and update control docs to mark slice-038 synced/archived; pending commit.
-- [ ] 8.4 Post-commit: after git commit, record the commit hash in control docs and mark slice-038 Done — synced/archived/committed.
-- [ ] 8.5 Handoff: set the next focus to slice-039 planning/proposal only; confirm slice-021 and slice-026 remain deferred, runtime search remains blocked, and slice-039+ are not implemented prematurely.
+- [x] 8.4 Post-commit: after git commit, record the commit hash in control docs and mark slice-038 Done — synced/archived/committed (commit 919a433).
+- [x] 8.5 Handoff: set the next focus to slice-039 planning/proposal only; confirm slice-021 and slice-026 remain deferred, runtime search remains blocked, and slice-039+ are not implemented prematurely.
