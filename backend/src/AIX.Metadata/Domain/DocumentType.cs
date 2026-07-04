@@ -140,7 +140,7 @@ public sealed class DocumentType : Entity<DocumentTypeId>
         var compositionResult = VersionSchemaComposition.FromDefinitions(registry, fieldDefinitions);
         if (!compositionResult.IsSuccess)
         {
-            return Result<DocumentTypeVersion>.Failure(compositionResult.Error.Value);
+            return Result<DocumentTypeVersion>.Failure(RequireError(compositionResult));
         }
 
         return CreateVersion(versionNumber, clock, compositionResult.Value!, layoutSections: null);
@@ -160,7 +160,7 @@ public sealed class DocumentType : Entity<DocumentTypeId>
         var compositionResult = VersionSchemaComposition.FromDefinitions(registry, fieldDefinitions);
         if (!compositionResult.IsSuccess)
         {
-            return Result<DocumentTypeVersion>.Failure(compositionResult.Error.Value);
+            return Result<DocumentTypeVersion>.Failure(RequireError(compositionResult));
         }
 
         return CreateVersion(versionNumber, clock, compositionResult.Value!, layoutSections);
@@ -186,7 +186,7 @@ public sealed class DocumentType : Entity<DocumentTypeId>
             groupDefinitions);
         if (!compositionResult.IsSuccess)
         {
-            return Result<DocumentTypeVersion>.Failure(compositionResult.Error.Value);
+            return Result<DocumentTypeVersion>.Failure(RequireError(compositionResult));
         }
 
         return CreateVersion(versionNumber, clock, compositionResult.Value!, layoutSections: null);
@@ -214,7 +214,7 @@ public sealed class DocumentType : Entity<DocumentTypeId>
             groupDefinitions);
         if (!compositionResult.IsSuccess)
         {
-            return Result<DocumentTypeVersion>.Failure(compositionResult.Error.Value);
+            return Result<DocumentTypeVersion>.Failure(RequireError(compositionResult));
         }
 
         return CreateVersion(versionNumber, clock, compositionResult.Value!, layoutSections);
@@ -244,7 +244,7 @@ public sealed class DocumentType : Entity<DocumentTypeId>
             : LayoutSchema.FromDefinitions(composition, layoutSections);
         if (!layoutResult.IsSuccess)
         {
-            return Result<DocumentTypeVersion>.Failure(layoutResult.Error.Value);
+            return Result<DocumentTypeVersion>.Failure(RequireError(layoutResult));
         }
 
         return AddVersion(versionNumber, clock, composition, layoutResult.Value!);
@@ -292,6 +292,9 @@ public sealed class DocumentType : Entity<DocumentTypeId>
 
         return VersionSchemaValidator.Validate(registry, version, payload);
     }
+
+    private static Error RequireError(Result result) =>
+        result.Error ?? throw new InvalidOperationException("Failed result must contain an error.");
 
     private int NextVersionNumber() =>
         _versions.Count == 0 ? 1 : _versions.Max(version => version.VersionNumber) + 1;

@@ -42,13 +42,13 @@ public sealed class VersionSchemaComposition
         var fieldsResult = BuildFields(registry, definitions);
         if (!fieldsResult.IsSuccess)
         {
-            return Result<VersionSchemaComposition>.Failure(fieldsResult.Error.Value);
+            return Result<VersionSchemaComposition>.Failure(RequireError(fieldsResult));
         }
 
         var groupsResult = BuildGroupAssignments(registry, keywordGroups, groupDefinitions);
         if (!groupsResult.IsSuccess)
         {
-            return Result<VersionSchemaComposition>.Failure(groupsResult.Error.Value);
+            return Result<VersionSchemaComposition>.Failure(RequireError(groupsResult));
         }
 
         var (fields, fieldSnapshots) = fieldsResult.Value!;
@@ -62,13 +62,13 @@ public sealed class VersionSchemaComposition
         var uniquenessResult = ValidateUniqueFieldRules(fields);
         if (!uniquenessResult.IsSuccess)
         {
-            return Result<VersionSchemaComposition>.Failure(uniquenessResult.Error.Value);
+            return Result<VersionSchemaComposition>.Failure(RequireError(uniquenessResult));
         }
 
         var overlapResult = ValidateNoKeywordOverlap(fields, groupAssignments);
         if (!overlapResult.IsSuccess)
         {
-            return Result<VersionSchemaComposition>.Failure(overlapResult.Error.Value);
+            return Result<VersionSchemaComposition>.Failure(RequireError(overlapResult));
         }
 
         return Result<VersionSchemaComposition>.Success(
@@ -106,7 +106,7 @@ public sealed class VersionSchemaComposition
         var uniquenessResult = ValidateUniqueFieldRules(fields);
         if (!uniquenessResult.IsSuccess)
         {
-            return Result<VersionSchemaComposition>.Failure(uniquenessResult.Error.Value);
+            return Result<VersionSchemaComposition>.Failure(RequireError(uniquenessResult));
         }
 
         return Result<VersionSchemaComposition>.Success(
@@ -140,7 +140,7 @@ public sealed class VersionSchemaComposition
 
             if (!fieldResult.IsSuccess)
             {
-                return Result<(List<FieldSchema>, List<VersionSchemaFieldSnapshot>)>.Failure(fieldResult.Error.Value);
+                return Result<(List<FieldSchema>, List<VersionSchemaFieldSnapshot>)>.Failure(RequireError(fieldResult));
             }
 
             var field = fieldResult.Value!;
@@ -211,7 +211,7 @@ public sealed class VersionSchemaComposition
         if (!placementResult.IsSuccess)
         {
             return Result<(List<VersionSchemaGroupAssignment>, List<VersionSchemaGroupSnapshot>)>.Failure(
-                placementResult.Error.Value);
+                RequireError(placementResult));
         }
 
         return Result<(List<VersionSchemaGroupAssignment>, List<VersionSchemaGroupSnapshot>)>.Success(
@@ -274,4 +274,7 @@ public sealed class VersionSchemaComposition
 
         return Result.Success();
     }
+
+    private static Error RequireError(Result result) =>
+        result.Error ?? throw new InvalidOperationException("Failed result must contain an error.");
 }
