@@ -12,10 +12,9 @@ context: |
   and implemented through OpenSpec.
 
   ## Current stage
-  - Wave 7 — Operational UX Foundation is **in progress**.
-  - slice-037 is **Done** — synced/archived/committed (commit 76bf3a6).
-  - Next candidate: **slice-038 proposal only** — do not apply or implement
-    until the proposal is reviewed and approved.
+  - Read the live execution status references below before selecting work.
+  - Do not infer approval from architecture or planning documents. A proposal
+    must be explicitly authorized before apply or implementation.
   - slice-021 and slice-026 remain **Deferred / Optional**.
   - Runtime search remains **blocked** until explicitly planned.
 
@@ -45,6 +44,8 @@ context: |
   - ai/context/active-decisions.md
   - ai/context/known-pitfalls.md
   - ai/context/architecture-map.md
+  - ai/context/architecture-and-delivery-diagrams.md (target boundaries, first
+    document flow, and evidence per milestone; not live status or approval)
   - ai/constitution/engineering-principles.md
   - ai/tasks/current-task.md
   - ai/backlog/mvp/index.md
@@ -64,6 +65,8 @@ context: |
 rules:
   proposal:
     - Cite the active slice or ai/backlog/mvp source this change belongs to.
+    - For architectural or delivery changes, cite the applicable diagram and
+      acceptance evidence in ai/context/architecture-and-delivery-diagrams.md.
     - State scope and out-of-scope explicitly.
     - Describe the "why" and "what"; avoid implementation details during the
       proposal.
